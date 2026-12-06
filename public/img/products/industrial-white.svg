@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f6f6f8"/></linearGradient>
+  <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<ellipse cx="200" cy="330" rx="150" ry="16" fill="#000" opacity=".07"/>
+
+  <rect x="30" y="270" width="340" height="20" rx="4" fill="#c9a77a"/>
+  <rect x="30" y="286" width="340" height="12" fill="#a8865b"/>
+  <path d="M80 270 V150 a30 30 0 0 1 30 -30 H300 V200 H270 V160 H130 V270 Z" fill="#cfd8dc"/>
+  <rect x="270" y="190" width="50" height="40" rx="6" fill="#cfd8dc"/>
+  <rect x="290" y="230" width="7" height="34" fill="#9aa0a6"/>
+  <circle cx="92" cy="140" r="34" fill="#3c4043"/><circle cx="92" cy="140" r="14" fill="#1e88e5"/>
+  <rect x="300" y="110" width="12" height="80" fill="#5f6368"/>
+  <path d="M306 110 q-30 -40 10 -60" stroke="#1e88e5" stroke-width="4" fill="none"/>
+  <circle cx="320" cy="48" r="14" fill="#1e88e5"/>
+  <rect x="150" y="300" width="100" height="26" rx="5" fill="#3c4043"/>
+</svg>

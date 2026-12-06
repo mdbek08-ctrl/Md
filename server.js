@@ -1,0 +1,98 @@
+process.removeAllListeners('warning'); // node:sqlite "experimental" ogohlantirishini yashirish
+const path = require('path');
+const crypto = require('crypto');
+const express = require('express');
+const cookieSession = require('cookie-session');
+
+const { all, get, getSettings, DATA_DIR } = require('./src/db');
+const { LANGS, translator, localizer } = require('./src/i18n');
+const { fmt } = require('./src/catalog');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+app.set('trust proxy', 1);
+
+app.use(express.static(path.join(__dirname, 'public'), { maxAge: '7d' }));
+app.use(express.urlencoded({ extended: true, limit: '2mb' }));
+app.use(express.json({ limit: '1mb' }));
+
+// Sessiya kaliti: SESSION_SECRET bo'lmasa, data papkada bir marta yaratiladi
+function sessionSecret() {
+  if (process.env.SESSION_SECRET) return process.env.SESSION_SECRET;
+  const fs = require('fs');
+  const file = path.join(DATA_DIR, '.session-secret');
+  if (!fs.existsSync(file)) fs.writeFileSync(file, crypto.randomBytes(32).toString('hex'));
+  return fs.readFileSync(file, 'utf8').trim();
+}
+app.use(cookieSession({
+  name: 'sess',
+  secret: sessionSecret(),
+  maxAge: 30 * 24 * 3600 * 1000,
+  sameSite: 'lax',
+  httpOnly: true
+}));
+
+// Umumiy o'zgaruvchilar barcha sahifalar uchun
+app.use((req, res, next) => {
+  const cookieLang = (req.headers.cookie || '').match(/(?:^|;\s*)lang=(uz|ru|en)/);
+  const lang = cookieLang ? cookieLang[1] : 'uz';
+  req.lang = lang;
+  req.t = translator(lang);
+
+  let user = null;
+  if (req.session && req.session.uid) {
+    user = get('SELECT id, name, phone, role FROM users WHERE id = ?', req.session.uid) || null;
+    if (!user) req.session = null;
+  }
+  req.user = user;
+
+  // CSRF tokeni (forma POST'lari uchun)
+  if (req.session && !req.session.csrf) req.session.csrf = crypto.randomBytes(16).toString('hex');
+
+  const settings = getSettings();
+  Object.assign(res.locals, {
+    lang, LANGS, t: req.t, L: localizer(lang), fmt, user, settings,
+    isAdmin: !!user && (user.role === 'admin' || user.role === 'owner'),
+    path: req.path, query: req.query,
+    csrf: req.session ? req.session.csrf : '',
+    navCategories: all('SELECT * FROM categories WHERE active = 1 ORDER BY sort, id'),
+    title: null, description: null, bodyClass: '',
+    icon: (name, cls = '') => `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`,
+    langNames: { uz: "O'zbekcha", ru: 'Русский', en: 'English' }
+  });
+  next();
+});
+
+// CSRF tekshiruvi: forma orqali yuborilgan POST so'rovlar uchun
+app.use((req, res, next) => {
+  if (req.method !== 'POST') return next();
+  const isJson = (req.headers['content-type'] || '').includes('application/json');
+  const token = isJson ? req.headers['x-csrf-token'] : (req.body && req.body._csrf);
+  if (req.is('multipart/form-data')) return next(); // multer'dan keyin tekshiriladi (admin.js)
+  if (!token || !req.session || token !== req.session.csrf) {
+    return res.status(403).send('CSRF token xato. Sahifani yangilab qayta urinib ko‘ring.');
+  }
+  next();
+});
+
+app.get('/lang/:code', (req, res) => {
+  const code = LANGS.includes(req.params.code) ? req.params.code : 'uz';
+  res.cookie('lang', code, { maxAge: 365 * 24 * 3600 * 1000, sameSite: 'lax' });
+  const back = req.get('referer');
+  res.redirect(back && back.startsWith(`${req.protocol}://${req.get('host')}`) ? back : '/');
+});
+
+app.use('/', require('./src/routes/auth'));
+app.use('/admin', require('./src/routes/admin'));
+app.use('/', require('./src/routes/public'));
+
+app.use((req, res) => res.status(404).render('404', { title: req.t('page_not_found') }));
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).send('Server xatosi');
+});
+
+app.listen(PORT, () => console.log(`Sayt ishga tushdi: http://localhost:${PORT}`));

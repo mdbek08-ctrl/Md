@@ -1,0 +1,43 @@
+<%- include('_top') %>
+<div class="a-top"><h1>Sayt sozlamalari</h1></div>
+<form method="post" action="/admin/settings" class="form-cols">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div>
+    <div class="card form-grid">
+      <h3 style="margin:0">Asosiy</h3>
+      <div class="field"><label>Sayt nomi (logotip yonidagi yozuv)</label><input class="input" name="site_name" value="<%= s.site_name || '' %>"></div>
+      <div class="form-row">
+        <div class="field"><label>Shior (o‘zbekcha)</label><input class="input" name="tagline_uz" value="<%= s.tagline_uz || '' %>"></div>
+        <div class="field"><label>Shior (ruscha)</label><input class="input" name="tagline_ru" value="<%= s.tagline_ru || '' %>"></div>
+      </div>
+      <div class="field"><label>Shior (inglizcha)</label><input class="input" name="tagline_en" value="<%= s.tagline_en || '' %>"></div>
+    </div>
+    <div class="card form-grid">
+      <h3 style="margin:0">Manzil va ish vaqti</h3>
+      <% [['uz', 'o‘zbekcha'], ['ru', 'ruscha'], ['en', 'inglizcha']].forEach(([l, n]) => { %>
+        <div class="form-row">
+          <div class="field"><label>Manzil (<%= n %>)</label><input class="input" name="address_<%= l %>" value="<%= s['address_' + l] || '' %>"></div>
+          <div class="field"><label>Ish vaqti (<%= n %>)</label><input class="input" name="hours_<%= l %>" value="<%= s['hours_' + l] || '' %>"></div>
+        </div>
+      <% }) %>
+      <div class="field"><label>Xarita havolasi (Yandex/Google embed URL, https:// bilan)</label><input class="input" name="map_embed" value="<%= s.map_embed || '' %>"></div>
+    </div>
+  </div>
+  <div>
+    <div class="card form-grid">
+      <h3 style="margin:0">Aloqa</h3>
+      <div class="field"><label>Telefon 1</label><input class="input" name="phone" value="<%= s.phone || '' %>"></div>
+      <div class="field"><label>Telefon 2</label><input class="input" name="phone2" value="<%= s.phone2 || '' %>"></div>
+      <div class="field"><label>Telegram havola</label><input class="input" name="telegram" value="<%= s.telegram || '' %>"></div>
+      <div class="field"><label>Instagram havola</label><input class="input" name="instagram" value="<%= s.instagram || '' %>"></div>
+      <div class="field"><label>YouTube havola</label><input class="input" name="youtube" value="<%= s.youtube || '' %>"></div>
+      <div class="field"><label>Facebook havola</label><input class="input" name="facebook" value="<%= s.facebook || '' %>"></div>
+      <div class="form-row">
+        <div class="field"><label>Muddatli to‘lov (oy)</label><input class="input" name="installment_months" value="<%= s.installment_months || 12 %>"></div>
+        <div class="field"><label>Dollar kursi (so‘m)</label><input class="input" name="usd_rate" value="<%= s.usd_rate || '' %>"></div>
+      </div>
+      <button class="btn btn-red btn-lg">Saqlash</button>
+    </div>
+  </div>
+</form>
+<%- include('_bottom') %>

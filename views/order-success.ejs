@@ -1,0 +1,13 @@
+<%- include('partials/top') %>
+<div class="container">
+  <div class="empty success-box">
+    <div class="e-icon"><%- icon('check') %></div>
+    <h3><%= t('order_success') %></h3>
+    <p><%= t('order_number') %>: <b>#<%= orderId %></b><br><%= t('order_success_sub') %></p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-red" href="/catalog"><%= t('go_catalog') %></a>
+      <% if (user) { %><a class="btn btn-light" href="/account"><%= t('my_orders') %></a><% } %>
+    </div>
+  </div>
+</div>
+<%- include('partials/bottom') %>

@@ -1,0 +1,35 @@
+<%- include('_top') %>
+<div class="a-top"><h1>Buyurtmalar</h1></div>
+<div class="tabs">
+  <a href="/admin/orders" class="<%= !status ? 'active' : '' %>">Barchasi</a>
+  <% STATUSES.forEach(s => { %><a href="/admin/orders?status=<%= s %>" class="<%= status === s ? 'active' : '' %>"><%= STATUS_UZ[s] %> <small><%= counts[s] || 0 %></small></a><% }) %>
+</div>
+<div class="card">
+  <form class="searchbar" method="get" style="margin-bottom:14px">
+    <% if (status) { %><input type="hidden" name="status" value="<%= status %>"><% } %>
+    <input class="input" name="q" value="<%= q %>" placeholder="Telefon, ism yoki buyurtma raqami">
+    <button class="btn btn-dark-red btn-sm" style="height:40px"><%- icon('search') %>Qidirish</button>
+  </form>
+  <div class="table-wrap"><table class="t">
+    <tr><th>#</th><th>Mijoz</th><th>Mahsulot</th><th>Summa</th><th>Yetkazish / To‘lov</th><th>Holat</th><th>Sana</th></tr>
+    <% orders.forEach(o => { %>
+      <tr>
+        <td><a href="/admin/orders/<%= o.id %>"><b>#<%= o.id %></b></a><% if (o.one_click) { %><br><span class="pill" style="font-size:10px">1 klik</span><% } %></td>
+        <td><%= o.name %><br><a class="muted" href="tel:<%= o.phone %>"><%= o.phone %></a></td>
+        <td><%= o.items || 0 %> dona</td>
+        <td><b><%= fmt(o.total) %></b></td>
+        <td class="muted"><%= DELIVERY_UZ[o.delivery] %><br><%= PAYMENT_UZ[o.payment] %></td>
+        <td>
+          <form class="inline-form" method="post" action="/admin/orders/<%= o.id %>/status">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <select class="select" name="status" onchange="this.form.submit()"><% STATUSES.forEach(s => { %><option value="<%= s %>" <%= o.status === s ? 'selected' : '' %>><%= STATUS_UZ[s] %></option><% }) %></select>
+          </form>
+        </td>
+        <td class="muted"><%= o.created_at.slice(0, 16) %></td>
+      </tr>
+    <% }) %>
+    <% if (!orders.length) { %><tr><td colspan="7" class="muted">Buyurtmalar yo‘q</td></tr><% } %>
+  </table></div>
+  <% if (pages > 1) { %><nav class="pagination"><% for (let i = 1; i <= pages; i++) { %><% if (i === page) { %><span class="active"><%= i %></span><% } else { %><a href="?status=<%= status %>&q=<%= encodeURIComponent(q) %>&page=<%= i %>"><%= i %></a><% } %><% } %></nav><% } %>
+</div>
+<%- include('_bottom') %>

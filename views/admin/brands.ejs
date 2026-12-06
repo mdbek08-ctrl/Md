@@ -1,0 +1,23 @@
+<%- include('_top') %>
+<div class="a-top"><h1>Brendlar</h1></div>
+<div class="form-cols">
+  <div class="card">
+    <div class="table-wrap"><table class="t">
+      <tr><th>Nomi</th><th>Mahsulotlar</th><th></th></tr>
+      <% brands.forEach(b => { %>
+        <tr>
+          <td><form class="inline-form" method="post" action="/admin/brands/<%= b.id %>"><input type="hidden" name="_csrf" value="<%= csrf %>"><input class="input" name="name" value="<%= b.name %>" style="width:200px"><button class="icon-btn" title="Saqlash"><%- icon('check') %></button></form></td>
+          <td><%= b.cnt %></td>
+          <td><form method="post" action="/admin/brands/<%= b.id %>/delete" data-confirm="Brendni o‘chirasizmi?"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="icon-btn danger"><%- icon('trash') %></button></form></td>
+        </tr>
+      <% }) %>
+    </table></div>
+  </div>
+  <form class="card form-grid" method="post" action="/admin/brands">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <h3 style="margin:0">Yangi brend</h3>
+    <div class="field"><label>Nomi</label><input class="input" name="name" required></div>
+    <button class="btn btn-red">Qo‘shish</button>
+  </form>
+</div>
+<%- include('_bottom') %>

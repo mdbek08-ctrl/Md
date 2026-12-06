@@ -1,0 +1,18 @@
+<%- include('../partials/top') %>
+<div class="container auth-wrap">
+  <div class="box">
+    <h1><%= t('register_title') %></h1>
+    <p class="sub"><%= settings.site_name %></p>
+    <% if (error) { %><div class="alert alert-err"><%= error %></div><% } %>
+    <form method="post" action="/register" class="form-grid">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <div class="field"><label><%= t('your_name') %></label><input class="input" name="name" required maxlength="80" value="<%= form.name || '' %>"></div>
+      <div class="field"><label><%= t('phone') %></label><div class="phone-input"><span>+998</span><input name="phone" type="tel" inputmode="tel" required placeholder="90 123 45 67" data-phone value="<%= (form.phone || '').replace(/^\+?998/, '') %>"></div></div>
+      <div class="field"><label><%= t('password') %></label><input class="input" type="password" name="password" required minlength="6" autocomplete="new-password"></div>
+      <div class="field"><label><%= t('password_repeat') %></label><input class="input" type="password" name="password2" required minlength="6" autocomplete="new-password"></div>
+      <button class="btn btn-red btn-lg btn-block" type="submit"><%= t('register') %></button>
+    </form>
+    <div class="auth-alt"><%= t('have_account') %> <a href="/login"><%= t('login') %></a></div>
+  </div>
+</div>
+<%- include('../partials/bottom') %>

@@ -1,0 +1,39 @@
+<%- include('_top') %>
+<% const c = edit || { tint: '#fdecea', active: 1, sort: categories.length }; %>
+<div class="a-top"><h1>Kategoriyalar</h1></div>
+<div class="form-cols">
+  <div class="card">
+    <div class="table-wrap"><table class="t">
+      <tr><th></th><th>Nomi (uz / ru / en)</th><th>Mahsulot</th><th>Tartib</th><th>Holat</th><th></th></tr>
+      <% categories.forEach(k => { %>
+        <tr>
+          <td><div class="t-img" style="background:<%= k.tint %>;display:grid;place-items:center"><% if (k.image) { %><img src="<%= k.image %>" style="width:40px;height:40px;object-fit:contain" alt=""><% } %></div></td>
+          <td class="t-name"><%= k.name_uz %><small><%= k.name_ru %> · <%= k.name_en %></small></td>
+          <td><%= k.cnt %></td><td><%= k.sort %></td>
+          <td><span class="pill <%= k.active ? 'on' : 'off' %>"><%= k.active ? 'Faol' : 'Yashirin' %></span></td>
+          <td><div class="actions">
+            <a class="icon-btn" href="/admin/categories?edit=<%= k.id %>"><%- icon('edit') %></a>
+            <form method="post" action="/admin/categories/<%= k.id %>/delete" data-confirm="Kategoriyani o‘chirasizmi? Mahsulotlar o‘chmaydi."><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="icon-btn danger"><%- icon('trash') %></button></form>
+          </div></td>
+        </tr>
+      <% }) %>
+    </table></div>
+  </div>
+  <form class="card form-grid" method="post" action="/admin/categories<%= edit ? '/' + edit.id : '' %>" enctype="multipart/form-data">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <h3 style="margin:0"><%= edit ? 'Tahrirlash' : 'Yangi kategoriya' %></h3>
+    <div class="field"><label>Nomi (o‘zbekcha) <span class="req">*</span></label><input class="input" name="name_uz" value="<%= c.name_uz || '' %>" required></div>
+    <div class="field"><label>Nomi (ruscha)</label><input class="input" name="name_ru" value="<%= c.name_ru || '' %>"></div>
+    <div class="field"><label>Nomi (inglizcha)</label><input class="input" name="name_en" value="<%= c.name_en || '' %>"></div>
+    <div class="form-row">
+      <div class="field"><label>Fon rangi</label><div class="color-input"><input type="color" name="tint" value="<%= c.tint %>"></div></div>
+      <div class="field"><label>Tartib raqami</label><input class="input" name="sort" value="<%= c.sort %>" inputmode="numeric"></div>
+    </div>
+    <label class="drop"><%- icon('image') %><br><span data-count>Rasm (shaffof PNG yaxshi ko‘rinadi)</span><input type="file" name="image" accept="image/*" data-preview="#catImg"></label>
+    <div class="img-grid" id="catImg"></div>
+    <label class="toggle"><input type="checkbox" name="active" value="1" <%= c.active ? 'checked' : '' %>>Saytda ko‘rinadi</label>
+    <button class="btn btn-red">Saqlash</button>
+    <% if (edit) { %><a class="btn btn-light" href="/admin/categories">Bekor qilish</a><% } %>
+  </form>
+</div>
+<%- include('_bottom') %>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="<%= lang %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title><%= title ? title + ' — ' : '' %><%= settings.site_name %><%= title ? '' : ' — ' + L(settings, 'tagline') %></title>
+  <meta name="description" content="<%= description || L(settings, 'tagline') %>">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=1">
+</head>
+<body class="<%= bodyClass %>">
+<%- include('icons') %>
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="/" class="logo">
+      <span class="logo-mark"><svg class="icon" style="stroke-width:2.2"><use href="#i-machine"/></svg></span>
+      <span class="logo-text"><%= settings.site_name %><small><%= L(settings, 'tagline') %></small></span>
+    </a>
+    <nav class="hnav">
+      <a href="/catalog?sale=1"><%- icon('tag') %><%= t('sales') %></a>
+      <a href="/page/faq"><%- icon('book') %><%= t('useful') %></a>
+    </nav>
+    <button class="catalog-btn" data-mega-toggle aria-expanded="false"><%- icon('grid') %><%= t('catalog') %><%- icon('chev-down', 'chev') %></button>
+    <div class="search" data-search>
+      <form action="/search" method="get" role="search">
+        <%- icon('search') %>
+        <input type="search" name="q" value="<%= typeof q !== 'undefined' ? q : '' %>" placeholder="<%= t('search_ph') %>" autocomplete="off" aria-label="<%= t('search') %>">
+        <button class="search-submit" type="submit"><%= t('search') %></button>
+      </form>
+      <div class="suggest hidden"></div>
+    </div>
+    <div class="hicons">
+      <a class="hicon" href="/favorites"><%- icon('heart') %><span class="lbl"><%= t('favorites') %></span><span class="badge-count" data-fav-count></span></a>
+      <a class="hicon" href="/cart"><%- icon('cart') %><span class="lbl"><%= t('cart') %></span><span class="badge-count" data-cart-count></span></a>
+      <% if (isAdmin) { %>
+        <a class="hicon" href="/admin"><%- icon('settings') %><span class="lbl">Admin</span></a>
+      <% } %>
+      <a class="hicon" href="<%= user ? '/account' : '/login' %>"><%- icon('user') %><span class="lbl"><%= user ? t('profile') : t('login') %></span></a>
+    </div>
+    <%- include('lang') %>
+  </div>
+  <div class="container m-header">
+    <a href="/" class="logo">
+      <span class="logo-mark"><svg class="icon" style="stroke-width:2.2"><use href="#i-machine"/></svg></span>
+      <span class="logo-text"><%= settings.site_name %></span>
+    </a>
+    <% if (isAdmin) { %><a class="m-icon" href="/admin" aria-label="Admin"><%- icon('settings') %></a><% } %>
+    <a class="m-icon" href="/favorites" aria-label="<%= t('favorites') %>"><%- icon('heart') %><span class="badge-count" data-fav-count></span></a>
+    <a class="m-icon" href="/cart" aria-label="<%= t('cart') %>"><%- icon('cart') %><span class="badge-count" data-cart-count></span></a>
+    <%- include('lang') %>
+  </div>
+  <div class="container m-search-row">
+    <div class="search" data-search>
+      <form action="/search" method="get" role="search">
+        <%- icon('search') %>
+        <input type="search" name="q" value="<%= typeof q !== 'undefined' ? q : '' %>" placeholder="<%= t('search_ph') %>" autocomplete="off" aria-label="<%= t('search') %>">
+        <button class="search-submit" type="submit"><%= t('search') %></button>
+      </form>
+      <div class="suggest hidden"></div>
+    </div>
+  </div>
+  <div class="mega" id="mega">
+    <div class="container mega-grid">
+      <% navCategories.forEach(c => { %>
+        <a class="mega-item" href="/catalog/<%= c.slug %>">
+          <span class="mi-img" style="background:<%= c.tint %>"><% if (c.image) { %><img src="<%= c.image %>" alt="" loading="lazy"><% } %></span>
+          <span><%= L(c, 'name') %></span>
+        </a>
+      <% }) %>
+      <a class="mega-item" href="/catalog"><span class="mi-img" style="background:var(--red-soft);color:var(--red)"><%- icon('grid') %></span><span><%= t('all_products') %></span></a>
+    </div>
+  </div>
+</header>
+<div class="overlay" id="overlay"></div>
+<main>

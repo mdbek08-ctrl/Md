@@ -1,0 +1,126 @@
+<%- include('partials/top') %>
+<% const name = L(product, 'name'); const full = Math.round(product.rating || 0); %>
+<div class="container product-page">
+  <nav class="crumbs">
+    <a href="/"><%= t('home') %></a><%- icon('chev-right') %><a href="/catalog"><%= t('catalog') %></a>
+    <% if (product.cat_slug) { %><%- icon('chev-right') %><a href="/catalog/<%= product.cat_slug %>"><%= L({ name_uz: product.cat_name_uz, name_ru: product.cat_name_ru, name_en: product.cat_name_en }, 'name') %></a><% } %>
+    <%- icon('chev-right') %><span><%= name %></span>
+  </nav>
+
+  <div class="product-wrap" data-product='<%= JSON.stringify({ id: product.id, name, price: product.price, image: product.images[0], slug: product.slug }) %>'>
+    <div class="gallery">
+      <div class="gallery-main" data-zoom>
+        <% if (product.discount) { %><span class="pbadge">−<%= product.discount %>%</span><% } %>
+        <img src="<%= product.images[0] %>" alt="<%= name %>" data-main-img>
+        <button class="zoom-btn" type="button" aria-label="zoom"><%- icon('zoom') %></button>
+      </div>
+      <% if (product.images.length > 1) { %>
+        <div class="thumbs">
+          <% product.images.forEach((src, i) => { %><button type="button" class="<%= i ? '' : 'active' %>" data-thumb="<%= src %>"><img src="<%= src %>" alt=""></button><% }) %>
+        </div>
+      <% } %>
+      <details class="panel" open>
+        <summary><span><%= t('about_product') %></span><%- icon('chev-down') %></summary>
+        <div class="panel-body desc"><%= L(product, 'desc') %></div>
+      </details>
+    </div>
+
+    <div>
+      <h1 class="p-title"><%= name %> <svg class="verified"><use href="#i-verified"/></svg></h1>
+      <% if (product.brand_name) { %><div class="p-brand"><%= product.brand_name %></div><% } %>
+      <div class="p-meta">
+        <span class="stars"><% for (let i = 1; i <= 5; i++) { %><svg class="icon<%= i <= full ? ' on' : '' %>"><use href="#i-star"/></svg><% } %></span>
+        <span><%= Number(product.rating).toFixed(1) %> · <%= product.reviews_count %></span>
+        <% if (product.stock > 0) { %><span class="stock-ok"><%- icon('check') %><%= t('in_stock') %>: <%= product.stock %> <%= t('pcs') %></span><% } else { %><span class="stock-no"><%= t('out_of_stock') %></span><% } %>
+        <% if (product.sku) { %><span><%= t('sku') %>: <%= product.sku %></span><% } %>
+      </div>
+
+      <div class="price-box">
+        <div>
+          <% if (settings.usd_rate && Number(settings.usd_rate) > 0) { %>
+          <div class="currency-switch" data-currency><button class="active" data-cur="uzs" type="button">UZS</button><button data-cur="usd" type="button">USD</button></div>
+          <% } %>
+          <div class="p-price" data-price-uzs="<%= product.price %>"><%= fmt(product.price) %> <%= t('sum') %></div>
+          <% if (product.old_price && product.old_price > product.price) { %>
+            <div class="p-old" data-price-uzs="<%= product.old_price %>"><%= fmt(product.old_price) %> <%= t('sum') %></div>
+            <div class="p-save"><%- icon('trend') %><%= t('savings') %> <%= fmt(product.old_price - product.price) %> <%= t('sum') %></div>
+          <% } %>
+        </div>
+        <div class="install-card" data-installment="<%= product.price %>">
+          <h4><%= t('installment') %></h4>
+          <div class="install-tabs">
+            <% [3, 6, 12].forEach(m => { %><button type="button" data-months="<%= m %>" class="<%= m === 12 ? 'active' : '' %>"><%= m %> <%= t('months') %></button><% }) %>
+          </div>
+          <div class="install-sum"><span data-monthly><%= fmt(Math.ceil(product.price / 12)) %></span> <%= t('sum') %> <small>/ <%= t('per_month') %></small></div>
+        </div>
+      </div>
+
+      <div class="p-tools">
+        <button type="button" data-fav><%- icon('heart') %><span><%= t('to_favorites') %></span></button>
+        <button type="button" data-share><%- icon('share') %><%= t('share') %></button>
+        <% if (settings.telegram) { %><a href="<%= settings.telegram %>" target="_blank" rel="noopener"><%- icon('send') %><%= t('ask_question') %></a><% } %>
+        <a href="#reviews"><%- icon('message') %><%= t('write_review') %></a>
+      </div>
+
+      <% if (product.stock > 0) { %>
+      <div class="buy-row">
+        <div class="qty"><button type="button" data-qty="-1" aria-label="-"><%- icon('minus') %></button><input type="number" value="1" min="1" max="<%= product.stock %>" data-qty-input aria-label="<%= t('qty') %>"><button type="button" data-qty="1" aria-label="+"><%- icon('plus') %></button></div>
+        <button class="btn btn-outline" data-buy><%- icon('bag') %><%= t('buy_one_click') %></button>
+        <button class="btn btn-red" data-add-qty><%- icon('cart') %><%= t('add_to_cart') %></button>
+      </div>
+      <% } %>
+
+      <% if (specs.length) { %>
+      <details class="panel" open>
+        <summary><span><%= t('specs') %></span><%- icon('chev-down') %></summary>
+        <div class="panel-body">
+          <table class="specs-table">
+            <% specs.forEach(([k, v]) => { %><tr><td><%= k %></td><td><%= v %></td></tr><% }) %>
+          </table>
+        </div>
+      </details>
+      <% } %>
+
+      <div class="info-note"><%- icon('clock') %><span><%= t('delivery_note') %></span></div>
+      <div class="info-note green"><%- icon('shield') %><span><%= t('warranty_note') %></span></div>
+
+      <details class="panel" id="reviews" <%= reviewSent || reviews.length ? 'open' : '' %>>
+        <summary><span><%= t('reviews') %> (<%= reviews.length %>)</span><%- icon('chev-down') %></summary>
+        <div class="panel-body">
+          <% if (reviewSent) { %><div class="alert alert-ok"><%= t('review_sent') %></div><% } %>
+          <div class="reviews-list">
+            <% if (!reviews.length) { %><p class="muted" style="margin:0"><%= t('no_reviews') %></p><% } %>
+            <% reviews.forEach(r => { %>
+              <div class="review">
+                <div class="review-head"><b><%= r.name %></b><span class="muted" style="font-size:12px"><%= r.created_at.slice(0, 10) %></span></div>
+                <span class="stars"><% for (let i = 1; i <= 5; i++) { %><svg class="icon<%= i <= r.rating ? ' on' : '' %>"><use href="#i-star"/></svg><% } %></span>
+                <% if (r.text) { %><p><%= r.text %></p><% } %>
+              </div>
+            <% }) %>
+          </div>
+          <form method="post" action="/product/<%= product.slug %>/review" class="form-grid" style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <b><%= t('write_review') %></b>
+            <div class="field"><label><%= t('your_rating') %></label>
+              <div class="star-input"><% for (let i = 5; i >= 1; i--) { %><input type="radio" name="rating" value="<%= i %>" id="r<%= i %>" <%= i === 5 ? 'checked' : '' %>><label for="r<%= i %>"><svg class="icon"><use href="#i-star"/></svg></label><% } %></div>
+            </div>
+            <% if (!user) { %><div class="field"><label><%= t('your_name') %></label><input class="input" name="name" required maxlength="60"></div><% } %>
+            <div class="field"><label><%= t('your_review') %></label><textarea class="textarea" name="text" maxlength="2000"></textarea></div>
+            <button class="btn btn-dark-red" type="submit" style="justify-self:start"><%= t('send') %></button>
+          </form>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <% if (similar.length) { %>
+  <section class="section">
+    <div class="section-head">
+      <div class="section-title"><h2><%= t('similar') %></h2></div>
+      <% if (product.cat_slug) { %><a class="see-all" href="/catalog/<%= product.cat_slug %>"><%= t('view_all') %> <%- icon('arrow-right') %></a><% } %>
+    </div>
+    <div class="scroller"><% similar.forEach(p => { %><%- include('partials/product-card', { p }) %><% }) %></div>
+  </section>
+  <% } %>
+</div>
+<%- include('partials/bottom') %>

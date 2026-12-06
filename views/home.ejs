@@ -1,0 +1,127 @@
+<%- include('partials/top') %>
+<div class="container">
+  <section class="hero">
+    <div class="slider" data-slider>
+      <div class="slides">
+        <% banners.forEach((b, i) => { %>
+          <div class="slide" style="background:<%= b.bg || '#fdecea' %>">
+            <div class="slide-text">
+              <span class="slide-kicker"><%- icon('percent') %><%= t('big_discounts') %></span>
+              <h2><%= L(b, 'title') %></h2>
+              <p><%= L(b, 'text') %></p>
+              <% if (b.link) { %><a href="<%= b.link %>" class="btn btn-dark-red btn-lg"><%= L(b, 'button') || t('view_all') %></a><% } %>
+            </div>
+            <div class="slide-img"><% if (b.image) { %><img src="<%= b.image %>" alt="" <%= i ? 'loading=lazy' : '' %>><% } %></div>
+          </div>
+        <% }) %>
+      </div>
+      <% if (banners.length > 1) { %>
+        <button class="slider-arrow prev" data-prev aria-label="prev"><%- icon('chev-left') %></button>
+        <button class="slider-arrow next" data-next aria-label="next"><%- icon('chev-right') %></button>
+        <div class="slider-dots"><% banners.forEach((b, i) => { %><button data-dot="<%= i %>" class="<%= i ? '' : 'active' %>" aria-label="<%= i + 1 %>"></button><% }) %></div>
+        <div class="slider-counter"><span data-current>1</span> / <%= banners.length %></div>
+      <% } %>
+    </div>
+    <a class="promo-card" href="/page/delivery">
+      <h3><%= t('installment') %></h3>
+      <p><%= t('adv_install_sub') %></p>
+      <div class="promo-art"><div class="card-back"></div><div class="card-front"><div><b><%= settings.installment_months || 12 %></b><small><%= t('months') %></small></div></div></div>
+      <div class="promo-steps">
+        <div><%- icon('check') %>Uzcard / Humo</div>
+        <div><%- icon('check') %>Click · Payme</div>
+        <div><%- icon('check') %><%= t('adv_warranty') %></div>
+      </div>
+      <span class="promo-link"><%= t('delivery_payment') %> <%- icon('arrow-right') %></span>
+    </a>
+  </section>
+
+  <section class="section">
+    <div class="section-head plain"><h2 style="font-weight:800;letter-spacing:-.02em"><%= t('categories_title') %></h2></div>
+    <div class="cat-grid">
+      <% categories.forEach(c => { %>
+        <a class="cat-card" href="/catalog/<%= c.slug %>" style="background:<%= c.tint %>">
+          <span class="cat-blob"></span>
+          <h3><%= L(c, 'name') %></h3>
+          <span class="arrow"><%- icon('arrow-right') %></span>
+          <% if (c.image) { %><img src="<%= c.image %>" alt="" loading="lazy"><% } %>
+        </a>
+      <% }) %>
+    </div>
+  </section>
+
+  <div class="section" style="padding-top:22px">
+    <div class="chips">
+      <a class="chip" href="/catalog?hit=1"><%- icon('fire') %><%= t('hits') %></a>
+      <a class="chip" href="/catalog?sale=1"><%- icon('tag') %><%= t('sales') %></a>
+      <a class="chip" href="/catalog?new=1"><%- icon('sparkle') %><%= t('new_items') %></a>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:12px">
+    <div class="section-head plain">
+      <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+        <h2 style="font-weight:800;letter-spacing:-.02em"><%= t('popular') %></h2>
+        <a class="see-all-btn" href="/catalog?sort=popular"><%= t('all_popular') %> <%- icon('chev-right') %></a>
+      </div>
+    </div>
+    <div class="grid"><% popular.forEach(p => { %><%- include('partials/product-card', { p }) %><% }) %></div>
+  </section>
+
+  <% if (sale.length) { %>
+  <section class="section">
+    <div class="section-head">
+      <div class="section-title"><div><h2><%- icon('percent') %><%= t('big_discounts') %></h2><p><%= t('big_discounts_sub') %></p></div></div>
+      <a class="see-all" href="/catalog?sale=1&sort=discount"><%= t('view_all') %> <%- icon('arrow-right') %></a>
+    </div>
+    <div class="scroller"><% sale.forEach(p => { %><%- include('partials/product-card', { p }) %><% }) %></div>
+  </section>
+  <% } %>
+
+  <% if (fresh.length) { %>
+  <section class="section">
+    <div class="section-head">
+      <div class="section-title"><h2><%- icon('sparkle') %><%= t('new_items') %></h2></div>
+      <a class="see-all" href="/catalog?new=1&sort=new"><%= t('view_all') %> <%- icon('arrow-right') %></a>
+    </div>
+    <div class="scroller"><% fresh.forEach(p => { %><%- include('partials/product-card', { p }) %><% }) %></div>
+  </section>
+  <% } %>
+
+  <% if (parts.length) { %>
+  <section class="section">
+    <div class="section-head">
+      <div class="section-title"><div><h2><%- icon('wrench') %><%= t('parts_title') %></h2><p><%= t('parts_sub') %></p></div></div>
+      <a class="see-all" href="/catalog/zapchastlar"><%= t('view_all') %> <%- icon('arrow-right') %></a>
+    </div>
+    <div class="scroller"><% parts.forEach(p => { %><%- include('partials/product-card', { p }) %><% }) %></div>
+  </section>
+  <% } %>
+
+  <section class="section">
+    <div class="section-head"><div class="section-title"><h2><%= t('brands') %></h2></div></div>
+    <div class="brands">
+      <% brands.forEach(b => { %>
+        <a class="brand-card" href="/catalog?brand=<%= b.id %>"><div><%= b.name %><small><%= b.cnt %> <%= t('products_count') %></small></div></a>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="advantages">
+      <div class="adv"><span class="adv-icon"><%- icon('truck') %></span><div><b><%= t('adv_delivery') %></b><span><%= t('adv_delivery_sub') %></span></div></div>
+      <div class="adv"><span class="adv-icon"><%- icon('shield') %></span><div><b><%= t('adv_warranty') %></b><span><%= t('adv_warranty_sub') %></span></div></div>
+      <div class="adv"><span class="adv-icon"><%- icon('wallet') %></span><div><b><%= t('adv_install') %></b><span><%= t('adv_install_sub') %></span></div></div>
+      <div class="adv"><span class="adv-icon"><%- icon('wrench') %></span><div><b><%= t('adv_service') %></b><span><%= t('adv_service_sub') %></span></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="socials-grid">
+      <a class="social-card" href="<%= settings.instagram || '#' %>" target="_blank" rel="noopener"><span class="s-ico s-ig"><%- icon('instagram') %></span><b>Instagram</b><span>@<%= settings.site_name.toLowerCase() %></span></a>
+      <a class="social-card" href="<%= settings.telegram || '#' %>" target="_blank" rel="noopener"><span class="s-ico s-tg"><%- icon('send') %></span><b>Telegram</b><span><%= t('telegram_channel') %></span></a>
+      <a class="social-card" href="<%= settings.youtube || '#' %>" target="_blank" rel="noopener"><span class="s-ico s-yt"><%- icon('youtube') %></span><b>YouTube</b><span>Video</span></a>
+      <a class="social-card" href="<%= settings.facebook || '#' %>" target="_blank" rel="noopener"><span class="s-ico s-fb"><%- icon('facebook') %></span><b>Facebook</b><span><%= settings.site_name %></span></a>
+    </div>
+  </section>
+</div>
+<%- include('partials/bottom') %>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> — Admin · <%= settings.site_name %></title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=1">
+  <link rel="stylesheet" href="/css/admin.css?v=1">
+</head>
+<body class="admin">
+<%- include('../partials/icons') %>
+<% if (flash) { %><div class="flash <%= flash.type %>" data-flash><%= flash.msg %></div><% } %>
+<div class="a-mobile-bar">
+  <button class="icon-btn" data-side-open aria-label="Menyu"><%- icon('menu') %></button>
+  <b><%= title %></b>
+  <a class="icon-btn" href="/" target="_blank" aria-label="Sayt"><%- icon('external') %></a>
+</div>
+<div class="a-layout">
+  <aside class="a-side" id="aside">
+    <a href="/admin" class="logo">
+      <span class="logo-mark"><svg class="icon" style="stroke-width:2.2"><use href="#i-machine"/></svg></span>
+      <span class="logo-text"><%= settings.site_name %><small>Admin panel</small></span>
+    </a>
+    <% const nav = [
+      ['/admin', 'chart', 'Boshqaruv paneli'],
+      ['/admin/orders', 'package', 'Buyurtmalar', newOrders],
+      ['/admin/products', 'bag', 'Mahsulotlar'],
+      ['/admin/categories', 'grid', 'Kategoriyalar'],
+      ['/admin/brands', 'tag', 'Brendlar'],
+      ['/admin/banners', 'image', 'Bannerlar'],
+      ['/admin/reviews', 'message', 'Sharhlar', pendingReviews],
+      ['/admin/users', 'users', 'Foydalanuvchilar']
+    ];
+    if (isOwner) nav.push(['/admin/settings', 'settings', 'Sozlamalar']);
+    const base = path.replace(/\/$/, '') || '/admin';
+    %>
+    <nav class="a-nav">
+      <% nav.forEach(([href, ic, label, cnt]) => { const active = href === '/admin' ? base === '/admin' : base.startsWith(href); %>
+        <a href="<%= href %>" class="<%= active ? 'active' : '' %>"><%- icon(ic) %><%= label %><% if (cnt) { %><span class="cnt"><%= cnt %></span><% } %></a>
+      <% }) %>
+      <div class="a-nav-sep"></div>
+      <a href="/" target="_blank"><%- icon('external') %>Saytni ochish</a>
+      <a href="/account"><%- icon('user') %>Profilim</a>
+    </nav>
+    <div class="a-user">
+      <b><%= user.name %></b>
+      <span class="muted"><%= user.phone %> · <%= user.role === 'owner' ? 'Bosh admin' : 'Admin' %></span>
+      <form method="post" action="/logout" style="margin-top:8px"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn-white btn-sm btn-block"><%- icon('logout') %>Chiqish</button></form>
+    </div>
+  </aside>
+  <main class="a-main">

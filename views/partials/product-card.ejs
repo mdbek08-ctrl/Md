@@ -1,0 +1,36 @@
+<%
+  const name = L(p, 'name');
+  const full = Math.round(p.rating || 0);
+%>
+<div class="pcard<%= p.stock > 0 ? '' : ' oos' %>" data-product='<%= JSON.stringify({ id: p.id, name, price: p.price, image: p.images[0], slug: p.slug }) %>'>
+  <a class="pcard-media" href="/product/<%= p.slug %>">
+    <img src="<%= p.images[0] %>" alt="<%= name %>" loading="lazy">
+    <% if (p.images[1]) { %><img class="alt" src="<%= p.images[1] %>" alt="" loading="lazy"><% } %>
+  </a>
+  <div class="pbadges">
+    <% if (p.discount) { %><span class="pbadge">−<%= p.discount %>%</span><% } %>
+    <% if (p.is_hit) { %><span class="pbadge red"><%- icon('fire') %><%= t('hit') %></span><% } else if (p.is_new) { %><span class="pbadge green"><%= t('new_badge') %></span><% } %>
+    <span class="pbadge-icons">
+      <% if (p.price >= 1000000) { %><span class="pbadge-icon truck" title="<%= t('adv_delivery') %>"><%- icon('truck') %></span><% } %>
+      <% if (p.cat_slug && ['maishiy','sanoat','overlok','kashta','motorlar'].includes(p.cat_slug)) { %><span class="pbadge-icon shield" title="<%= t('adv_warranty') %>"><%- icon('shield') %></span><% } %>
+    </span>
+  </div>
+  <button class="fav-btn" data-fav aria-label="<%= t('to_favorites') %>"><%- icon('heart') %></button>
+  <div class="pcard-body">
+    <div class="rating">
+      <span class="stars"><% for (let i = 1; i <= 5; i++) { %><svg class="icon<%= i <= full ? ' on' : '' %>"><use href="#i-star"/></svg><% } %></span>
+      <% if (p.reviews_count) { %><span><%= Number(p.rating).toFixed(1) %> · <%= p.reviews_count %></span><% } else { %><span class="rate-it"><%= t('rate_it') %></span><% } %>
+    </div>
+    <a class="pcard-name" href="/product/<%= p.slug %>"><%= name %> <svg class="verified"><use href="#i-verified"/></svg></a>
+    <div class="pcard-price"><%= fmt(p.price) %> <%= t('sum') %></div>
+    <div class="pcard-old"><%= p.old_price && p.old_price > p.price ? fmt(p.old_price) + ' ' + t('sum') : '' %></div>
+    <div class="pcard-actions">
+      <% if (p.stock > 0) { %>
+        <button class="buy" data-buy><%- icon('bag') %><span><%= t('buy') %></span></button>
+        <button class="tocart" data-add aria-label="<%= t('add_to_cart') %>"><%- icon('cart-plus') %></button>
+      <% } else { %>
+        <button class="buy" disabled style="background:#c7c7cc"><%= t('out_of_stock') %></button>
+      <% } %>
+    </div>
+  </div>
+</div>

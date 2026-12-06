@@ -1,0 +1,38 @@
+  </main>
+</div>
+<div class="overlay" id="overlay"></div>
+<script>
+(() => {
+  const aside = document.getElementById('aside'), ov = document.getElementById('overlay');
+  document.querySelector('[data-side-open]')?.addEventListener('click', () => { aside.classList.add('open'); ov.classList.add('show'); });
+  ov.addEventListener('click', () => { aside.classList.remove('open'); ov.classList.remove('show'); });
+  const f = document.querySelector('[data-flash]'); if (f) setTimeout(() => f.remove(), 3500);
+  document.addEventListener('submit', e => { const m = e.target.dataset.confirm; if (m && !confirm(m)) e.preventDefault(); });
+  document.querySelectorAll('[data-lang-tabs]').forEach(box => {
+    const btns = box.querySelectorAll('[data-lt]');
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(x => x.classList.toggle('active', x === b));
+      box.querySelectorAll('[data-lp]').forEach(p => p.classList.toggle('active', p.dataset.lp === b.dataset.lt));
+    }));
+  });
+  document.querySelectorAll('input[type=file][data-preview]').forEach(inp => inp.addEventListener('change', () => {
+    const out = document.querySelector(inp.dataset.preview); if (!out) return;
+    out.innerHTML = '';
+    [...inp.files].forEach(f => { const d = document.createElement('div'); d.className = 'img-item'; d.innerHTML = '<img>'; d.firstChild.src = URL.createObjectURL(f); out.appendChild(d); });
+    const lbl = inp.closest('.drop')?.querySelector('[data-count]'); if (lbl) lbl.textContent = inp.files.length + ' ta fayl tanlandi';
+  }));
+  // Rasmlar tartibini sudrab o'zgartirish
+  const grid = document.querySelector('[data-sortable]');
+  if (grid) {
+    let drag;
+    const sync = () => { document.querySelector('[name=image_order]').value = [...grid.children].map(x => x.dataset.src).join(','); };
+    grid.addEventListener('dragstart', e => { drag = e.target.closest('.img-item'); });
+    grid.addEventListener('dragover', e => { e.preventDefault(); const over = e.target.closest('.img-item'); if (over && over !== drag) { const r = over.getBoundingClientRect(); grid.insertBefore(drag, e.clientX > r.left + r.width / 2 ? over.nextSibling : over); } });
+    grid.addEventListener('drop', e => { e.preventDefault(); sync(); });
+    grid.addEventListener('change', e => { if (e.target.name === 'remove_images') e.target.closest('.img-item').classList.toggle('removed', e.target.checked); });
+    sync();
+  }
+})();
+</script>
+</body>
+</html>

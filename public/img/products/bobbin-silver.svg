@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f6f6f8"/></linearGradient>
+  <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<ellipse cx="200" cy="330" rx="150" ry="16" fill="#000" opacity=".07"/>
+
+  <g>
+    <circle cx="140" cy="170" r="62" fill="#cfd2d6"/><circle cx="140" cy="170" r="50" fill="#90a4ae"/>
+    <circle cx="140" cy="170" r="44" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><circle cx="140" cy="170" r="37" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><circle cx="140" cy="170" r="30" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><circle cx="140" cy="170" r="23" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+    <circle cx="140" cy="170" r="14" fill="#e8eaed"/><circle cx="140" cy="170" r="5" fill="#9aa0a6"/></g><g>
+    <circle cx="260" cy="170" r="62" fill="#cfd2d6"/><circle cx="260" cy="170" r="50" fill="#90a4ae"/>
+    <circle cx="260" cy="170" r="44" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><circle cx="260" cy="170" r="37" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><circle cx="260" cy="170" r="30" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><circle cx="260" cy="170" r="23" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+    <circle cx="260" cy="170" r="14" fill="#e8eaed"/><circle cx="260" cy="170" r="5" fill="#9aa0a6"/></g><g>
+    <circle cx="200" cy="260" r="62" fill="#cfd2d6"/><circle cx="200" cy="260" r="50" fill="#90a4ae"/>
+    <circle cx="200" cy="260" r="44" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><circle cx="200" cy="260" r="37" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><circle cx="200" cy="260" r="30" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><circle cx="200" cy="260" r="23" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+    <circle cx="200" cy="260" r="14" fill="#e8eaed"/><circle cx="200" cy="260" r="5" fill="#9aa0a6"/></g>
+</svg>

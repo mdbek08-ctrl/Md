@@ -1,0 +1,90 @@
+</main>
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="logo">
+        <span class="logo-mark"><svg class="icon" style="stroke-width:2.2"><use href="#i-machine"/></svg></span>
+        <span class="logo-text"><%= settings.site_name %><small><%= L(settings, 'tagline') %></small></span>
+      </a>
+      <p class="f-about"><%= t('footer_about') %></p>
+      <div class="f-social">
+        <% if (settings.instagram) { %><a href="<%= settings.instagram %>" target="_blank" rel="noopener" aria-label="Instagram"><%- icon('instagram') %></a><% } %>
+        <% if (settings.telegram) { %><a href="<%= settings.telegram %>" target="_blank" rel="noopener" aria-label="Telegram"><%- icon('send') %></a><% } %>
+        <% if (settings.youtube) { %><a href="<%= settings.youtube %>" target="_blank" rel="noopener" aria-label="YouTube"><%- icon('youtube') %></a><% } %>
+        <% if (settings.facebook) { %><a href="<%= settings.facebook %>" target="_blank" rel="noopener" aria-label="Facebook"><%- icon('facebook') %></a><% } %>
+      </div>
+      <% if (settings.telegram) { %><a class="f-tg" href="<%= settings.telegram %>" target="_blank" rel="noopener"><%- icon('send') %><span><%= t('telegram_channel') %></span></a><% } %>
+    </div>
+    <div>
+      <h4><%= t('catalog') %></h4>
+      <ul>
+        <% navCategories.forEach(c => { %><li><a href="/catalog/<%= c.slug %>"><%= L(c, 'name') %></a></li><% }) %>
+      </ul>
+    </div>
+    <div>
+      <h4><%= t('navigation') %></h4>
+      <ul>
+        <li><a href="/catalog"><%= t('all_products') %></a></li>
+        <li><a href="/catalog?sale=1"><%= t('sales') %></a></li>
+        <li><a href="/cart"><%= t('cart') %></a></li>
+        <li><a href="/page/about"><%= t('about_us') %></a></li>
+        <li><a href="/page/delivery"><%= t('delivery_payment') %></a></li>
+        <li><a href="/page/warranty"><%= t('warranty_return') %></a></li>
+        <li><a href="/page/faq"><%= t('faq') %></a></li>
+        <li><a href="/contacts"><%= t('contacts') %></a></li>
+      </ul>
+    </div>
+    <div>
+      <h4><%= t('contacts') %></h4>
+      <ul class="f-contacts">
+        <% if (settings.phone) { %><li><%- icon('phone') %><a href="tel:<%= settings.phone.replace(/[^\d+]/g, '') %>"><%= settings.phone %></a></li><% } %>
+        <% if (settings.phone2) { %><li><%- icon('phone') %><a href="tel:<%= settings.phone2.replace(/[^\d+]/g, '') %>"><%= settings.phone2 %></a></li><% } %>
+        <% if (settings.telegram) { %><li><%- icon('send') %><a href="<%= settings.telegram %>" target="_blank" rel="noopener">Telegram</a></li><% } %>
+        <li><%- icon('pin') %><span><%= L(settings, 'address') %></span></li>
+        <li><%- icon('clock') %><span><%= t('work_hours') %>: <%= L(settings, 'hours') %></span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bottom">© <%= new Date().getFullYear() %> <%= settings.site_name %>. <%= t('rights') %></div>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="/" class="<%= path === '/' ? 'active' : '' %>"><%- icon('home') %><%= t('home') %></a>
+  <a href="#" data-mega-toggle class="<%= path.startsWith('/catalog') ? 'active' : '' %>"><%- icon('grid') %><%= t('catalog') %></a>
+  <a href="/cart" class="<%= path === '/cart' ? 'active' : '' %>"><%- icon('cart') %><%= t('cart') %><span class="badge-count" data-cart-count></span></a>
+  <a href="/favorites" class="<%= path === '/favorites' ? 'active' : '' %>"><%- icon('heart') %><%= t('favorites') %><span class="badge-count" data-fav-count></span></a>
+  <a href="<%= user ? '/account' : '/login' %>" class="<%= ['/account','/login','/register'].includes(path) ? 'active' : '' %>"><%- icon('user') %><%= t('profile') %></a>
+</nav>
+
+<div class="modal" id="oneClick" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" data-close aria-label="<%= t('close') %>"><%- icon('x') %></button>
+    <h3><%= t('one_click_title') %></h3>
+    <p class="sub"><%= t('one_click_sub') %></p>
+    <div class="modal-prod"><img alt=""><div><b></b><span></span></div></div>
+    <form class="form-grid" data-one-click>
+      <input type="hidden" name="id">
+      <div class="field"><label><%= t('your_name') %> <span class="req">*</span></label><input class="input" name="name" required maxlength="80" value="<%= user ? user.name : '' %>"></div>
+      <div class="field"><label><%= t('phone') %> <span class="req">*</span></label>
+        <div class="phone-input"><span>+998</span><input name="phone" type="tel" inputmode="tel" required placeholder="90 123 45 67" value="<%= user ? user.phone.replace('+998', '') : '' %>" data-phone></div></div>
+      <div class="alert alert-err hidden" data-err></div>
+      <button class="btn btn-red btn-lg btn-block" type="submit"><%= t('confirm_order') %></button>
+    </form>
+  </div>
+</div>
+<div class="lightbox" id="lightbox"><button class="modal-close" data-close aria-label="<%= t('close') %>"><%- icon('x') %></button><img alt=""></div>
+<div class="toast-wrap" id="toasts"></div>
+
+<script>window.APP = <%- JSON.stringify({
+  lang, csrf, sum: t('sum'),
+  months: Number(settings.installment_months) || 12,
+  usd: Number(settings.usd_rate) || 0,
+  t: {
+    added_to_cart: t('added_to_cart'), cart: t('cart'), added_to_fav: t('added_to_fav'), removed_from_fav: t('removed_from_fav'),
+    link_copied: t('link_copied'), in_cart: t('in_cart'), remove: t('remove'), view_all: t('view_all'), per_month: t('per_month'),
+    understood: t('understood'), favorites: t('favorites'), fav_tip: t('fav_empty_sub'), buy: t('buy'), out_of_stock: t('out_of_stock')
+  }
+}).replace(/</g, '\\u003c') %>;</script>
+<script src="/js/app.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<%- include('partials/top') %>
+<%
+  const qs = (over) => {
+    const p = new URLSearchParams();
+    const base = Object.assign({}, query, over);
+    for (const [k, v] of Object.entries(base)) {
+      if (v === undefined || v === null || v === '') continue;
+      [].concat(v).forEach(x => p.append(k, x));
+    }
+    const s = p.toString();
+    return s ? '?' + s : '';
+  };
+  const basePath = category ? '/catalog/' + category.slug : (path === '/search' ? '/search' : '/catalog');
+  const selectedBrands = [].concat(query.brand || []).map(String);
+%>
+<div class="page-head">
+  <div class="container">
+    <nav class="crumbs"><a href="/"><%= t('home') %></a><%- icon('chev-right') %><a href="/catalog"><%= t('catalog') %></a><% if (category || q) { %><%- icon('chev-right') %><span><%= heading %></span><% } %></nav>
+    <div class="page-title"><div><h1><%= heading %><%= q && !category ? ': «' + q + '»' : '' %></h1><div class="muted"><%= total %> <%= t('products_count') %></div></div></div>
+  </div>
+</div>
+<div class="container">
+  <div class="cat-pills">
+    <a href="/catalog" class="<%= !category ? 'active' : '' %>"><%= t('all') %></a>
+    <% navCategories.forEach(c => { %><a href="/catalog/<%= c.slug %>" class="<%= category && category.id === c.id ? 'active' : '' %>"><%= L(c, 'name') %></a><% }) %>
+  </div>
+  <div class="catalog-layout">
+    <form class="filters" id="filters" method="get" action="<%= basePath %>">
+      <% if (q) { %><input type="hidden" name="q" value="<%= q %>"><% } %>
+      <% if (query.sort) { %><input type="hidden" name="sort" value="<%= query.sort %>"><% } %>
+      <div style="display:flex;justify-content:space-between;align-items:center" class="filter-mobile-head">
+        <h4 style="margin-top:0"><%= t('price') %> (<%= t('sum') %>)</h4>
+        <button type="button" class="modal-close" data-filter-close style="position:static" aria-label="<%= t('close') %>"><%- icon('x') %></button>
+      </div>
+      <div class="price-inputs">
+        <input class="input" name="min" inputmode="numeric" placeholder="<%= t('price_from') %>" value="<%= query.min || '' %>">
+        <input class="input" name="max" inputmode="numeric" placeholder="<%= t('price_to') %>" value="<%= query.max || '' %>">
+      </div>
+      <h4><%= t('brand') %></h4>
+      <div class="filter-list">
+        <% brands.forEach(b => { %>
+          <label><input type="checkbox" class="check" name="brand" value="<%= b.id %>" <%= selectedBrands.includes(String(b.id)) ? 'checked' : '' %>><%= b.name %></label>
+        <% }) %>
+      </div>
+      <h4><%= t('filters') %></h4>
+      <div class="filter-list">
+        <label><input type="checkbox" class="check" name="sale" value="1" <%= query.sale === '1' ? 'checked' : '' %>><%= t('only_sale') %></label>
+        <label><input type="checkbox" class="check" name="stock" value="1" <%= query.stock === '1' ? 'checked' : '' %>><%= t('only_stock') %></label>
+        <label><input type="checkbox" class="check" name="hit" value="1" <%= query.hit === '1' ? 'checked' : '' %>><%= t('hits') %></label>
+        <label><input type="checkbox" class="check" name="new" value="1" <%= query.new === '1' ? 'checked' : '' %>><%= t('new_items') %></label>
+      </div>
+      <button class="btn btn-red btn-block" type="submit"><%= t('apply') %></button>
+      <a class="btn btn-light btn-block" style="margin-top:8px" href="<%= basePath %><%= q ? '?q=' + encodeURIComponent(q) : '' %>"><%= t('reset') %></a>
+    </form>
+    <div>
+      <div class="toolbar">
+        <button class="btn btn-white btn-sm filter-toggle" data-filter-open><%- icon('filter') %><%= t('filters') %></button>
+        <label for="sort"><%= t('sort') %>:</label>
+        <select class="select" id="sort" data-sort>
+          <% [['popular','sort_popular'],['cheap','sort_cheap'],['expensive','sort_expensive'],['new','sort_new'],['discount','sort_discount']].forEach(([v, k]) => { %>
+            <option value="<%= qs({ sort: v, page: undefined }) %>" <%= (query.sort || 'popular') === v ? 'selected' : '' %>><%= t(k) %></option>
+          <% }) %>
+        </select>
+      </div>
+      <% if (products.length) { %>
+        <div class="grid cols-5"><% products.forEach(p => { %><%- include('partials/product-card', { p }) %><% }) %></div>
+        <% if (pages > 1) { %>
+          <nav class="pagination">
+            <% if (page > 1) { %><a href="<%= basePath + qs({ page: page - 1 }) %>"><%- icon('chev-left') %></a><% } %>
+            <% for (let i = 1; i <= pages; i++) { if (i === 1 || i === pages || Math.abs(i - page) <= 2) { %>
+              <% if (i === page) { %><span class="active"><%= i %></span><% } else { %><a href="<%= basePath + qs({ page: i }) %>"><%= i %></a><% } %>
+            <% } else if (Math.abs(i - page) === 3) { %><span>…</span><% } } %>
+            <% if (page < pages) { %><a href="<%= basePath + qs({ page: page + 1 }) %>"><%- icon('chev-right') %></a><% } %>
+          </nav>
+        <% } %>
+      <% } else { %>
+        <div class="empty">
+          <div class="e-icon"><%- icon('search') %></div>
+          <h3><%= t('nothing_found') %></h3>
+          <p><%= t('nothing_found_sub') %></p>
+          <a class="btn btn-red" href="/catalog"><%= t('go_catalog') %></a>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>
+<%- include('partials/bottom') %>

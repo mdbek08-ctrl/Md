@@ -1,0 +1,48 @@
+<%- include('_top') %>
+<div class="a-top">
+  <h1>Buyurtma #<%= order.id %> <span class="status status-<%= order.status %>" style="vertical-align:middle"><%= STATUS_UZ[order.status] %></span></h1>
+  <a class="btn btn-light btn-sm" href="/admin/orders"><%- icon('chev-left') %>Ro‘yxatga</a>
+</div>
+<div class="two">
+  <div class="card">
+    <h3>Mahsulotlar</h3>
+    <div class="table-wrap"><table class="t">
+      <tr><th></th><th>Nomi</th><th>Narx</th><th>Soni</th><th>Jami</th></tr>
+      <% order.items.forEach(i => { %>
+        <tr><td><% if (i.image) { %><img class="t-img" src="<%= i.image %>" alt=""><% } %></td><td class="t-name"><% if (i.slug) { %><a href="/product/<%= i.slug %>" target="_blank"><%= i.name %></a><% } else { %><%= i.name %><% } %></td><td><%= fmt(i.price) %></td><td><%= i.qty %></td><td><b><%= fmt(i.price * i.qty) %></b></td></tr>
+      <% }) %>
+    </table></div>
+    <div class="sum-row total"><span>Jami</span><span><%= fmt(order.total) %> so‘m</span></div>
+  </div>
+  <div>
+    <div class="card">
+      <h3>Mijoz</h3>
+      <div class="list-row"><span>Ism</span><b><%= order.name %></b></div>
+      <div class="list-row"><span>Telefon</span><b><a href="tel:<%= order.phone %>"><%= order.phone %></a></b></div>
+      <div class="list-row"><span>Akkaunt</span><b><%= customer ? customer.name + ' (#' + customer.id + ')' : 'Mehmon' %></b></div>
+      <div class="list-row"><span>Yetkazish</span><b><%= DELIVERY_UZ[order.delivery] %></b></div>
+      <% if (order.region) { %><div class="list-row"><span>Viloyat</span><b><%= order.region %></b></div><% } %>
+      <% if (order.address) { %><div class="list-row"><span>Manzil</span><b><%= order.address %></b></div><% } %>
+      <div class="list-row"><span>To‘lov</span><b><%= PAYMENT_UZ[order.payment] %></b></div>
+      <% if (order.comment) { %><div class="list-row"><span>Izoh</span><b><%= order.comment %></b></div><% } %>
+      <div class="list-row"><span>Sana</span><b><%= order.created_at %></b></div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <a class="btn btn-white btn-sm" href="tel:<%= order.phone %>"><%- icon('phone') %>Qo‘ng‘iroq</a>
+        <a class="btn btn-white btn-sm" href="https://t.me/<%= order.phone %>" target="_blank" rel="noopener"><%- icon('send') %>Telegram</a>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Holatni o‘zgartirish</h3>
+      <form method="post" action="/admin/orders/<%= order.id %>/status" class="form-grid">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div class="options"><% STATUSES.forEach(s => { %><label class="option"><input type="radio" name="status" value="<%= s %>" <%= order.status === s ? 'checked' : '' %>><%= STATUS_UZ[s] %></label><% }) %></div>
+        <button class="btn btn-red">Saqlash</button>
+        <div class="hint">Tasdiqlanganda mahsulot soni ombordan ayriladi, bekor qilinganda qaytariladi.</div>
+      </form>
+      <% if (isOwner) { %>
+        <form method="post" action="/admin/orders/<%= order.id %>/delete" data-confirm="Buyurtmani butunlay o‘chirasizmi?" style="margin-top:10px"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn-light btn-sm btn-block"><%- icon('trash') %>Buyurtmani o‘chirish</button></form>
+      <% } %>
+    </div>
+  </div>
+</div>
+<%- include('_bottom') %>

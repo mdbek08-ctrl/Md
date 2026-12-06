@@ -1,0 +1,19 @@
+{
+  "name": "tikuvmart",
+  "version": "1.0.0",
+  "description": "Tikuv mashinalari va ehtiyot qismlar internet-do'koni (uz/ru/en)",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": { "node": ">=22.13" },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-session": "^2.1.1",
+    "ejs": "^3.1.10",
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  }
+}

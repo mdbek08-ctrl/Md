@@ -1,0 +1,70 @@
+<%- include('_top') %>
+<% const v = k => product[k] == null ? '' : product[k]; %>
+<div class="a-top">
+  <h1><%= title %></h1>
+  <div class="actions">
+    <% if (product.id && product.slug) { %><a class="btn btn-white btn-sm" href="/product/<%= product.slug %>" target="_blank"><%- icon('eye') %>Saytda ko‘rish</a><% } %>
+    <a class="btn btn-light btn-sm" href="/admin/products"><%- icon('chev-left') %>Ro‘yxatga</a>
+  </div>
+</div>
+<% if (error) { %><div class="alert alert-err"><%= error %></div><% } %>
+<form method="post" action="/admin/products<%= product.id ? '/' + product.id : '' %>" enctype="multipart/form-data" class="form-cols">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div>
+    <div class="card" data-lang-tabs>
+      <h3>Nomi va tavsifi</h3>
+      <div class="lang-tabs">
+        <button type="button" class="active" data-lt="uz">O‘zbekcha</button><button type="button" data-lt="ru">Русский</button><button type="button" data-lt="en">English</button>
+      </div>
+      <% [['uz', 'O‘zbekcha'], ['ru', 'Ruscha'], ['en', 'Inglizcha']].forEach(([l, ln], i) => { %>
+        <div class="lang-pane <%= i ? '' : 'active' %>" data-lp="<%= l %>">
+          <div class="field"><label>Nomi (<%= ln %>) <% if (l === 'uz') { %><span class="req">*</span><% } %></label><input class="input" name="name_<%= l %>" value="<%= v('name_' + l) %>" <%= l === 'uz' ? 'required' : '' %> maxlength="200"></div>
+          <div class="field"><label>Tavsif (<%= ln %>)</label><textarea class="textarea" name="desc_<%= l %>" rows="5"><%= v('desc_' + l) %></textarea></div>
+          <div class="field"><label>Xususiyatlar (<%= ln %>)</label><textarea class="textarea" name="specs_<%= l %>" rows="6" placeholder="Quvvat: 70 W&#10;Choklar soni: 25"><%= v('specs_' + l) %></textarea><div class="hint">Har bir qatorda bitta: «Nomi: qiymati»</div></div>
+        </div>
+      <% }) %>
+      <div class="hint">Ruscha yoki inglizcha nom bo‘sh qolsa, o‘zbekchasi ishlatiladi.</div>
+    </div>
+    <div class="card">
+      <h3>Rasmlar</h3>
+      <% if (product.images && product.images.length) { %>
+        <div class="img-grid" data-sortable>
+          <% product.images.forEach(src => { %>
+            <div class="img-item" draggable="true" data-src="<%= src %>"><img src="<%= src %>" alt=""><label><input type="checkbox" name="remove_images" value="<%= src %>">o‘chirish</label></div>
+          <% }) %>
+        </div>
+        <input type="hidden" name="image_order">
+        <div class="hint" style="margin-bottom:10px">Birinchi rasm — asosiy. Tartibni sudrab o‘zgartiring.</div>
+      <% } %>
+      <label class="drop"><%- icon('image') %><br><span data-count>Rasm yuklash (bir nechta tanlash mumkin, JPG/PNG/WEBP, 8 MB gacha)</span>
+        <input type="file" name="images" accept="image/jpeg,image/png,image/webp,image/gif" multiple data-preview="#newImgs"></label>
+      <div class="img-grid" id="newImgs" style="margin-top:10px"></div>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <h3>Narx va ombor</h3>
+      <div class="form-grid">
+        <div class="field"><label>Narx (so‘m) <span class="req">*</span></label><input class="input" name="price" value="<%= v('price') %>" inputmode="numeric" required></div>
+        <div class="field"><label>Eski narx (chegirma uchun)</label><input class="input" name="old_price" value="<%= v('old_price') %>" inputmode="numeric"><div class="hint">To‘ldirilsa, chegirma foizi avtomatik ko‘rsatiladi</div></div>
+        <div class="field"><label>Ombordagi soni</label><input class="input" name="stock" value="<%= v('stock') %>" inputmode="numeric"></div>
+        <div class="field"><label>Artikul (SKU)</label><input class="input" name="sku" value="<%= v('sku') %>"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Toifa</h3>
+      <div class="form-grid">
+        <div class="field"><label>Kategoriya</label><select class="select" name="category_id"><option value="">—</option><% categories.forEach(c => { %><option value="<%= c.id %>" <%= product.category_id === c.id ? 'selected' : '' %>><%= c.name_uz %></option><% }) %></select></div>
+        <div class="field"><label>Brend</label><select class="select" name="brand_id"><option value="">—</option><% brands.forEach(b => { %><option value="<%= b.id %>" <%= product.brand_id === b.id ? 'selected' : '' %>><%= b.name %></option><% }) %></select></div>
+        <label class="toggle"><input type="checkbox" name="active" value="1" <%= product.active ? 'checked' : '' %>>Saytda ko‘rinadi</label>
+        <label class="toggle"><input type="checkbox" name="is_hit" value="1" <%= product.is_hit ? 'checked' : '' %>>Xit (ommabop)</label>
+        <label class="toggle"><input type="checkbox" name="is_new" value="1" <%= product.is_new ? 'checked' : '' %>>Yangi mahsulot</label>
+      </div>
+    </div>
+    <div class="card" style="display:grid;gap:8px">
+      <button class="btn btn-red btn-lg" type="submit" name="after" value="edit"><%- icon('check') %>Saqlash</button>
+      <button class="btn btn-light" type="submit" name="after" value="new">Saqlash va yana qo‘shish</button>
+    </div>
+  </div>
+</form>
+<%- include('_bottom') %>

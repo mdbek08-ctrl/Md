@@ -1,0 +1,48 @@
+<%- include('_top') %>
+<div class="a-top"><h1>Boshqaruv paneli</h1><a class="btn btn-red" href="/admin/products/new"><%- icon('plus') %>Mahsulot qo‘shish</a></div>
+<div class="stats">
+  <a class="stat" href="/admin/orders?status=new"><span class="s-ico"><%- icon('package') %></span><div><small>Yangi buyurtmalar</small><b><%= stats.newOrders %></b></div></a>
+  <div class="stat"><span class="s-ico"><%- icon('wallet') %></span><div><small>Shu oy savdosi</small><b><%= fmt(stats.revenueMonth) %></b></div></div>
+  <a class="stat" href="/admin/products"><span class="s-ico"><%- icon('bag') %></span><div><small>Mahsulotlar</small><b><%= stats.products %></b></div></a>
+  <a class="stat" href="/admin/users"><span class="s-ico"><%- icon('users') %></span><div><small>Mijozlar</small><b><%= stats.users %></b></div></a>
+</div>
+<div class="two">
+  <div>
+    <div class="card">
+      <h3>So‘nggi 14 kun buyurtmalari</h3>
+      <% const max = Math.max(1, ...chart.map(c => c.s)); %>
+      <div class="chart" style="margin-bottom:24px">
+        <% chart.forEach(c => { %><div class="bar<%= c.s ? ' has' : '' %>" style="height:<%= Math.max(2, c.s / max * 100) %>%" data-tip="<%= c.d %>: <%= c.c %> ta · <%= fmt(c.s) %> so‘m"><span><%= c.d.slice(8) %></span></div><% }) %>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3 style="margin:0">So‘nggi buyurtmalar</h3><a class="see-all" href="/admin/orders">Barchasi <%- icon('arrow-right') %></a></div>
+      <div class="table-wrap"><table class="t">
+        <tr><th>#</th><th>Mijoz</th><th>Summa</th><th>Holat</th><th>Sana</th></tr>
+        <% recent.forEach(o => { %>
+          <tr onclick="location='/admin/orders/<%= o.id %>'" style="cursor:pointer"><td><b>#<%= o.id %></b></td><td><%= o.name %><br><small class="muted"><%= o.phone %></small></td><td><b><%= fmt(o.total) %></b></td><td><span class="status status-<%= o.status %>"><%= STATUS_UZ[o.status] %></span></td><td class="muted"><%= o.created_at.slice(5, 16) %></td></tr>
+        <% }) %>
+        <% if (!recent.length) { %><tr><td colspan="5" class="muted">Hali buyurtmalar yo‘q</td></tr><% } %>
+      </table></div>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <h3>Umumiy</h3>
+      <div class="list-row"><span>Jami buyurtmalar</span><b><%= stats.orders %></b></div>
+      <div class="list-row"><span>Yetkazilganlar summasi</span><b><%= fmt(stats.revenue) %> so‘m</b></div>
+      <div class="list-row"><span>Kam qolgan mahsulotlar (≤3)</span><b style="color:var(--red)"><%= stats.lowStock %></b></div>
+    </div>
+    <div class="card">
+      <h3>Eng ko‘p sotilganlar</h3>
+      <% top.forEach(p => { %><div class="list-row"><span><%= p.name %></span><b><%= p.q %> dona</b></div><% }) %>
+      <% if (!top.length) { %><p class="muted" style="margin:0">Ma'lumot yo‘q</p><% } %>
+    </div>
+    <div class="card">
+      <h3>Omborda kam qolgan</h3>
+      <% low.forEach(p => { %><div class="list-row"><a href="/admin/products/<%= p.id %>/edit"><%= p.name_uz %></a><b style="color:var(--red)"><%= p.stock %> dona</b></div><% }) %>
+      <% if (!low.length) { %><p class="muted" style="margin:0">Hammasi yetarli</p><% } %>
+    </div>
+  </div>
+</div>
+<%- include('_bottom') %>

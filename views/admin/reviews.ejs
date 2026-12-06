@@ -1,0 +1,20 @@
+<%- include('_top') %>
+<div class="a-top"><h1>Sharhlar</h1></div>
+<div class="card"><div class="table-wrap"><table class="t">
+  <tr><th>Mahsulot</th><th>Muallif</th><th>Baho</th><th>Matn</th><th>Holat</th><th></th></tr>
+  <% reviews.forEach(r => { %>
+    <tr>
+      <td class="t-name"><a href="/product/<%= r.slug %>" target="_blank"><%= r.product %></a></td>
+      <td><%= r.name %><br><small class="muted"><%= r.created_at.slice(0, 16) %></small></td>
+      <td><b style="color:#e0a100">★ <%= r.rating %></b></td>
+      <td style="max-width:360px"><%= r.text %></td>
+      <td><span class="pill <%= r.approved ? 'on' : '' %>"><%= r.approved ? 'Chiqarilgan' : 'Kutilmoqda' %></span></td>
+      <td><div class="actions">
+        <% if (!r.approved) { %><form method="post" action="/admin/reviews/<%= r.id %>/approve"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="icon-btn" title="Tasdiqlash"><%- icon('check') %></button></form><% } %>
+        <form method="post" action="/admin/reviews/<%= r.id %>/delete" data-confirm="Sharhni o‘chirasizmi?"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="icon-btn danger"><%- icon('trash') %></button></form>
+      </div></td>
+    </tr>
+  <% }) %>
+  <% if (!reviews.length) { %><tr><td colspan="6" class="muted">Sharhlar yo‘q</td></tr><% } %>
+</table></div></div>
+<%- include('_bottom') %>

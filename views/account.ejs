@@ -1,0 +1,46 @@
+<%- include('partials/top') %>
+<div class="container">
+  <nav class="crumbs"><a href="/"><%= t('home') %></a><%- icon('chev-right') %><span><%= t('profile') %></span></nav>
+  <div class="page-title" style="margin-bottom:18px"><h1><%= t('profile') %></h1></div>
+  <div class="account-layout">
+    <aside>
+      <div class="box user-card">
+        <div class="avatar"><%= user.name.charAt(0).toUpperCase() %></div>
+        <b style="font-size:18px"><%= user.name %></b>
+        <div class="muted"><%= user.phone %></div>
+        <% if (isAdmin) { %><a class="btn btn-red btn-block" href="/admin" style="margin-top:16px"><%- icon('settings') %><%= t('admin_panel') %></a><% } %>
+        <form method="post" action="/logout" style="margin-top:10px"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn-light btn-block"><%- icon('logout') %><%= t('logout') %></button></form>
+      </div>
+      <div class="box">
+        <h3><%= t('settings') %></h3>
+        <% if (msg) { %><div class="alert <%= msg === t('saved') ? 'alert-ok' : 'alert-err' %>"><%= msg %></div><% } %>
+        <form method="post" action="/account" class="form-grid">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <div class="field"><label><%= t('your_name') %></label><input class="input" name="name" value="<%= user.name %>" maxlength="80"></div>
+          <div class="field"><label><%= t('current_password') %></label><input class="input" type="password" name="current_password" autocomplete="current-password"></div>
+          <div class="field"><label><%= t('new_password') %></label><input class="input" type="password" name="new_password" minlength="6" autocomplete="new-password"></div>
+          <button class="btn btn-dark-red" type="submit"><%= t('save') %></button>
+        </form>
+      </div>
+    </aside>
+    <div class="box">
+      <h3><%= t('my_orders') %></h3>
+      <% if (!orders.length) { %>
+        <div class="empty" style="padding:32px 0"><div class="e-icon"><%- icon('package') %></div><p><%= t('no_orders') %></p><a class="btn btn-red" href="/catalog"><%= t('go_catalog') %></a></div>
+      <% } %>
+      <% orders.forEach(o => { %>
+        <div class="order-card">
+          <div class="order-head">
+            <b>#<%= o.id %> · <span class="muted" style="font-weight:500"><%= o.created_at.slice(0, 16) %></span></b>
+            <span class="status status-<%= o.status %>"><%= t('status_' + o.status) %></span>
+          </div>
+          <div class="order-items">
+            <% o.items.forEach(i => { %><div><%= i.name %> × <%= i.qty %> — <b><%= fmt(i.price * i.qty) %> <%= t('sum') %></b></div><% }) %>
+          </div>
+          <div style="margin-top:10px;font-weight:800"><%= t('total') %>: <span style="color:var(--red)"><%= fmt(o.total) %> <%= t('sum') %></span></div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</div>
+<%- include('partials/bottom') %>

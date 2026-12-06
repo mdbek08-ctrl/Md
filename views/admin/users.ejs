@@ -1,0 +1,46 @@
+<%- include('_top') %>
+<% const ROLE = { owner: 'Bosh admin', admin: 'Admin', user: 'Mijoz' }; %>
+<div class="a-top"><h1>Foydalanuvchilar va adminlar</h1></div>
+<div class="<%= isOwner ? 'form-cols' : '' %>">
+  <div class="card">
+    <form class="searchbar" method="get" style="margin-bottom:14px">
+      <input class="input" name="q" value="<%= q %>" placeholder="Ism yoki telefon">
+      <select class="select" name="role"><option value="">Barcha rollar</option><% Object.entries(ROLE).forEach(([k, v]) => { %><option value="<%= k %>" <%= role === k ? 'selected' : '' %>><%= v %></option><% }) %></select>
+      <button class="btn btn-dark-red btn-sm" style="height:40px"><%- icon('search') %></button>
+    </form>
+    <div class="table-wrap"><table class="t">
+      <tr><th>Ism</th><th>Telefon</th><th>Rol</th><th>Buyurtma</th><% if (isOwner) { %><th>Boshqarish</th><% } %></tr>
+      <% users.forEach(u => { %>
+        <tr>
+          <td><b><%= u.name %></b><br><small class="muted"><%= u.created_at.slice(0, 10) %></small></td>
+          <td><%= u.phone %></td>
+          <td><span class="pill role-<%= u.role %>"><%= ROLE[u.role] %></span></td>
+          <td><%= u.orders %></td>
+          <% if (isOwner) { %><td>
+            <% if (u.id !== user.id) { %>
+            <div class="actions">
+              <form class="inline-form" method="post" action="/admin/users/<%= u.id %>/role"><input type="hidden" name="_csrf" value="<%= csrf %>">
+                <select class="select" name="role" onchange="this.form.submit()"><% Object.entries(ROLE).forEach(([k, v]) => { %><option value="<%= k %>" <%= u.role === k ? 'selected' : '' %>><%= v %></option><% }) %></select></form>
+              <form class="inline-form" method="post" action="/admin/users/<%= u.id %>/password"><input type="hidden" name="_csrf" value="<%= csrf %>"><input class="input" name="password" placeholder="Yangi parol" minlength="6"><button class="icon-btn" title="Parolni o‘rnatish"><%- icon('check') %></button></form>
+              <form method="post" action="/admin/users/<%= u.id %>/delete" data-confirm="Foydalanuvchini o‘chirasizmi?"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="icon-btn danger"><%- icon('trash') %></button></form>
+            </div>
+            <% } else { %><span class="muted">Siz</span><% } %>
+          </td><% } %>
+        </tr>
+      <% }) %>
+    </table></div>
+  </div>
+  <% if (isOwner) { %>
+  <form class="card form-grid" method="post" action="/admin/users/new">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <h3 style="margin:0">Yangi admin qo‘shish</h3>
+    <div class="field"><label>Ism</label><input class="input" name="name" required></div>
+    <div class="field"><label>Telefon</label><div class="phone-input"><span>+998</span><input name="phone" type="tel" required placeholder="90 123 45 67"></div></div>
+    <div class="field"><label>Parol (kamida 6 belgi)</label><input class="input" name="password" type="text" required minlength="6"></div>
+    <div class="field"><label>Rol</label><select class="select" name="role"><option value="admin">Admin</option><option value="user">Mijoz</option></select></div>
+    <button class="btn btn-red">Qo‘shish</button>
+    <div class="hint"><b>Admin</b> — mahsulot, buyurtma, kategoriya, banner va sharhlarni boshqaradi.<br><b>Bosh admin</b> — bularga qo‘shimcha adminlarni va sayt sozlamalarini boshqaradi.</div>
+  </form>
+  <% } %>
+</div>
+<%- include('_bottom') %>

@@ -1,0 +1,45 @@
+<%- include('_top') %>
+<div class="a-top"><h1>Bannerlar (bosh sahifa slayderi)</h1><a class="btn btn-red" href="/admin/banners?edit=new"><%- icon('plus') %>Yangi banner</a></div>
+<% if (edit) { const b = edit; %>
+  <form class="card" method="post" action="/admin/banners<%= b.id ? '/' + b.id : '' %>" enctype="multipart/form-data" data-lang-tabs style="margin-bottom:16px">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <h3><%= b.id ? 'Bannerni tahrirlash' : 'Yangi banner' %></h3>
+    <div class="lang-tabs"><button type="button" class="active" data-lt="uz">O‘zbekcha</button><button type="button" data-lt="ru">Русский</button><button type="button" data-lt="en">English</button></div>
+    <% ['uz', 'ru', 'en'].forEach((l, i) => { %>
+      <div class="lang-pane <%= i ? '' : 'active' %>" data-lp="<%= l %>">
+        <div class="field"><label>Sarlavha</label><input class="input" name="title_<%= l %>" value="<%= b['title_' + l] || '' %>"></div>
+        <div class="field"><label>Matn</label><input class="input" name="text_<%= l %>" value="<%= b['text_' + l] || '' %>"></div>
+        <div class="field"><label>Tugma matni</label><input class="input" name="button_<%= l %>" value="<%= b['button_' + l] || '' %>"></div>
+      </div>
+    <% }) %>
+    <div class="form-row" style="margin-top:12px">
+      <div class="field"><label>Havola (masalan /catalog/maishiy)</label><input class="input" name="link" value="<%= b.link || '' %>"></div>
+      <div class="form-row">
+        <div class="field"><label>Fon rangi</label><div class="color-input"><input type="color" name="bg" value="<%= b.bg || '#fdecea' %>"></div></div>
+        <div class="field"><label>Tartib</label><input class="input" name="sort" value="<%= b.sort || 0 %>"></div>
+      </div>
+    </div>
+    <div class="form-row" style="margin-top:12px;align-items:center">
+      <label class="drop"><%- icon('image') %><br><span data-count>Rasm yuklash (shaffof PNG tavsiya qilinadi)</span><input type="file" name="image" accept="image/*" data-preview="#bImg"></label>
+      <div class="img-grid" id="bImg"><% if (b.image) { %><div class="img-item"><img src="<%= b.image %>" alt=""></div><% } %></div>
+    </div>
+    <label class="toggle"><input type="checkbox" name="active" value="1" <%= b.active ? 'checked' : '' %>>Faol</label>
+    <div class="actions"><button class="btn btn-red">Saqlash</button><a class="btn btn-light" href="/admin/banners">Bekor qilish</a></div>
+  </form>
+<% } %>
+<div class="card"><div class="table-wrap"><table class="t">
+  <tr><th></th><th>Sarlavha</th><th>Havola</th><th>Tartib</th><th>Holat</th><th></th></tr>
+  <% banners.forEach(b => { %>
+    <tr>
+      <td><div class="t-img" style="background:<%= b.bg %>;width:80px"><% if (b.image) { %><img src="<%= b.image %>" style="height:48px;margin:auto" alt=""><% } %></div></td>
+      <td class="t-name"><%= b.title_uz %><small><%= b.text_uz %></small></td>
+      <td class="muted"><%= b.link %></td><td><%= b.sort %></td>
+      <td><span class="pill <%= b.active ? 'on' : 'off' %>"><%= b.active ? 'Faol' : 'O‘chiq' %></span></td>
+      <td><div class="actions">
+        <a class="icon-btn" href="/admin/banners?edit=<%= b.id %>"><%- icon('edit') %></a>
+        <form method="post" action="/admin/banners/<%= b.id %>/delete" data-confirm="Bannerni o‘chirasizmi?"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="icon-btn danger"><%- icon('trash') %></button></form>
+      </div></td>
+    </tr>
+  <% }) %>
+</table></div></div>
+<%- include('_bottom') %>

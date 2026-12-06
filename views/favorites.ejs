@@ -1,0 +1,10 @@
+<%- include('partials/top') %>
+<div class="container">
+  <nav class="crumbs"><a href="/"><%= t('home') %></a><%- icon('chev-right') %><span><%= t('favorites') %></span></nav>
+  <div class="page-title" style="margin-bottom:18px"><h1><%= t('favorites') %></h1></div>
+  <div id="favRoot" data-fav-page></div>
+  <template id="favEmpty">
+    <div class="empty"><div class="e-icon"><%- icon('heart') %></div><h3><%= t('fav_empty') %></h3><p><%= t('fav_empty_sub') %></p><a class="btn btn-red" href="/catalog"><%= t('go_catalog') %></a></div>
+  </template>
+</div>
+<%- include('partials/bottom') %>

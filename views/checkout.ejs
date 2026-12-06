@@ -1,0 +1,52 @@
+<%- include('partials/top') %>
+<div class="container">
+  <nav class="crumbs"><a href="/"><%= t('home') %></a><%- icon('chev-right') %><a href="/cart"><%= t('cart') %></a><%- icon('chev-right') %><span><%= t('checkout') %></span></nav>
+  <div class="page-title" style="margin-bottom:18px"><h1><%= t('checkout') %></h1></div>
+  <form class="cart-layout" data-checkout>
+    <div>
+      <div class="box">
+        <h3><%= t('your_name') %> / <%= t('phone') %></h3>
+        <div class="form-row">
+          <div class="field"><label><%= t('your_name') %> <span class="req">*</span></label><input class="input" name="name" required maxlength="80" value="<%= user ? user.name : '' %>"></div>
+          <div class="field"><label><%= t('phone') %> <span class="req">*</span></label><div class="phone-input"><span>+998</span><input name="phone" type="tel" inputmode="tel" required placeholder="90 123 45 67" data-phone value="<%= user ? user.phone.replace('+998', '') : '' %>"></div></div>
+        </div>
+      </div>
+      <div class="box">
+        <h3><%= t('delivery_method') %></h3>
+        <div class="options">
+          <label class="option"><input type="radio" name="delivery" value="courier" checked><%- icon('truck') %><%= t('d_courier') %></label>
+          <label class="option"><input type="radio" name="delivery" value="region"><%- icon('package') %><%= t('d_region') %></label>
+          <label class="option"><input type="radio" name="delivery" value="pickup"><%- icon('pin') %><%= t('d_pickup') %></label>
+        </div>
+        <div class="form-row" style="margin-top:14px" data-address>
+          <div class="field"><label><%= t('region') %></label>
+            <select class="select" name="region">
+              <% ['Toshkent shahri','Toshkent viloyati','Andijon','Buxoro','Farg‘ona','Jizzax','Xorazm','Namangan','Navoiy','Qashqadaryo','Qoraqalpog‘iston','Samarqand','Sirdaryo','Surxondaryo'].forEach(r => { %><option><%= r %></option><% }) %>
+            </select>
+          </div>
+          <div class="field"><label><%= t('address') %></label><input class="input" name="address" maxlength="300"></div>
+        </div>
+      </div>
+      <div class="box">
+        <h3><%= t('payment_method') %></h3>
+        <div class="options cols-2">
+          <label class="option"><input type="radio" name="payment" value="cash" checked><%- icon('wallet') %><%= t('p_cash') %></label>
+          <label class="option"><input type="radio" name="payment" value="card"><%- icon('card') %><%= t('p_card') %></label>
+          <label class="option"><input type="radio" name="payment" value="click"><%- icon('card') %>Click</label>
+          <label class="option"><input type="radio" name="payment" value="payme"><%- icon('card') %>Payme</label>
+          <label class="option"><input type="radio" name="payment" value="installment"><%- icon('percent') %><%= t('p_installment') %></label>
+        </div>
+        <div class="field" style="margin-top:14px"><label><%= t('comment') %></label><textarea class="textarea" name="comment" maxlength="1000"></textarea></div>
+      </div>
+    </div>
+    <aside class="box summary">
+      <h3><%= t('items') %></h3>
+      <div data-checkout-items class="order-items" style="margin-bottom:10px"></div>
+      <div class="sum-row"><span><%= t('delivery') %></span><span data-delivery-cost><%= t('free') %></span></div>
+      <div class="sum-row total"><span><%= t('total') %></span><span data-total></span></div>
+      <div class="alert alert-err hidden" data-err style="margin-top:12px"></div>
+      <button class="btn btn-red btn-lg btn-block" type="submit" style="margin-top:16px"><%= t('confirm_order') %></button>
+    </aside>
+  </form>
+</div>
+<%- include('partials/bottom') %>

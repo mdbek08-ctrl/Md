@@ -1,0 +1,21 @@
+<%- include('partials/top') %>
+<div class="container">
+  <nav class="crumbs"><a href="/"><%= t('home') %></a><%- icon('chev-right') %><span><%= t('contacts') %></span></nav>
+  <div class="page-title" style="margin-bottom:18px"><h1><%= t('where_find') %></h1></div>
+  <div class="contacts-grid">
+    <div class="box">
+      <% if (settings.phone) { %><div class="contact-line"><span class="adv-icon"><%- icon('phone') %></span><div><small><%= t('call_us') %></small><b><a href="tel:<%= settings.phone.replace(/[^\d+]/g, '') %>"><%= settings.phone %></a></b><% if (settings.phone2) { %><br><b><a href="tel:<%= settings.phone2.replace(/[^\d+]/g, '') %>"><%= settings.phone2 %></a></b><% } %></div></div><% } %>
+      <% if (settings.telegram) { %><div class="contact-line"><span class="adv-icon"><%- icon('send') %></span><div><small><%= t('write_telegram') %></small><b><a href="<%= settings.telegram %>" target="_blank" rel="noopener">Telegram</a></b></div></div><% } %>
+      <div class="contact-line"><span class="adv-icon"><%- icon('pin') %></span><div><small><%= t('address') %></small><b><%= L(settings, 'address') %></b></div></div>
+      <div class="contact-line"><span class="adv-icon"><%- icon('clock') %></span><div><small><%= t('work_hours') %></small><b><%= L(settings, 'hours') %></b></div></div>
+    </div>
+    <div class="map">
+      <% if (settings.map_embed && /^https:\/\//.test(settings.map_embed)) { %>
+        <iframe src="<%= settings.map_embed %>" loading="lazy" allowfullscreen></iframe>
+      <% } else { %>
+        <iframe src="https://yandex.uz/map-widget/v1/?ll=69.2401%2C41.2995&z=12" loading="lazy" allowfullscreen></iframe>
+      <% } %>
+    </div>
+  </div>
+</div>
+<%- include('partials/bottom') %>
