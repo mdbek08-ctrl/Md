@@ -6,6 +6,10 @@
   const fmt = n => Math.round(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const icon = n => `<svg class="icon"><use href="#i-${n}"/></svg>`;
+  // Sahifaga o'tish (statik demo versiyada APP.go almashtiradi)
+  const go = u => (APP.go ? APP.go(u) : (location.href = u));
+  // Element uchun hodisalarni bir martagina bog'lash
+  const once = el => (el.dataset.bound ? false : (el.dataset.bound = '1'));
 
   // ---------------- Saqlash (localStorage) ----------------
   const store = {
@@ -88,14 +92,14 @@
     openModal(m);
     setTimeout(() => { const i = $('input[name=name]', f); (i.value ? $('input[name=phone]', f) : i).focus(); }, 50);
   }
-  const oneClickForm = $('[data-one-click]');
-  if (oneClickForm) oneClickForm.addEventListener('submit', async e => {
+  document.addEventListener('submit', async e => {
+    if (!e.target.matches('[data-one-click]')) return;
     e.preventDefault();
     const f = e.target, btn = $('button[type=submit]', f), err = $('[data-err]', f);
     btn.disabled = true;
     try {
       const r = await postJSON('/api/order', { name: f.name.value, phone: f.phone.value, one_click: true, items: [{ id: f.dataset.id, qty: f.dataset.qty }] });
-      location.href = `/order/${r.id}/success`;
+      go(`/order/${r.id}/success`);
     } catch (ex) { err.textContent = ex.message; err.classList.remove('hidden'); btn.disabled = false; }
   });
 
@@ -109,7 +113,7 @@
       e.preventDefault();
       const on = favs.toggle(p.id);
       toast(on ? APP.t.added_to_fav : APP.t.removed_from_fav, on ? [APP.t.favorites, '/favorites'] : null);
-      if (!on && card.closest('[data-fav-page]')) { card.remove(); if (!favs.all().length) renderFavs(); }
+      if (!on && card.closest('[data-fav-page]')) { card.remove(); if (!favs.all().length) initPage.renderFavs?.(); }
       return;
     }
     if (t.closest('[data-add]') && p) {
@@ -142,7 +146,7 @@
       return;
     }
     if (t.closest('[data-mega-toggle]')) { e.preventDefault(); toggleMega(); return; }
-    if (t.closest('#overlay')) { closeMega(); closeFilters(); return; }
+    if (t.closest('#overlay')) { closeMega(); $('#filters')?.classList.remove('open'); return; }
     const langBtn = t.closest('.lang-btn');
     $$('[data-lang]').forEach(l => { if (!langBtn || !l.contains(langBtn)) l.classList.remove('open'); });
     if (langBtn) langBtn.parentElement.classList.toggle('open');
@@ -150,13 +154,16 @@
   const qtyValue = () => Math.max(1, Number($('[data-qty-input]')?.value) || 1);
 
   // ---------------- Mega menyu ----------------
-  const mega = $('#mega'), overlay = $('#overlay');
+  let mega = $('#mega'), overlay = $('#overlay');
   function toggleMega() { mega.classList.contains('open') ? closeMega() : openMega(); }
   function openMega() { mega.classList.add('open'); overlay.classList.add('show'); $$('.catalog-btn').forEach(b => { b.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }); }
   function closeMega() { mega?.classList.remove('open'); if (!$('.filters.open')) overlay?.classList.remove('show'); $$('.catalog-btn').forEach(b => { b.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }); }
 
+  function initPage() {
+  mega = $('#mega'); overlay = $('#overlay');
   // ---------------- Qidiruv takliflari ----------------
   $$('[data-search]').forEach(box => {
+    if (!once(box)) return;
     const input = $('input', box), list = $('.suggest', box);
     let timer, ctrl, idx = -1;
     const hide = () => { list.classList.add('hidden'); idx = -1; };
@@ -181,13 +188,14 @@
         e.preventDefault();
         idx = (idx + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length;
         links.forEach((a, i) => a.classList.toggle('active', i === idx));
-      } else if (e.key === 'Enter' && idx >= 0) { e.preventDefault(); location.href = links[idx].href; }
+      } else if (e.key === 'Enter' && idx >= 0) { e.preventDefault(); go(links[idx].getAttribute('href')); }
     });
     document.addEventListener('click', e => { if (!box.contains(e.target)) hide(); });
   });
 
   // ---------------- Slayder ----------------
   $$('[data-slider]').forEach(sl => {
+    if (!once(sl)) return;
     const track = $('.slides', sl), n = track.children.length;
     if (n < 2) return;
     let i = 0, timer;
@@ -238,7 +246,7 @@
   }));
 
   // ---------------- Katalog ----------------
-  $('[data-sort]')?.addEventListener('change', e => { location.search = e.target.value; });
+  $('[data-sort]')?.addEventListener('change', e => { go(e.target.value); });
   const filters = $('#filters');
   function closeFilters() { filters?.classList.remove('open'); if (!mega?.classList.contains('open')) overlay?.classList.remove('show'); }
   $('[data-filter-open]')?.addEventListener('click', () => { filters.classList.add('open'); overlay.classList.add('show'); });
@@ -317,6 +325,7 @@
     favRoot.innerHTML = await (await fetch('/api/cards?ids=' + ids.join(','))).text();
     updateCounters();
   }
+  initPage.renderFavs = favRoot ? renderFavs : null;
   if (favRoot) renderFavs();
 
   // ---------------- Buyurtma berish ----------------
@@ -324,7 +333,7 @@
   if (co) {
     (async () => {
       const items = Object.values(await refreshCart());
-      if (!items.length) { location.href = '/cart'; return; }
+      if (!items.length) { go('/cart'); return; }
       $('[data-checkout-items]', co).innerHTML = items.map(i => `<div style="display:flex;justify-content:space-between;gap:10px"><span>${esc(i.name)} × ${i.qty}</span><b style="white-space:nowrap">${fmt(i.price * i.qty)}</b></div>`).join('');
       updateTotals();
     })();
@@ -339,13 +348,13 @@
       try {
         const r = await postJSON('/api/order', fd);
         cart.clear();
-        location.href = `/order/${r.id}/success`;
+        go(`/order/${r.id}/success`);
       } catch (ex) { err.textContent = ex.message; err.classList.remove('hidden'); btn.disabled = false; }
     });
   }
 
   // ---------------- Birinchi tashrif maslahati ----------------
-  if (!store.get('tipSeen', false) && $('.pcard')) {
+  if (!store.get('tipSeen', false) && $('.pcard') && !$('.tip')) {
     setTimeout(() => {
       const tip = document.createElement('div');
       tip.className = 'tip';
@@ -356,4 +365,7 @@
   }
 
   updateCounters();
+  }
+  window.initPage = initPage;
+  initPage();
 })();

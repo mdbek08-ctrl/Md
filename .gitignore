@@ -6,3 +6,4 @@ public/uploads/*
 .env
 data/.session-secret
 tikuvmart.zip
+demo/

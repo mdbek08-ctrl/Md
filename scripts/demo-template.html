@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikuvMart — demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* Demo nusxa uchun qo'shimchalar: yuqoridagi eslatma, xarita o'rni, admin ko'rinishi */
+.demo-bar{background:#1c1c1e;color:#fff;font-size:13px;text-align:center;padding:7px 16px;line-height:1.35}
+.demo-bar b{color:#ff8a8a}
+.map-demo{height:100%;min-height:320px;display:grid;place-items:center;color:var(--red);background:linear-gradient(135deg,#eef1f6,#e4e7ee)}
+.map-demo .icon{width:56px;height:56px}
+.admin-demo img{border-radius:16px;box-shadow:var(--shadow-lg);margin-top:18px;width:100%}
+.admin-demo .creds{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.admin-demo .creds span{background:var(--bg);border-radius:10px;padding:8px 12px;font-weight:600}
+</style>
+</head>
+<body>
+<!--ICONS-->
+<div class="demo-bar" id="demoBar"></div>
+<div id="shellTop"></div>
+<main id="main"></main>
+<div id="shellBottom"></div>
+<script src="js/demo-data.js"></script>
+<script>
+{
+  const D = window.DEMO;
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const NOTE = {
+    uz: '<b>Demo</b> — saytning ko‘rish uchun nusxasi. Savat va sevimlilar ishlaydi, buyurtmalar hech qayerga yuborilmaydi.',
+    ru: '<b>Демо</b> — версия сайта для просмотра. Корзина и избранное работают, заказы никуда не отправляются.',
+    en: '<b>Demo</b> — a preview copy of the site. Cart and favorites work; orders are not sent anywhere.'
+  };
+  const ONLY_REAL = {
+    uz: 'Bu funksiya haqiqiy saytda (serverda) ishlaydi',
+    ru: 'Эта функция работает на настоящем сайте (с сервером)',
+    en: 'This works on the real site (with the server)'
+  };
+  const ADMIN = {
+    uz: ['Admin panel', 'Admin panel saytning serverli versiyasida ishlaydi. U yerda mahsulot, buyurtma, kategoriya, banner, sharh va adminlarni boshqarasiz. Quyida uning ko‘rinishi.', 'Kirish:'],
+    ru: ['Админ-панель', 'Админ-панель работает в серверной версии сайта: товары, заказы, категории, баннеры, отзывы и администраторы. Ниже — как она выглядит.', 'Вход:'],
+    en: ['Admin panel', 'The admin panel runs in the server version of the site: products, orders, categories, banners, reviews and admins. Here is how it looks.', 'Sign in:']
+  };
+  let lang = 'uz';
+  try { const l = localStorage.getItem('demoLang'); if (D.langs[l]) lang = l; } catch {}
+  let shown = null, current = 'home', searchQ = '';
+  window.APP = {};
+
+  function toast(text) {
+    const w = $('#toasts'); if (!w) return;
+    const el = document.createElement('div');
+    el.className = 'toast'; el.textContent = text;
+    w.appendChild(el); setTimeout(() => el.remove(), 2800);
+  }
+
+  function hrefToHash(h) {
+    const [p, qs = ''] = h.split('?'); const q = new URLSearchParams(qs);
+    if (p.startsWith('/product/')) return '#p-' + p.slice(9);
+    if (p === '/search') { searchQ = q.get('q') || ''; return '#search'; }
+    if (p.startsWith('/catalog/')) return '#cat-' + p.slice(9);
+    if (p.startsWith('/order/')) return '#success';
+    if (['/cart', '/favorites', '/checkout', '/catalog'].includes(p)) return '#' + p.slice(1);
+    return '#home';
+  }
+
+  function sortGrid(v) {
+    const grid = $('#main .grid'); if (!grid) return;
+    const cards = [...grid.children];
+    cards.forEach((c, i) => { if (!c.dataset.i) c.dataset.i = i; });
+    const P = c => JSON.parse(c.dataset.product);
+    const disc = c => parseInt(($('.pbadge', c)?.textContent || '').replace(/\D/g, '')) || 0;
+    const f = { cheap: (a, b) => P(a).price - P(b).price, expensive: (a, b) => P(b).price - P(a).price,
+      new: (a, b) => P(b).id - P(a).id, discount: (a, b) => disc(b) - disc(a) }[v] || ((a, b) => a.dataset.i - b.dataset.i);
+    cards.sort(f).forEach(c => grid.appendChild(c));
+  }
+
+  window.APP.go = u => {
+    if (u.startsWith('#')) { if (location.hash === u) render(); else location.hash = u; return; }
+    if (u.startsWith('?')) return sortGrid(new URLSearchParams(u).get('sort'));
+    const h = hrefToHash(u);
+    if (location.hash === h) render(); else location.hash = h;
+  };
+
+  // Server API o'rniga brauzer ichidagi ma'lumotlar
+  const realFetch = window.fetch.bind(window);
+  window.fetch = async (url, opt) => {
+    const u = new URL(String(url), 'https://demo.local/');
+    const L = D.langs[lang];
+    const json = d => new Response(JSON.stringify(d), { headers: { 'Content-Type': 'application/json' } });
+    const ids = (u.searchParams.get('ids') || '').split(',').map(Number).filter(Boolean);
+    if (u.pathname === '/api/products') return json(L.products.filter(p => ids.includes(p.id)));
+    if (u.pathname === '/api/cards') return new Response('<div class="grid cols-5">' + ids.map(i => L.cards[i] || '').join('') + '</div>');
+    if (u.pathname === '/api/suggest') { const q = (u.searchParams.get('q') || '').toLowerCase(); return json(L.products.filter(p => p.name.toLowerCase().includes(q)).slice(0, 8)); }
+    if (u.pathname === '/api/order') return json({ ok: true, id: 1000 + Math.floor(Math.random() * 9000) });
+    return realFetch(url, opt);
+  };
+
+  function searchView(L) {
+    const q = searchQ.trim().toLowerCase();
+    const found = L.products.filter(p => q && (p.name + ' ' + (p.brand || '')).toLowerCase().includes(q));
+    const head = `<div class="page-head"><div class="container"><nav class="crumbs"><a href="#home">${esc(L.tr.home)}</a></nav><div class="page-title"><div><h1>${esc(L.tr.search_results)}: «${esc(searchQ)}»</h1><div class="muted">${found.length} ${esc(L.tr.products_count)}</div></div></div></div></div>`;
+    const body = found.length ? `<div class="grid cols-5">${found.map(p => L.cards[p.id]).join('')}</div>`
+      : `<div class="empty"><div class="e-icon"><svg class="icon"><use href="#i-search"/></svg></div><h3>${esc(L.tr.nothing_found)}</h3><p>${esc(L.tr.nothing_found_sub)}</p><a class="btn btn-red" href="#catalog">${esc(L.tr.go_catalog)}</a></div>`;
+    return head + `<div class="container">${body}</div>`;
+  }
+  const successView = L => `<div class="container"><div class="empty success-box"><div class="e-icon"><svg class="icon"><use href="#i-check"/></svg></div><h3>${esc(L.tr.order_success)}</h3><p>${esc(L.tr.order_success_sub)}</p><a class="btn btn-red" href="#catalog">${esc(L.tr.go_catalog)}</a></div></div>`;
+  const adminView = () => { const a = ADMIN[lang]; return `<div class="container"><div class="box admin-demo" style="margin-top:20px"><h3>${a[0]}</h3><p class="muted">${a[1]}</p><div class="creds"><span>${a[2]}</span><span>/admin</span><span>+998 90 123 45 67</span><span>admin123</span></div><img src="img/preview-admin.png" alt="${a[0]}"></div></div>`; };
+
+  function render() {
+    let key = decodeURIComponent((location.hash || '#home').slice(1)) || 'home';
+    if (key.startsWith('lang-')) {
+      const l = key.slice(5);
+      if (D.langs[l]) { lang = l; try { localStorage.setItem('demoLang', l); } catch {} }
+      location.replace('#' + current);
+      return;
+    }
+    const L = D.langs[lang];
+    if (shown !== lang) {
+      $('#shellTop').innerHTML = L.top;
+      $('#shellBottom').innerHTML = L.bottom;
+      const keep = window.APP.go;
+      Object.assign(window.APP, L.app, { go: keep });
+      $('#demoBar').innerHTML = NOTE[lang];
+      document.documentElement.lang = lang;
+      shown = lang;
+    }
+    let html = key === 'search' ? searchView(L) : key === 'success' ? successView(L) : key === 'admin' ? adminView() : L.routes[key];
+    if (html == null) { key = 'home'; html = L.routes.home; }
+    current = key;
+    $('#main').innerHTML = html;
+    document.title = L.titles[key] || L.titles.home;
+    $('#mega')?.classList.remove('open'); $('#overlay')?.classList.remove('show');
+    document.querySelectorAll('.modal.show, .lightbox.show').forEach(m => m.classList.remove('show')); document.body.style.overflow = '';
+    document.querySelectorAll('.catalog-btn').forEach(b => b.classList.remove('open'));
+    const nav = { home: 'home', cart: 'cart', favorites: 'favorites', login: 'login', register: 'login' }[key] || (key.startsWith('cat') || ['catalog', 'sale', 'hits', 'new'].includes(key) ? 'catalog' : '');
+    document.querySelectorAll('.bottom-nav a').forEach((a, i) => a.classList.toggle('active', ['home', 'catalog', 'cart', 'favorites', 'login'][i] === nav));
+    if (window.initPage) window.initPage();
+    scrollTo(0, 0);
+  }
+
+  // Serverga yo'naltiradigan havola va formalarni ushlab qolish
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="/"]');
+    if (a) { e.preventDefault(); window.APP.go(a.getAttribute('href')); }
+  }, true);
+  document.addEventListener('submit', e => {
+    const f = e.target;
+    if (f.matches('[data-checkout], [data-one-click]')) return;
+    e.preventDefault();
+    if (f.dataset.demoForm === 'search') { searchQ = f.q.value; window.APP.go('#search'); return; }
+    if (f.id === 'filters') f.classList.remove('open');
+    toast(ONLY_REAL[lang]);
+  }, true);
+  window.addEventListener('hashchange', render);
+  render();
+}
+</script>
+<script src="js/app.js"></script>
+</body>
+</html>
