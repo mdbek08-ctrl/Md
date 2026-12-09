@@ -36,6 +36,7 @@
         <% if (settings.phone2) { %><a class="f-phone2" href="tel:<%= settings.phone2.replace(/[^\d+]/g, '') %>"><%= settings.phone2 %></a><% } %>
         <p><%= t('address') %>: <%= L(settings, 'address') %></p>
         <p><%= t('work_hours') %>: <%= L(settings, 'hours') %></p>
+        <span class="open-now" data-open-now="<%= L(settings, 'hours') %>" hidden></span>
       </div>
     </div>
     <div class="f-word" aria-hidden="true"><%= settings.site_name %></div>
@@ -49,7 +50,7 @@
 <nav class="bottom-nav">
   <a href="/" class="<%= path === '/' ? 'active' : '' %>"><%- icon('home') %><%= t('home') %></a>
   <a href="#" data-mega-toggle class="<%= path.startsWith('/catalog') ? 'active' : '' %>"><%- icon('grid') %><%= t('catalog') %></a>
-  <a href="/cart" class="<%= path === '/cart' ? 'active' : '' %>"><%- icon('cart') %><%= t('cart') %><span class="badge-count" data-cart-count></span></a>
+  <a href="/cart" data-cart-link class="<%= path === '/cart' ? 'active' : '' %>"><%- icon('cart') %><%= t('cart') %><span class="badge-count" data-cart-count></span></a>
   <a href="/favorites" class="<%= path === '/favorites' ? 'active' : '' %>"><%- icon('heart') %><%= t('favorites') %><span class="badge-count" data-fav-count></span></a>
   <a href="<%= user ? '/account' : '/login' %>" class="<%= ['/account','/login','/register'].includes(path) ? 'active' : '' %>"><%- icon('user') %><%= t('profile') %></a>
 </nav>
@@ -80,9 +81,10 @@
   t: {
     added_to_cart: t('added_to_cart'), cart: t('cart'), added_to_fav: t('added_to_fav'), removed_from_fav: t('removed_from_fav'),
     link_copied: t('link_copied'), in_cart: t('in_cart'), remove: t('remove'), view_all: t('view_all'), per_month: t('per_month'),
-    understood: t('understood'), favorites: t('favorites'), fav_tip: t('fav_empty_sub'), buy: t('buy'), out_of_stock: t('out_of_stock')
+    understood: t('understood'), favorites: t('favorites'), fav_tip: t('fav_empty_sub'), buy: t('buy'), out_of_stock: t('out_of_stock'),
+    open_now: t('open_now'), closed_now: t('closed_now'), open_until: t('open_until'), opens_at: t('opens_at')
   }
 }).replace(/</g, '\\u003c') %>;</script>
-<script src="/js/app.js?v=2" defer></script>
+<script src="/js/app.js?v=3" defer></script>
 </body>
 </html>

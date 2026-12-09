@@ -71,6 +71,63 @@
 </section>
 <% } %>
 
+<% if (advisor.length) { %>
+<section class="section">
+  <div class="container">
+    <div class="advisor" data-advisor>
+      <div class="adv-side">
+        <span class="adv-eyebrow"><%- icon('spool') %><%= t('adv_eyebrow') %></span>
+        <h2 class="adv-title"><%= t('adv_title') %></h2>
+        <p><%= t('adv_sub') %></p>
+        <ol class="adv-steps">
+          <% [t('adv_s1'), t('adv_s2'), t('adv_s3')].forEach((s, i) => { %><li class="<%= i ? '' : 'on' %>" data-step="<%= i %>"><span></span><em><%= s %></em><b data-pick="<%= i %>"></b></li><% }) %>
+        </ol>
+        <div class="adv-cut" aria-hidden="true"><%- icon('scissors') %></div>
+      </div>
+      <div class="adv-main">
+        <%
+          const advQ = [
+            ['who', t('adv_q1'), [['home', 'home', 'adv_home'], ['shop', 'users', 'adv_shop'], ['factory', 'factory', 'adv_factory']]],
+            ['fab', t('adv_q2'), [['light', 'feather', 'adv_light'], ['heavy', 'layers', 'adv_heavy'], ['knit', 'wave', 'adv_knit'], ['embr', 'flower', 'adv_embr']]],
+            ['bud', t('adv_q3'), [['b1', 'wallet', 'adv_b1'], ['b2', 'coins', 'adv_b2'], ['b3', 'award', 'adv_b3']]]
+          ];
+        %>
+        <% advQ.forEach(([key, q, opts], qi) => { %>
+          <div class="adv-q<%= qi ? '' : ' active' %>" data-q="<%= qi %>" data-key="<%= key %>">
+            <div class="adv-qhead">
+              <span class="adv-num"><%= qi + 1 %>/3</span>
+              <h3><%= q %></h3>
+              <% if (qi) { %><button type="button" class="adv-back" data-adv-back><%- icon('chev-left') %><%= t('adv_back') %></button><% } %>
+            </div>
+            <div class="adv-opts n<%= opts.length %>">
+              <% opts.forEach(([v, ic, k]) => { %>
+                <button type="button" class="adv-opt" data-a="<%= v %>"><span class="ao-ico"><%- icon(ic) %></span><b><%= t(k) %></b><small><%= t(k + '_d') %></small></button>
+              <% }) %>
+            </div>
+          </div>
+        <% }) %>
+        <p class="adv-hint" data-adv-hint><%- icon('package') %><span><%= t('adv_hint').replace('{n}', advisor.length) %></span></p>
+        <div class="adv-res" data-adv-res hidden>
+          <div class="adv-qhead">
+            <span class="adv-num"><%- icon('check') %></span>
+            <h3><%= t('adv_result') %></h3>
+            <button type="button" class="adv-back" data-adv-restart><%- icon('chev-left') %><%= t('adv_restart') %></button>
+          </div>
+          <p class="adv-note" data-adv-none hidden><%= t('adv_none') %></p>
+          <div class="adv-cards" data-adv-cards></div>
+          <div class="adv-foot"><a class="btn btn-ghost" href="/contacts"><%- icon('phone') %><%= t('adv_help') %></a></div>
+        </div>
+      </div>
+      <script type="application/json" data-adv-data><%- JSON.stringify({
+        items: advisor,
+        t: { best: t('adv_best'), alt: t('adv_alt'), close: t('adv_close'), more: t('more'), add: t('add_to_cart'),
+          r: { home: t('adv_r_home'), pro: t('adv_r_pro'), heavy: t('adv_r_heavy'), light: t('adv_r_light'), knit: t('adv_r_knit'), embr: t('adv_r_embr'), budget: t('adv_r_budget') } }
+      }).replace(/</g, '\\u003c') %></script>
+    </div>
+  </div>
+</section>
+<% } %>
+
 <% const topTabs = [['popular', t('tab_popular'), popular, '/catalog?sort=popular'], ['new', t('tab_new'), fresh, '/catalog?new=1&sort=new'], ['sale', t('tab_sale'), sale, '/catalog?sale=1&sort=discount']].filter(x => x[2].length); %>
 <% if (topTabs.length) { %>
 <section class="section">

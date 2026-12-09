@@ -1,10 +1,22 @@
 <%- include('partials/top') %>
 <div class="container">
-  <div class="empty" style="margin-top:32px">
-    <div class="e-icon" style="font-size:28px;font-weight:800">404</div>
-    <h3><%= title %></h3>
-    <p></p>
-    <a class="btn btn-red" href="/"><%= t('back_home') %></a>
+  <div class="nf">
+    <svg class="nf-art" viewBox="0 0 620 260" role="img" aria-label="404">
+      <text class="nf-404" x="250" y="196" text-anchor="middle">404</text>
+      <path class="nf-thread" d="M18 228C96 228 130 206 196 214S300 244 352 222c22-9 30-22 40-30"/>
+      <path class="nf-loose" d="M392 192c10-9 26-6 26 6 0 11-15 13-19 4"/>
+      <path class="nf-loose" d="M470 150c-14-4-27 4-26 16 1 9 12 11 17 4"/>
+      <g class="nf-needle">
+        <path d="M466 152 586 74a5 5 0 0 1 5 8L472 160l-18 6Z"/>
+        <path class="nf-eye" d="m566 88 12-8"/>
+      </g>
+    </svg>
+    <h1><%= t('nf_title') %></h1>
+    <p><%= t('nf_text') %></p>
+    <div class="nf-btns">
+      <a class="btn btn-red btn-lg" href="/"><%= t('back_home') %></a>
+      <a class="btn btn-ghost btn-lg" href="/catalog"><%= t('go_catalog') %></a>
+    </div>
   </div>
 </div>
 <%- include('partials/bottom') %>

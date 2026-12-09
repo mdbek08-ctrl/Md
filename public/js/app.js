@@ -5,7 +5,8 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const fmt = n => Math.round(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  const icon = n => `<svg class="icon"><use href="#i-${n}"/></svg>`;
+  const icon = (n, c) => `<svg class="icon${c ? ' ' + c : ''}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Sahifaga o'tish (statik demo versiyada APP.go almashtiradi)
   const go = u => (APP.go ? APP.go(u) : (location.href = u));
   // Element uchun hodisalarni bir martagina bog'lash
@@ -52,6 +53,35 @@
     el.innerHTML = `${icon('check')}<span>${esc(msg)}</span>${link ? `<a href="${link[1]}">${esc(link[0])}</a>` : ''}`;
     wrap.appendChild(el);
     setTimeout(() => { el.style.transition = 'opacity .3s'; el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 2600);
+  }
+
+  // ---------------- Savatga "uchib boruvchi" g'altak ----------------
+  // Mahsulot qo'shilganda tugmadan ko'rinib turgan savat belgisigacha g'altak uchib boradi.
+  function flyToCart(from) {
+    if (!from || reduceMotion() || !document.body.animate) return;
+    const target = $$('[data-cart-link]').find(el => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.bottom > 0 && r.top < innerHeight;
+    });
+    if (!target) return;
+    const a = from.getBoundingClientRect(), b = target.getBoundingClientRect();
+    const x = a.left + a.width / 2, y = a.top + a.height / 2;
+    const dx = b.left + b.width / 2 - x, dy = b.top + b.height / 2 - y;
+    const s = document.createElement('span');
+    s.className = 'fly-spool';
+    s.innerHTML = icon('spool');
+    s.style.left = `${x - 19}px`; s.style.top = `${y - 19}px`;
+    document.body.appendChild(s);
+    const anim = s.animate([
+      { transform: 'translate(0, 0) rotate(0deg) scale(1)' },
+      { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 120}px) rotate(180deg) scale(.9)`, offset: 0.5 },
+      { transform: `translate(${dx}px, ${dy}px) rotate(360deg) scale(.35)`, opacity: 0.4 }
+    ], { duration: 750, easing: 'cubic-bezier(.45, 0, .35, 1)' });
+    anim.onfinish = () => {
+      s.remove();
+      target.classList.remove('bump'); void target.offsetWidth; target.classList.add('bump');
+    };
+    anim.oncancel = () => s.remove();
   }
 
   // ---------------- Tarmoq so'rovlari ----------------
@@ -127,12 +157,14 @@
     }
     if (t.closest('[data-add]') && p) {
       e.preventDefault();
+      flyToCart(t.closest('[data-add]'));
       cart.add(p, 1);
       toast(APP.t.added_to_cart, [APP.t.cart, '/cart']);
       return;
     }
     if (t.closest('[data-add-qty]') && p) {
       e.preventDefault();
+      flyToCart(t.closest('[data-add-qty]'));
       cart.add(p, qtyValue());
       toast(APP.t.added_to_cart, [APP.t.cart, '/cart']);
       return;
@@ -224,9 +256,26 @@
   }
   // Ekran kengligi mobil/kompyuter ko'rinishiga o'tganda ochiq panelni yopamiz
   matchMedia('(max-width: 1100px)').addEventListener?.('change', () => setPanel(null));
-  // Sahifa aylantirilganda yuqori menyuga soya
-  const onScroll = () => $('#header')?.classList.toggle('scrolled', scrollY > 8);
-  addEventListener('scroll', onScroll, { passive: true });
+  // Sahifa aylantirilganda: yuqori menyuga soya va pastida "tikuv chizig'i".
+  // Chiziq sahifaning qancha qismi o'qilganini ko'rsatadi, igna esa aylantirish paytida tikadi.
+  let sewRaf = 0, sewTimer;
+  function onScroll() {
+    const h = $('#header'); if (!h) return;
+    h.classList.toggle('scrolled', scrollY > 8);
+    cancelAnimationFrame(sewRaf);
+    sewRaf = requestAnimationFrame(() => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      h.style.setProperty('--sp', max > 0 ? Math.min(1, Math.max(0, scrollY / max)).toFixed(4) : '0');
+    });
+  }
+  addEventListener('scroll', () => {
+    onScroll();
+    const h = $('#header'); if (!h) return;
+    h.classList.add('sewing');
+    clearTimeout(sewTimer);
+    sewTimer = setTimeout(() => h.classList.remove('sewing'), 180);
+  }, { passive: true });
+  addEventListener('resize', onScroll, { passive: true });
 
   function initPage() {
   setPanel(null);
@@ -261,6 +310,127 @@
       } else if (e.key === 'Enter' && idx >= 0) { e.preventDefault(); go(links[idx].getAttribute('href')); }
     });
     document.addEventListener('click', e => { if (!box.contains(e.target)) hide(); });
+  });
+
+  // ---------------- Hozir ochiqmi? (Toshkent vaqti bo'yicha) ----------------
+  // Ish vaqti "har kuni 9:00 – 19:00" ko'rinishida yozilgan bo'lsa, holat avtomatik chiqadi.
+  $$('[data-open-now]').forEach(el => {
+    const src = el.dataset.openNow || '';
+    const tm = [...src.matchAll(/(\d{1,2})[:.](\d{2})/g)].map(m => Number(m[1]) * 60 + Number(m[2]));
+    if (tm.length < 2 || !/har kuni|ежедневно|каждый день|без выходных|every ?day|daily|7\s*\/\s*7/i.test(src)) return;
+    const [open, close] = tm;
+    let now;
+    try {
+      const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tashkent', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+        .formatToParts(new Date()).map(x => [x.type, x.value]));
+      now = Number(parts.hour) * 60 + Number(parts.minute);
+    } catch { return; }
+    const isOpen = close > open ? now >= open && now < close : now >= open || now < close;
+    const hm = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    el.textContent = isOpen
+      ? `${APP.t.open_now} · ${APP.t.open_until.replace('{t}', hm(close))}`
+      : `${APP.t.closed_now} · ${APP.t.opens_at.replace('{t}', hm(open))}`;
+    el.classList.toggle('closed', !isOpen);
+    el.hidden = false;
+  });
+
+  // ---------------- Mashina tanlash maslahatchisi (3 ta savol) ----------------
+  $$('[data-advisor]').forEach(box => {
+    if (!once(box)) return;
+    let data;
+    try { data = JSON.parse($('[data-adv-data]', box).textContent); } catch { return; }
+    const qs = $$('[data-q]', box), res = $('[data-adv-res]', box), steps = $$('[data-step]', box), main = $('.adv-main', box);
+    const ans = {};
+    let step = 0;
+    const show = (k, kb) => {
+      step = k;
+      qs.forEach((q, i) => q.classList.toggle('active', i === k));
+      res.hidden = k !== qs.length;
+      const hint = $('[data-adv-hint]', box); if (hint) hint.hidden = k === qs.length;
+      steps.forEach((s, i) => { s.classList.toggle('on', i <= k); s.classList.toggle('done', i < k); });
+      // Telefonda savol yoki natija ekrandan chiqib ketgan bo'lsa, uni ko'rinadigan joyga suramiz
+      const top = main.getBoundingClientRect().top, hh = ($('#header')?.getBoundingClientRect().bottom || 0) + 12;
+      if (top < hh) scrollTo({ top: scrollY + top - hh, behavior: reduceMotion() ? 'auto' : 'smooth' });
+      // Klaviatura bilan ishlaganda fokus keyingi savolga (yoki natijaga) o'tadi
+      if (kb) (k < qs.length ? $('.adv-opt.picked', qs[k]) || $('.adv-opt', qs[k]) : $('.adv-name', res) || $('[data-adv-restart]', res))?.focus({ preventScroll: true });
+    };
+    // Javoblarga qarab har bir mashinaga ball qo'yamiz.
+    // USE — kim uchun, FAB — qaysi matoga qancha mos, FIT — mashina bu ishni umuman qila oladimi.
+    const BUD = { b1: [0, 3e6], b2: [3e6, 8e6], b3: [8e6, Infinity] };
+    const USE = {
+      home: { maishiy: 40, overlok: 22, kashta: 22, sanoat: -5 },
+      shop: { maishiy: 12, overlok: 28, kashta: 18, sanoat: 38 },
+      factory: { maishiy: -25, overlok: 30, kashta: 8, sanoat: 45 }
+    };
+    const FAB = {
+      light: p => ({ maishiy: 20, sanoat: 20, overlok: 5, kashta: -25 })[p.cat] + (p.light ? 10 : 0) - (p.heavy ? 10 : 0),
+      heavy: p => (p.heavy ? 50 : ({ sanoat: 12, maishiy: -5, overlok: 0, kashta: -25 })[p.cat]),
+      knit: p => (p.cat === 'overlok' ? 50 : ({ maishiy: 6, sanoat: 0, kashta: -25 })[p.cat]),
+      embr: p => (p.cat === 'kashta' ? 70 : -60)
+    };
+    const FIT = { light: p => p.cat !== 'kashta', heavy: p => p.heavy, knit: p => p.cat === 'overlok', embr: p => p.cat === 'kashta' };
+    const score = p => {
+      const why = [];
+      let s = USE[ans.who]?.[p.cat] ?? 0;
+      if (p.pro) s += ans.who === 'factory' ? 15 : ans.who === 'home' ? -8 : 5;
+      if (p.pro && ans.who !== 'home') why.push('pro');
+      if (ans.who === 'home' && !p.pro && p.cat !== 'kashta') why.push('home');
+      s += FAB[ans.fab]?.(p) ?? 0;
+      const fabFit = !!FIT[ans.fab]?.(p);
+      if (fabFit && ans.fab !== 'light') why.push(ans.fab);
+      if (ans.fab === 'light' && p.light) why.push('light');
+      const [lo, hi] = BUD[ans.bud] || [0, Infinity];
+      if (p.price <= hi) why.push('budget');
+      if (p.price >= lo && p.price <= hi) s += 30;
+      else if (p.price < lo) s += 20;
+      else s += p.price <= hi * 1.3 ? 4 : -35;
+      return { s, why: why.slice(0, 3), fit: fabFit && p.price <= hi };
+    };
+    const render = () => {
+      const all = data.items.map(p => ({ p, ...score(p) })).sort((a, b) => b.s - a.s || b.p.price - a.p.price);
+      // Muqobil variantlar faqat eng mos variantga yaqin bo'lsa ko'rsatiladi
+      const ranked = all.filter((r, i) => i === 0 || r.s >= Math.max(10, all[0].s * 0.6)).slice(0, 3);
+      const exact = !!ranked[0]?.fit;
+      $('[data-adv-none]', box).hidden = exact;
+      $('[data-adv-cards]', box).innerHTML = ranked.map(({ p, why }, i) => {
+        const url = `/product/${encodeURIComponent(p.slug)}`;
+        const tag = i ? data.t.alt : exact ? data.t.best : data.t.close;
+        return `<div class="adv-card" data-product="${esc(JSON.stringify({ id: p.id, name: p.name, price: p.price, image: p.image, slug: p.slug }))}">
+          <span class="adv-tag${i ? '' : ' best'}">${i ? '' : icon('award')}${esc(tag)}</span>
+          <a class="adv-img" href="${url}" tabindex="-1" aria-hidden="true"><img src="${esc(p.image)}" alt="" loading="lazy"></a>
+          <a class="adv-name" href="${url}">${esc(p.name)}</a>
+          <div class="adv-price">${esc(p.pf)}</div>
+          ${p.m ? `<div class="pcard-monthly">${esc(p.m)}</div>` : ''}
+          ${why.length ? `<ul class="adv-why">${why.map(w => `<li>${icon('check')}${esc(data.t.r[w])}</li>`).join('')}</ul>` : ''}
+          <div class="adv-actions">
+            <a class="btn btn-red" href="${url}">${esc(data.t.more)}${icon('arrow-right')}</a>
+            <button class="add-btn" type="button" data-add aria-label="${esc(data.t.add)}" title="${esc(data.t.add)}">${icon('plus', 'i-plus')}${icon('check', 'i-ok')}</button>
+          </div>
+        </div>`;
+      }).join('');
+      box.classList.toggle('single', ranked.length === 1);
+      updateCounters();
+    };
+    box.addEventListener('click', e => {
+      const kb = e.detail === 0;
+      const opt = e.target.closest('[data-a]');
+      if (opt) {
+        const q = opt.closest('[data-q]'), i = qs.indexOf(q);
+        ans[q.dataset.key] = opt.dataset.a;
+        $$('[data-a]', q).forEach(o => { const on = o === opt; o.classList.toggle('picked', on); o.setAttribute('aria-pressed', on); });
+        const lbl = $(`[data-pick="${i}"]`, box); if (lbl) lbl.textContent = $('b', opt)?.textContent || '';
+        if (i < qs.length - 1) show(i + 1, kb);
+        else { render(); show(qs.length, kb); }
+        return;
+      }
+      if (e.target.closest('[data-adv-back]')) { show(Math.max(0, step - 1), kb); return; }
+      if (e.target.closest('[data-adv-restart]')) {
+        for (const k of Object.keys(ans)) delete ans[k];
+        $$('[data-a]', box).forEach(o => { o.classList.remove('picked'); o.setAttribute('aria-pressed', 'false'); });
+        $$('[data-pick]', box).forEach(l => { l.textContent = ''; });
+        show(0, kb);
+      }
+    });
   });
 
   // ---------------- Slayder ----------------

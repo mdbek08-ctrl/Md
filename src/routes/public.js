@@ -23,6 +23,27 @@ function buildPicker(lang) {
   }));
 }
 
+// Mashina tanlash yordamchisi: mavjud mashinalar va ularning xususiyatlari (baholash brauzerda bo'ladi)
+const MACHINE_CATS = ['maishiy', 'sanoat', 'overlok', 'kashta'];
+function buildAdvisor(res) {
+  const { L, navCategories, fmt, monthly } = res.locals;
+  const items = [];
+  for (const c of navCategories.filter(c => MACHINE_CATS.includes(c.slug))) {
+    for (const p of listProducts({ categoryId: c.id, limit: 60 }).rows) {
+      if (p.stock <= 0) continue;
+      const text = `${p.slug} ${p.name_en || ''} ${p.specs_en || ''}`;
+      items.push({
+        id: p.id, slug: p.slug, name: L(p, 'name'), price: p.price, image: p.images[0], cat: c.slug,
+        pro: c.slug === 'sanoat' || /industrial/i.test(text),
+        heavy: /heavy|denim|jeans|leather|walking/i.test(text),
+        light: /\blight\b/i.test(text),
+        pf: `${fmt(p.price)} ${res.locals.t('sum')}`, m: monthly(p.price)
+      });
+    }
+  }
+  return items;
+}
+
 router.get('/', (req, res) => {
   const banners = all('SELECT * FROM banners WHERE active = 1 ORDER BY sort, id');
   const categories = res.locals.navCategories;
@@ -44,7 +65,7 @@ router.get('/', (req, res) => {
     .map(r => { let im = []; try { im = JSON.parse(r.images || '[]'); } catch {} return { ...r, image: im[0] || '/img/no-image.svg' }; });
   const i = { uz: 0, ru: 1, en: 2 }[req.lang] ?? 0;
   const faq = pages.faq.items.map(([q, a]) => [q[i], a[i]]);
-  res.render('home', { banners, categories, popular, sale, fresh, partsTabs, brands, kpi, reviews, picker: buildPicker(req.lang), faq });
+  res.render('home', { banners, categories, popular, sale, fresh, partsTabs, brands, kpi, reviews, picker: buildPicker(req.lang), faq, advisor: buildAdvisor(res) });
 });
 
 function catalogHandler(req, res, category) {
