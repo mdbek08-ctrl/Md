@@ -13,11 +13,9 @@
   const basePath = category ? '/catalog/' + category.slug : (path === '/search' ? '/search' : '/catalog');
   const selectedBrands = [].concat(query.brand || []).map(String);
 %>
-<div class="page-head">
-  <div class="container">
-    <nav class="crumbs"><a href="/"><%= t('home') %></a><%- icon('chev-right') %><a href="/catalog"><%= t('catalog') %></a><% if (category || q) { %><%- icon('chev-right') %><span><%= heading %></span><% } %></nav>
-    <div class="page-title"><div><h1><%= heading %><%= q && !category ? ': «' + q + '»' : '' %></h1><div class="muted"><%= total %> <%= t('products_count') %></div></div></div>
-  </div>
+<div class="container">
+  <nav class="crumbs"><a href="/"><%= t('home') %></a><%- icon('chev-right') %><a href="/catalog"><%= t('catalog') %></a><% if (category || q) { %><%- icon('chev-right') %><span><%= heading %></span><% } %></nav>
+  <div class="page-title"><h1><%= heading %><%= q && !category ? ': «' + q + '»' : '' %></h1><span class="count-pill"><%= total %> <%= t('products_count') %></span></div>
 </div>
 <div class="container">
   <div class="cat-pills">
@@ -54,7 +52,10 @@
     </form>
     <div>
       <div class="toolbar">
-        <button class="btn btn-white btn-sm filter-toggle" data-filter-open><%- icon('filter') %><%= t('filters') %></button>
+        <button class="btn btn-white btn-sm filter-toggle" type="button" data-filter-open><%- icon('filter') %><%= t('filters') %></button>
+        <form class="tb-search" action="/search" method="get" role="search">
+          <%- icon('search') %><input type="search" name="q" value="<%= q %>" placeholder="<%= t('search_catalog_ph') %>" aria-label="<%= t('search') %>">
+        </form>
         <label for="sort"><%= t('sort') %>:</label>
         <select class="select" id="sort" data-sort>
           <% [['popular','sort_popular'],['cheap','sort_cheap'],['expensive','sort_expensive'],['new','sort_new'],['discount','sort_discount']].forEach(([v, k]) => { %>
@@ -63,7 +64,7 @@
         </select>
       </div>
       <% if (products.length) { %>
-        <div class="grid cols-5"><% products.forEach(p => { %><%- include('partials/product-card', { p }) %><% }) %></div>
+        <div class="grid cols-3"><% products.forEach(p => { %><%- include('partials/product-card', { p }) %><% }) %></div>
         <% if (pages > 1) { %>
           <nav class="pagination">
             <% if (page > 1) { %><a href="<%= basePath + qs({ page: page - 1 }) %>"><%- icon('chev-left') %></a><% } %>

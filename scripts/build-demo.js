@@ -84,7 +84,7 @@ function rewrite(html) {
     }
     for (const p of products) {
       const g = await get('/api/cards?ids=' + p.id, lang);
-      L.cards[p.id] = rewrite(g.trim().replace(/^<div class="grid cols-5">/, '').replace(/<\/div>$/, ''));
+      L.cards[p.id] = rewrite(g.trim().replace(/^<div class="grid">/, '').replace(/<\/div>$/, ''));
     }
     L.top = rewrite(shellPage.slice(shellPage.indexOf('<header'), shellPage.indexOf('<main>')));
     L.bottom = rewrite(shellPage.slice(shellPage.indexOf('</main>') + 7, shellPage.indexOf('<script>window.APP')));

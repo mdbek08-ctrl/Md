@@ -298,7 +298,7 @@ router.get('/reviews', (req, res) => {
 });
 function recalcRating(productId) {
   const r = get('SELECT AVG(rating) a, COUNT(*) c FROM reviews WHERE product_id = ? AND approved = 1', productId);
-  if (r.c) run('UPDATE products SET rating = ?, reviews_count = ? WHERE id = ?', Math.round(r.a * 10) / 10, r.c, productId);
+  run('UPDATE products SET rating = ?, reviews_count = ? WHERE id = ?', r.c ? Math.round(r.a * 10) / 10 : 0, r.c, productId);
 }
 router.post('/reviews/:id/approve', (req, res) => {
   const r = get('SELECT product_id FROM reviews WHERE id = ?', req.params.id);

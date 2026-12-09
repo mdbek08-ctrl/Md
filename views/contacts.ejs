@@ -1,7 +1,7 @@
 <%- include('partials/top') %>
 <div class="container">
   <nav class="crumbs"><a href="/"><%= t('home') %></a><%- icon('chev-right') %><span><%= t('contacts') %></span></nav>
-  <div class="page-title" style="margin-bottom:18px"><h1><%= t('where_find') %></h1></div>
+  <div class="page-title"><h1><%= t('where_find') %></h1></div>
   <div class="contacts-grid">
     <div class="box">
       <% if (settings.phone) { %><div class="contact-line"><span class="adv-icon"><%- icon('phone') %></span><div><small><%= t('call_us') %></small><b><a href="tel:<%= settings.phone.replace(/[^\d+]/g, '') %>"><%= settings.phone %></a></b><% if (settings.phone2) { %><br><b><a href="tel:<%= settings.phone2.replace(/[^\d+]/g, '') %>"><%= settings.phone2 %></a></b><% } %></div></div><% } %>

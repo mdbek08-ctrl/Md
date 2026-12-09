@@ -9,69 +9,104 @@
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=1">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=2">
 </head>
 <body class="<%= bodyClass %>">
 <%- include('icons') %>
 <header class="header" id="header">
   <div class="container header-inner">
-    <a href="/" class="logo">
-      <span class="logo-mark"><svg class="icon" style="stroke-width:2.2"><use href="#i-machine"/></svg></span>
-      <span class="logo-text"><%= settings.site_name %><small><%= L(settings, 'tagline') %></small></span>
-    </a>
-    <nav class="hnav">
-      <a href="/catalog?sale=1"><%- icon('tag') %><%= t('sales') %></a>
-      <a href="/page/faq"><%- icon('book') %><%= t('useful') %></a>
-    </nav>
-    <button class="catalog-btn" data-mega-toggle aria-expanded="false"><%- icon('grid') %><%= t('catalog') %><%- icon('chev-down', 'chev') %></button>
-    <div class="search" data-search>
-      <form action="/search" method="get" role="search">
-        <%- icon('search') %>
-        <input type="search" name="q" value="<%= typeof q !== 'undefined' ? q : '' %>" placeholder="<%= t('search_ph') %>" autocomplete="off" aria-label="<%= t('search') %>">
-        <button class="search-submit" type="submit"><%= t('search') %></button>
-      </form>
-      <div class="suggest hidden"></div>
-    </div>
-    <div class="hicons">
-      <a class="hicon" href="/favorites"><%- icon('heart') %><span class="lbl"><%= t('favorites') %></span><span class="badge-count" data-fav-count></span></a>
-      <a class="hicon" href="/cart"><%- icon('cart') %><span class="lbl"><%= t('cart') %></span><span class="badge-count" data-cart-count></span></a>
-      <% if (isAdmin) { %>
-        <a class="hicon" href="/admin"><%- icon('settings') %><span class="lbl">Admin</span></a>
-      <% } %>
-      <a class="hicon" href="<%= user ? '/account' : '/login' %>"><%- icon('user') %><span class="lbl"><%= user ? t('profile') : t('login') %></span></a>
-    </div>
-    <%- include('lang') %>
-  </div>
-  <div class="container m-header">
-    <a href="/" class="logo">
-      <span class="logo-mark"><svg class="icon" style="stroke-width:2.2"><use href="#i-machine"/></svg></span>
+    <a href="/" class="logo" aria-label="<%= settings.site_name %>">
+      <span class="logo-mark"><svg class="icon"><use href="#i-machine"/></svg></span>
       <span class="logo-text"><%= settings.site_name %></span>
+      <span class="logo-tag"><%= L(settings, 'tagline') %></span>
     </a>
-    <% if (isAdmin) { %><a class="m-icon" href="/admin" aria-label="Admin"><%- icon('settings') %></a><% } %>
-    <a class="m-icon" href="/favorites" aria-label="<%= t('favorites') %>"><%- icon('heart') %><span class="badge-count" data-fav-count></span></a>
-    <a class="m-icon" href="/cart" aria-label="<%= t('cart') %>"><%- icon('cart') %><span class="badge-count" data-cart-count></span></a>
+    <button class="catalog-btn" type="button" data-mega-toggle aria-expanded="false" aria-controls="mega"><%- icon('dots') %><span><%= t('catalog') %></span></button>
+    <nav class="hnav">
+      <a href="/catalog?sale=1"><%= t('sales') %></a>
+      <a href="/page/about"><%= t('about_us') %></a>
+      <a href="/page/warranty"><%= t('warranty_short') %></a>
+      <a href="/contacts"><%= t('contacts') %></a>
+    </nav>
+    <div class="hactions">
+      <button class="round-btn" type="button" data-search-toggle aria-expanded="false" aria-controls="searchPanel" aria-label="<%= t('search') %>"><%- icon('search') %></button>
+      <a class="round-btn" href="/favorites" aria-label="<%= t('favorites') %>"><%- icon('heart') %><span class="badge-count" data-fav-count></span></a>
+      <a class="round-btn" href="/cart" aria-label="<%= t('cart') %>"><%- icon('cart') %><span class="badge-count" data-cart-count></span></a>
+      <% if (isAdmin) { %><a class="round-btn" href="/admin" aria-label="<%= t('admin_panel') %>"><%- icon('settings') %></a><% } %>
+      <a class="round-btn" href="<%= user ? '/account' : '/login' %>" aria-label="<%= user ? t('profile') : t('login') %>"><%- icon('user') %></a>
+    </div>
     <%- include('lang') %>
+    <button class="round-btn burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="mmenu" aria-label="<%= t('menu') %>"><%- icon('menu') %></button>
   </div>
-  <div class="container m-search-row">
+
+  <div class="container m-toolbar">
+    <button class="tool-btn red" type="button" data-mega-toggle aria-expanded="false" aria-controls="mega"><%- icon('dots') %><span><%= t('catalog') %></span></button>
     <div class="search" data-search>
       <form action="/search" method="get" role="search">
         <%- icon('search') %>
-        <input type="search" name="q" value="<%= typeof q !== 'undefined' ? q : '' %>" placeholder="<%= t('search_ph') %>" autocomplete="off" aria-label="<%= t('search') %>">
-        <button class="search-submit" type="submit"><%= t('search') %></button>
+        <input type="search" name="q" value="<%= typeof q !== 'undefined' ? q : '' %>" placeholder="<%= t('search') %>..." autocomplete="off" aria-label="<%= t('search') %>">
       </form>
       <div class="suggest hidden"></div>
     </div>
+    <a class="tool-btn soft t-only" href="/favorites" aria-label="<%= t('favorites') %>"><%- icon('heart') %><span class="badge-count" data-fav-count></span></a>
+    <a class="tool-btn soft t-only" href="/cart" aria-label="<%= t('cart') %>"><%- icon('cart') %><span class="badge-count" data-cart-count></span></a>
+    <a class="tool-btn soft t-only" href="<%= user ? '/account' : '/login' %>" aria-label="<%= user ? t('profile') : t('login') %>"><%- icon('user') %></a>
   </div>
+
+  <div class="search-panel" id="searchPanel">
+    <div class="container">
+      <div class="search search-lg" data-search>
+        <form action="/search" method="get" role="search">
+          <%- icon('search') %>
+          <input type="search" name="q" value="<%= typeof q !== 'undefined' ? q : '' %>" placeholder="<%= t('search_ph') %>" autocomplete="off" aria-label="<%= t('search') %>">
+          <button class="btn btn-red" type="submit"><%= t('search') %></button>
+        </form>
+        <div class="suggest hidden"></div>
+      </div>
+      <% if (navBrands.length) { %>
+      <div class="search-tags"><span><%= t('brands') %>:</span><% navBrands.forEach(b => { %><a href="/catalog?brand=<%= b.id %>"><%= b.name %></a><% }) %></div>
+      <% } %>
+    </div>
+  </div>
+
   <div class="mega" id="mega">
-    <div class="container mega-grid">
-      <% navCategories.forEach(c => { %>
-        <a class="mega-item" href="/catalog/<%= c.slug %>">
-          <span class="mi-img" style="background:<%= c.tint %>"><% if (c.image) { %><img src="<%= c.image %>" alt="" loading="lazy"><% } %></span>
-          <span><%= L(c, 'name') %></span>
-        </a>
-      <% }) %>
-      <a class="mega-item" href="/catalog"><span class="mi-img" style="background:var(--red-soft);color:var(--red)"><%- icon('grid') %></span><span><%= t('all_products') %></span></a>
+    <div class="container mega-inner">
+      <div class="mega-grid">
+        <% navCategories.forEach(c => { %>
+          <a class="mega-item" href="/catalog/<%= c.slug %>">
+            <span class="mi-img"><% if (c.image) { %><img src="<%= c.image %>" alt="" loading="lazy"><% } %></span>
+            <span class="mi-text"><b><%= L(c, 'name') %></b><small><%= c.cnt %> <%= t('products_count') %></small></span>
+            <%- icon('arrow-right', 'mi-go') %>
+          </a>
+        <% }) %>
+      </div>
+      <a class="mega-promo" href="/catalog?sale=1">
+        <span class="mp-ico"><%- icon('percent') %></span>
+        <b><%= t('sales') %></b>
+        <span><%= t('mega_promo') %></span>
+        <span class="mp-go"><%= t('see_all') %> <%- icon('arrow-right') %></span>
+      </a>
+      <a class="mega-all" href="/catalog"><%- icon('grid') %><%= t('all_products') %></a>
+    </div>
+  </div>
+
+  <div class="mmenu" id="mmenu">
+    <div class="container">
+      <nav class="mm-links">
+        <a href="/catalog"><%= t('all_products') %><%- icon('chev-right') %></a>
+        <a href="/catalog?sale=1"><%= t('sales') %><%- icon('chev-right') %></a>
+        <a href="/catalog?new=1"><%= t('new_items') %><%- icon('chev-right') %></a>
+        <a href="/page/about"><%= t('about_us') %><%- icon('chev-right') %></a>
+        <a href="/page/delivery"><%= t('delivery_payment') %><%- icon('chev-right') %></a>
+        <a href="/page/warranty"><%= t('warranty_return') %><%- icon('chev-right') %></a>
+        <a href="/page/faq"><%= t('faq') %><%- icon('chev-right') %></a>
+        <a href="/contacts"><%= t('contacts') %><%- icon('chev-right') %></a>
+        <% if (isAdmin) { %><a href="/admin"><%= t('admin_panel') %><%- icon('chev-right') %></a><% } %>
+      </nav>
+      <div class="mm-contact">
+        <% if (settings.phone) { %><a class="mm-phone" href="tel:<%= settings.phone.replace(/[^\d+]/g, '') %>"><%- icon('phone') %><%= settings.phone %></a><% } %>
+        <span><%= L(settings, 'hours') %></span>
+      </div>
     </div>
   </div>
 </header>

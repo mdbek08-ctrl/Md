@@ -6,18 +6,45 @@ const pages = require('../pages');
 const router = express.Router();
 const PER_PAGE = 24;
 
+const garments = require('../garments');
+const PARTS_SLUGS = ['zapchastlar', 'ignalar', 'lapkalar', 'aksessuarlar', 'motorlar'];
+
+// "Kiyim turiga qarab uskuna tanlang" bo'limi: har bir nuqta uchun mahsulotni topish
+function buildPicker(lang) {
+  const i = { uz: 0, ru: 1, en: 2 }[lang] ?? 0;
+  const catIds = Object.fromEntries(all('SELECT id, slug FROM categories WHERE active = 1').map(c => [c.slug, c.id]));
+  return garments.map(g => ({
+    id: g.id, name: g.name[i], svg: g.svg,
+    spots: g.spots.map(s => {
+      let product = s.product ? productBySlug(s.product) : null;
+      if (!product && catIds[s.cat]) product = listProducts({ categoryId: catIds[s.cat], limit: 1 }).rows[0] || null;
+      return { x: s.x, y: s.y, op: s.op[i], product, cat: s.cat };
+    })
+  }));
+}
+
 router.get('/', (req, res) => {
   const banners = all('SELECT * FROM banners WHERE active = 1 ORDER BY sort, id');
   const categories = res.locals.navCategories;
-  const popular = listProducts({ sort: 'popular', limit: 12 }).rows;
-  const sale = listProducts({ sale: true, sort: 'discount', limit: 12 }).rows;
-  const fresh = listProducts({ isNew: true, sort: 'new', limit: 12 }).rows;
-  const partsCats = all("SELECT id FROM categories WHERE slug IN ('zapchastlar','ignalar','lapkalar','aksessuarlar','motorlar')").map(r => r.id);
-  const parts = partsCats.length
-    ? all(`SELECT p.*, b.name brand_name FROM products p LEFT JOIN brands b ON b.id = p.brand_id WHERE p.active = 1 AND p.category_id IN (${partsCats.join(',')}) ORDER BY p.is_hit DESC, p.views DESC LIMIT 12`).map(require('../catalog').hydrate)
-    : [];
+  const popular = listProducts({ sort: 'popular', limit: 8 }).rows;
+  const sale = listProducts({ sale: true, sort: 'discount', limit: 8 }).rows;
+  const fresh = listProducts({ isNew: true, sort: 'new', limit: 8 }).rows;
+  // Ehtiyot qismlar bloki: har bir kategoriya — alohida tab (eng ko'p mahsuloti borlari oldinda)
+  const partsTabs = categories.filter(c => PARTS_SLUGS.includes(c.slug) && c.cnt > 0)
+    .sort((a, b) => b.cnt - a.cnt).slice(0, 5)
+    .map(c => ({ cat: c, rows: listProducts({ categoryId: c.id, sort: 'popular', limit: 4 }).rows }));
   const brands = all('SELECT b.*, (SELECT COUNT(*) FROM products p WHERE p.brand_id = b.id AND p.active = 1) cnt FROM brands b ORDER BY cnt DESC, name');
-  res.render('home', { banners, categories, popular, sale, fresh, parts, brands });
+  const kpi = {
+    products: get('SELECT COUNT(*) c FROM products WHERE active = 1').c,
+    brands: brands.filter(b => b.cnt > 0).length
+  };
+  // Faqat haqiqiy (admin tasdiqlagan) sharhlar ko'rsatiladi
+  const reviews = all(`SELECT r.name, r.rating, r.text, p.slug, p.images, p.name_uz, p.name_ru, p.name_en FROM reviews r
+    JOIN products p ON p.id = r.product_id WHERE r.approved = 1 AND p.active = 1 AND length(r.text) >= 20 ORDER BY r.id DESC LIMIT 6`)
+    .map(r => { let im = []; try { im = JSON.parse(r.images || '[]'); } catch {} return { ...r, image: im[0] || '/img/no-image.svg' }; });
+  const i = { uz: 0, ru: 1, en: 2 }[req.lang] ?? 0;
+  const faq = pages.faq.items.map(([q, a]) => [q[i], a[i]]);
+  res.render('home', { banners, categories, popular, sale, fresh, partsTabs, brands, kpi, reviews, picker: buildPicker(req.lang), faq });
 });
 
 function catalogHandler(req, res, category) {
@@ -102,7 +129,11 @@ router.get('/page/:slug', (req, res, next) => {
   if (!p) return next();
   const i = { uz: 0, ru: 1, en: 2 }[req.lang];
   const site = res.locals.settings.site_name || '';
-  res.render('page', { title: p.title[i], body: p.body[i].replaceAll('{site}', site), slug: req.params.slug });
+  res.render('page', {
+    title: p.title[i], slug: req.params.slug,
+    body: p.body ? p.body[i].replaceAll('{site}', site) : '',
+    faq: p.items ? p.items.map(([q, a]) => [q[i], a[i]]) : null
+  });
 });
 router.get('/contacts', (req, res) => res.render('contacts', { title: req.t('contacts') }));
 

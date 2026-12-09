@@ -19,18 +19,16 @@
           <% product.images.forEach((src, i) => { %><button type="button" class="<%= i ? '' : 'active' %>" data-thumb="<%= src %>"><img src="<%= src %>" alt=""></button><% }) %>
         </div>
       <% } %>
-      <details class="panel" open>
-        <summary><span><%= t('about_product') %></span><%- icon('chev-down') %></summary>
-        <div class="panel-body desc"><%= L(product, 'desc') %></div>
-      </details>
     </div>
 
     <div>
       <h1 class="p-title"><%= name %> <svg class="verified"><use href="#i-verified"/></svg></h1>
       <% if (product.brand_name) { %><div class="p-brand"><%= product.brand_name %></div><% } %>
       <div class="p-meta">
-        <span class="stars"><% for (let i = 1; i <= 5; i++) { %><svg class="icon<%= i <= full ? ' on' : '' %>"><use href="#i-star"/></svg><% } %></span>
-        <span><%= Number(product.rating).toFixed(1) %> · <%= product.reviews_count %></span>
+        <% if (product.reviews_count > 0) { %>
+          <span class="stars"><% for (let i = 1; i <= 5; i++) { %><svg class="icon<%= i <= full ? ' on' : '' %>"><use href="#i-star"/></svg><% } %></span>
+          <span><%= Number(product.rating).toFixed(1) %> · <%= product.reviews_count %></span>
+        <% } %>
         <% if (product.stock > 0) { %><span class="stock-ok"><%- icon('check') %><%= t('in_stock') %>: <%= product.stock %> <%= t('pcs') %></span><% } else { %><span class="stock-no"><%= t('out_of_stock') %></span><% } %>
         <% if (product.sku) { %><span><%= t('sku') %>: <%= product.sku %></span><% } %>
       </div>
@@ -59,7 +57,7 @@
         <button type="button" data-fav><%- icon('heart') %><span><%= t('to_favorites') %></span></button>
         <button type="button" data-share><%- icon('share') %><%= t('share') %></button>
         <% if (settings.telegram) { %><a href="<%= settings.telegram %>" target="_blank" rel="noopener"><%- icon('send') %><%= t('ask_question') %></a><% } %>
-        <a href="#reviews"><%- icon('message') %><%= t('write_review') %></a>
+        <button type="button" data-scroll-to="#reviews"><%- icon('message') %><%= t('write_review') %></button>
       </div>
 
       <% if (product.stock > 0) { %>
@@ -70,6 +68,10 @@
       </div>
       <% } %>
 
+      <details class="panel" open>
+        <summary><span><%= t('about_product') %></span><%- icon('chev-down') %></summary>
+        <div class="panel-body desc"><%= L(product, 'desc') %></div>
+      </details>
       <% if (specs.length) { %>
       <details class="panel" open>
         <summary><span><%= t('specs') %></span><%- icon('chev-down') %></summary>
@@ -115,8 +117,8 @@
 
   <% if (similar.length) { %>
   <section class="section">
-    <div class="section-head">
-      <div class="section-title"><h2><%= t('similar') %></h2></div>
+    <div class="row-head">
+      <h2><%= t('similar') %></h2>
       <% if (product.cat_slug) { %><a class="see-all" href="/catalog/<%= product.cat_slug %>"><%= t('view_all') %> <%- icon('arrow-right') %></a><% } %>
     </div>
     <div class="scroller"><% similar.forEach(p => { %><%- include('partials/product-card', { p }) %><% }) %></div>

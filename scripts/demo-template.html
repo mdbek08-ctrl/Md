@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TikuvMart — demo</title>
+<meta name="claude:search" content="Demo of an online store for sewing machines and spare parts, in red and white with a graphite footer. Browse categories, pick equipment by garment type, open product pages, add items to the cart and favorites, and switch between Uzbek, Russian and English. Looks like a modern e-commerce storefront.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <style>
 /* Demo nusxa uchun qo'shimchalar: yuqoridagi eslatma, xarita o'rni, admin ko'rinishi */
+#shellTop,#shellBottom{display:contents}
 .demo-bar{background:#1c1c1e;color:#fff;font-size:13px;text-align:center;padding:7px 16px;line-height:1.35}
 .demo-bar b{color:#ff8a8a}
 .map-demo{height:100%;min-height:320px;display:grid;place-items:center;color:var(--red);background:linear-gradient(135deg,#eef1f6,#e4e7ee)}
@@ -94,7 +96,7 @@
     const json = d => new Response(JSON.stringify(d), { headers: { 'Content-Type': 'application/json' } });
     const ids = (u.searchParams.get('ids') || '').split(',').map(Number).filter(Boolean);
     if (u.pathname === '/api/products') return json(L.products.filter(p => ids.includes(p.id)));
-    if (u.pathname === '/api/cards') return new Response('<div class="grid cols-5">' + ids.map(i => L.cards[i] || '').join('') + '</div>');
+    if (u.pathname === '/api/cards') return new Response('<div class="grid">' + ids.map(i => L.cards[i] || '').join('') + '</div>');
     if (u.pathname === '/api/suggest') { const q = (u.searchParams.get('q') || '').toLowerCase(); return json(L.products.filter(p => p.name.toLowerCase().includes(q)).slice(0, 8)); }
     if (u.pathname === '/api/order') return json({ ok: true, id: 1000 + Math.floor(Math.random() * 9000) });
     return realFetch(url, opt);
@@ -103,8 +105,8 @@
   function searchView(L) {
     const q = searchQ.trim().toLowerCase();
     const found = L.products.filter(p => q && (p.name + ' ' + (p.brand || '')).toLowerCase().includes(q));
-    const head = `<div class="page-head"><div class="container"><nav class="crumbs"><a href="#home">${esc(L.tr.home)}</a></nav><div class="page-title"><div><h1>${esc(L.tr.search_results)}: «${esc(searchQ)}»</h1><div class="muted">${found.length} ${esc(L.tr.products_count)}</div></div></div></div></div>`;
-    const body = found.length ? `<div class="grid cols-5">${found.map(p => L.cards[p.id]).join('')}</div>`
+    const head = `<div class="container"><nav class="crumbs"><a href="#home">${esc(L.tr.home)}</a></nav><div class="page-title"><h1>${esc(L.tr.search_results)}: «${esc(searchQ)}»</h1><span class="count-pill">${found.length} ${esc(L.tr.products_count)}</span></div></div>`;
+    const body = found.length ? `<div class="grid">${found.map(p => L.cards[p.id]).join('')}</div>`
       : `<div class="empty"><div class="e-icon"><svg class="icon"><use href="#i-search"/></svg></div><h3>${esc(L.tr.nothing_found)}</h3><p>${esc(L.tr.nothing_found_sub)}</p><a class="btn btn-red" href="#catalog">${esc(L.tr.go_catalog)}</a></div>`;
     return head + `<div class="container">${body}</div>`;
   }
@@ -134,9 +136,9 @@
     current = key;
     $('#main').innerHTML = html;
     document.title = L.titles[key] || L.titles.home;
-    $('#mega')?.classList.remove('open'); $('#overlay')?.classList.remove('show');
+    document.querySelectorAll('.mega, .search-panel, .mmenu, .filters, [data-mega-toggle], [data-search-toggle], [data-menu-toggle]').forEach(el => el.classList.remove('open'));
+    $('#overlay')?.classList.remove('show');
     document.querySelectorAll('.modal.show, .lightbox.show').forEach(m => m.classList.remove('show')); document.body.style.overflow = '';
-    document.querySelectorAll('.catalog-btn').forEach(b => b.classList.remove('open'));
     const nav = { home: 'home', cart: 'cart', favorites: 'favorites', login: 'login', register: 'login' }[key] || (key.startsWith('cat') || ['catalog', 'sale', 'hits', 'new'].includes(key) ? 'catalog' : '');
     document.querySelectorAll('.bottom-nav a').forEach((a, i) => a.classList.toggle('active', ['home', 'catalog', 'cart', 'favorites', 'login'][i] === nav));
     if (window.initPage) window.initPage();

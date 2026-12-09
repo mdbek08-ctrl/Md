@@ -32,10 +32,20 @@ module.exports = {
   },
   faq: {
     title: ['Ko‘p beriladigan savollar', 'Частые вопросы', 'FAQ'],
-    body: [
-      `<h3>Mashinani sotib olishdan oldin sinab ko'rsam bo'ladimi?</h3><p>Ha, do'konimizda istalgan mashinani sinab ko'rishingiz mumkin.</p><h3>Ehtiyot qismni qanday tanlayman?</h3><p>Mashinangiz modelini Telegram orqali yuboring — mos qismni topib beramiz.</p><h3>Muddatli to'lov qanday ishlaydi?</h3><p>Pasport bilan rasmiylashtiriladi, 3, 6 yoki 12 oyga, boshlang'ich to'lovsiz.</p>`,
-      `<h3>Можно ли проверить машину перед покупкой?</h3><p>Да, любую машину можно проверить в нашем магазине.</p><h3>Как подобрать запчасть?</h3><p>Отправьте модель вашей машины в Telegram — подберём подходящую деталь.</p><h3>Как работает рассрочка?</h3><p>Оформляется по паспорту на 3, 6 или 12 месяцев без первого взноса.</p>`,
-      `<h3>Can I test a machine before buying?</h3><p>Yes, you can test any machine in our store.</p><h3>How do I choose a spare part?</h3><p>Send your machine model on Telegram — we'll find the right part.</p><h3>How do installments work?</h3><p>Arranged with your passport for 3, 6 or 12 months, no down payment.</p>`
+    // [savol, javob] — har biri [uz, ru, en]. Bosh sahifa va FAQ sahifasida chiqadi.
+    items: [
+      [['Mashinani sotib olishdan oldin sinab ko‘rsam bo‘ladimi?', 'Можно ли проверить машину перед покупкой?', 'Can I test a machine before buying?'],
+        ['Ha, do‘konimizda istalgan mashinani sinab ko‘rishingiz mumkin. Ustamiz uni sozlab, ishlatishni ko‘rsatib beradi.', 'Да, любую машину можно проверить в нашем магазине. Мастер настроит её и покажет, как работать.', 'Yes, you can try any machine in our store. A technician will set it up and show you how it works.']],
+      [['Ehtiyot qismni qanday tanlayman?', 'Как подобрать запчасть?', 'How do I choose a spare part?'],
+        ['Mashinangiz modelini Telegram orqali yuboring — mos qismni topib beramiz.', 'Отправьте модель вашей машины в Telegram — подберём подходящую деталь.', 'Send your machine model on Telegram and we will find the right part.']],
+      [['Muddatli to‘lov qanday ishlaydi?', 'Как работает рассрочка?', 'How do installments work?'],
+        ['Pasport bilan rasmiylashtiriladi, 3, 6 yoki 12 oyga, boshlang‘ich to‘lovsiz.', 'Оформляется по паспорту на 3, 6 или 12 месяцев без первого взноса.', 'Arranged with your passport for 3, 6 or 12 months, with no down payment.']],
+      [['Viloyatlarga yetkazib berasizmi?', 'Доставляете ли вы в регионы?', 'Do you deliver to the regions?'],
+        ['Ha, BTS yoki O‘zbekiston pochtasi orqali 1–3 kunda. Toshkent bo‘ylab — buyurtma kuni yoki ertasiga.', 'Да, через BTS или Почту Узбекистана за 1–3 дня. По Ташкенту — в день заказа или на следующий день.', 'Yes, via BTS or Uzbekistan Post in 1–3 days. In Tashkent, the same or the next day.']],
+      [['Kafolat qancha muddatga beriladi?', 'Какой срок гарантии?', 'How long is the warranty?'],
+        ['Tikuv mashinalariga 1 yildan 3 yilgacha rasmiy kafolat beriladi. Kafolat davrida servis markazimiz bepul ta’mirlaydi.', 'На швейные машины действует официальная гарантия от 1 до 3 лет. В гарантийный период наш сервис ремонтирует бесплатно.', 'Sewing machines come with an official 1 to 3 year warranty. During the warranty our service center repairs them for free.']],
+      [['Ulgurji xaridorlar uchun maxsus narx bormi?', 'Есть ли специальные цены для оптовых покупателей?', 'Are there special prices for wholesale buyers?'],
+        ['Ha, tikuv sexlari va ulgurji xaridorlar uchun maxsus narxlar bor. Qo‘ng‘iroq qiling yoki Telegramda yozing.', 'Да, для швейных цехов и оптовых покупателей есть специальные цены. Позвоните нам или напишите в Telegram.', 'Yes, garment workshops and wholesale buyers get special prices. Call us or message us on Telegram.']]
     ]
   }
 };

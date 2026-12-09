@@ -1,8 +1,3 @@
-<div class="lang" data-lang>
-  <button class="lang-btn" type="button" aria-label="Til / Язык / Language"><%- include('flag', { code: lang }) %><%= lang.toUpperCase() %></button>
-  <div class="lang-menu">
-    <% LANGS.forEach(code => { %>
-      <a href="/lang/<%= code %>" class="<%= code === lang ? 'active' : '' %>"><%- include('flag', { code }) %><%= langNames[code] %></a>
-    <% }) %>
-  </div>
-</div>
+<nav class="lang-pill" aria-label="Til / Язык / Language">
+  <% LANGS.forEach(code => { %><a href="/lang/<%= code %>" class="<%= code === lang ? 'active' : '' %>" hreflang="<%= code %>" title="<%= langNames[code] %>"<%- code === lang ? ' aria-current="true"' : '' %>><%= code.toUpperCase() %></a><% }) %>
+</nav>

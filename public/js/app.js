@@ -79,7 +79,16 @@
     const m = e.target.closest('.modal, .lightbox');
     if (m && (e.target === m || e.target.closest('[data-close]'))) closeModal(m);
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { $$('.modal.show, .lightbox.show').forEach(closeModal); closeMega(); } });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { $$('.modal.show, .lightbox.show').forEach(closeModal); setPanel(null); closeFilters(); return; }
+    // Tablar ichida chap/o'ng strelkalar bilan yurish
+    const tab = (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && e.target.closest?.('[role=tab]');
+    if (tab) {
+      const list = $$('[role=tab]', tab.parentElement), i = list.indexOf(tab);
+      const next = list[(i + (e.key === 'ArrowRight' ? 1 : -1) + list.length) % list.length];
+      next.focus(); next.click();
+    }
+  });
 
   function openOneClick(p, qty = 1) {
     const m = $('#oneClick'); if (!m) return;
@@ -141,26 +150,87 @@
     }
     if (t.closest('[data-share]')) {
       e.preventDefault();
-      if (navigator.share) navigator.share({ title: document.title, url: location.href }).catch(() => {});
-      else navigator.clipboard?.writeText(location.href).then(() => toast(APP.t.link_copied));
+      const copy = () => navigator.clipboard?.writeText(location.href).then(() => toast(APP.t.link_copied)).catch(() => {});
+      if (navigator.share) navigator.share({ title: document.title, url: location.href }).catch(err => { if (err?.name !== 'AbortError') copy(); });
+      else copy();
       return;
     }
-    if (t.closest('[data-mega-toggle]')) { e.preventDefault(); toggleMega(); return; }
-    if (t.closest('#overlay')) { closeMega(); $('#filters')?.classList.remove('open'); return; }
-    const langBtn = t.closest('.lang-btn');
-    $$('[data-lang]').forEach(l => { if (!langBtn || !l.contains(langBtn)) l.classList.remove('open'); });
-    if (langBtn) langBtn.parentElement.classList.toggle('open');
+    const tg = t.closest('[data-mega-toggle], [data-search-toggle], [data-menu-toggle]');
+    if (tg) {
+      e.preventDefault();
+      const id = Object.keys(PANELS).find(k => tg.matches(PANELS[k]));
+      setPanel(openPanel === id ? null : id);
+      return;
+    }
+    if (t.closest('#overlay')) { setPanel(null); closeFilters(); return; }
+    if (t.closest('[data-to-top]')) { scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    const st = t.closest('[data-scroll-to]');
+    if (st) {
+      e.preventDefault();
+      const el = $(st.dataset.scrollTo);
+      if (el) { if (el.tagName === 'DETAILS') el.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      return;
+    }
+    // Bo'limlardagi tablar: tugma bosilganda shu bo'limdagi mos panel ko'rinadi
+    const tab = t.closest('[data-tabs] [data-tab]');
+    if (tab) {
+      const tabs = tab.closest('[data-tabs]');
+      $$('[data-tab]', tabs).forEach(b => { const on = b === tab; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); });
+      $$(':scope > [data-panel]', tabs.parentElement).forEach(pn => pn.classList.toggle('hidden', pn.dataset.panel !== tab.dataset.tab));
+      return;
+    }
+    // Kiyim bo'yicha uskuna tanlash: kiyim turi va undagi nuqtalar
+    const pk = t.closest('[data-picker]');
+    if (pk) {
+      const showCard = key => {
+        $$('[data-spot]', pk).forEach(d => d.classList.toggle('active', d.dataset.spot === key));
+        $$('[data-card]', pk).forEach(c => c.classList.toggle('active', c.dataset.card === key));
+      };
+      const g = t.closest('[data-g]');
+      if (g) {
+        $$('[data-g]', pk).forEach(b => { const on = b === g; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); });
+        $$('[data-fig]', pk).forEach(f => f.classList.toggle('active', f.dataset.fig === g.dataset.g));
+        showCard(g.dataset.g + '-0');
+        return;
+      }
+      const spot = t.closest('[data-spot]');
+      if (spot) {
+        showCard(spot.dataset.spot);
+        if (matchMedia('(max-width: 900px)').matches) $('[data-card="' + spot.dataset.spot + '"]', pk)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
   });
   const qtyValue = () => Math.max(1, Number($('[data-qty-input]')?.value) || 1);
 
-  // ---------------- Mega menyu ----------------
-  let mega = $('#mega'), overlay = $('#overlay');
-  function toggleMega() { mega.classList.contains('open') ? closeMega() : openMega(); }
-  function openMega() { mega.classList.add('open'); overlay.classList.add('show'); $$('.catalog-btn').forEach(b => { b.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }); }
-  function closeMega() { mega?.classList.remove('open'); if (!$('.filters.open')) overlay?.classList.remove('show'); $$('.catalog-btn').forEach(b => { b.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }); }
+  // ---------------- Ochiladigan panellar: katalog, qidiruv, mobil menyu ----------------
+  // Bir vaqtda bittasi ochiq turadi; fon (overlay) yoki Esc bosilsa yopiladi.
+  const PANELS = { mega: '[data-mega-toggle]', searchPanel: '[data-search-toggle]', mmenu: '[data-menu-toggle]' };
+  let openPanel = null;
+  function setPanel(id) {
+    openPanel = id || null;
+    for (const [pid, sel] of Object.entries(PANELS)) {
+      const on = pid === openPanel;
+      document.getElementById(pid)?.classList.toggle('open', on);
+      $$(sel).forEach(b => { b.classList.toggle('open', on); b.setAttribute('aria-expanded', on); });
+    }
+    const overlay = $('#overlay');
+    if (openPanel) overlay?.classList.add('show');
+    else if (!$('.filters.open')) overlay?.classList.remove('show');
+    if (openPanel === 'searchPanel') setTimeout(() => $('#searchPanel input')?.focus(), 40);
+  }
+  function closeFilters() {
+    $('#filters')?.classList.remove('open');
+    if (!openPanel) $('#overlay')?.classList.remove('show');
+  }
+  // Ekran kengligi mobil/kompyuter ko'rinishiga o'tganda ochiq panelni yopamiz
+  matchMedia('(max-width: 1100px)').addEventListener?.('change', () => setPanel(null));
+  // Sahifa aylantirilganda yuqori menyuga soya
+  const onScroll = () => $('#header')?.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
 
   function initPage() {
-  mega = $('#mega'); overlay = $('#overlay');
+  setPanel(null);
+  onScroll();
   // ---------------- Qidiruv takliflari ----------------
   $$('[data-search]').forEach(box => {
     if (!once(box)) return;
@@ -198,14 +268,21 @@
     if (!once(sl)) return;
     const track = $('.slides', sl), n = track.children.length;
     if (n < 2) return;
-    let i = 0, timer;
+    let i = 0, timer, paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const slides = Array.from(track.children), delay = Number(sl.dataset.slider) || 6000;
     const go = k => {
       i = (k + n) % n;
       track.style.transform = `translateX(-${i * 100}%)`;
+      slides.forEach((s, j) => { s.inert = j !== i; });
       $$('[data-dot]', sl).forEach((d, j) => d.classList.toggle('active', j === i));
       const c = $('[data-current]', sl); if (c) c.textContent = i + 1;
+      if (sl.classList.contains('hero-slider')) sl.classList.toggle('on-light', slides[i].classList.contains('light'));
     };
-    const auto = () => { clearInterval(timer); timer = setInterval(() => go(i + 1), 6000); };
+    const auto = () => { clearInterval(timer); if (!paused) timer = setInterval(() => go(i + 1), delay); };
+    const pauseBtn = $('[data-pause]', sl);
+    const setPaused = v => { paused = v; sl.classList.toggle('paused', v); pauseBtn?.setAttribute('aria-pressed', v); auto(); };
+    pauseBtn?.addEventListener('click', () => setPaused(!paused));
+    go(0);
     $('[data-prev]', sl)?.addEventListener('click', () => { go(i - 1); auto(); });
     $('[data-next]', sl)?.addEventListener('click', () => { go(i + 1); auto(); });
     $$('[data-dot]', sl).forEach(d => d.addEventListener('click', () => { go(Number(d.dataset.dot)); auto(); }));
@@ -219,7 +296,7 @@
     });
     sl.addEventListener('mouseenter', () => clearInterval(timer));
     sl.addEventListener('mouseleave', auto);
-    auto();
+    setPaused(paused);
   });
 
   // ---------------- Mahsulot sahifasi ----------------
@@ -248,8 +325,7 @@
   // ---------------- Katalog ----------------
   $('[data-sort]')?.addEventListener('change', e => { go(e.target.value); });
   const filters = $('#filters');
-  function closeFilters() { filters?.classList.remove('open'); if (!mega?.classList.contains('open')) overlay?.classList.remove('show'); }
-  $('[data-filter-open]')?.addEventListener('click', () => { filters.classList.add('open'); overlay.classList.add('show'); });
+  $('[data-filter-open]')?.addEventListener('click', () => { setPanel(null); filters.classList.add('open'); $('#overlay')?.classList.add('show'); });
   $('[data-filter-close]')?.addEventListener('click', closeFilters);
 
   // ---------------- Savat sahifasi ----------------

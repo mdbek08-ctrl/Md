@@ -53,12 +53,19 @@ app.use((req, res, next) => {
   if (req.session && !req.session.csrf) req.session.csrf = crypto.randomBytes(16).toString('hex');
 
   const settings = getSettings();
+  const L = localizer(lang);
+  const months = Number(settings.installment_months) || 12;
   Object.assign(res.locals, {
-    lang, LANGS, t: req.t, L: localizer(lang), fmt, user, settings,
+    lang, LANGS, t: req.t, L, fmt, user, settings,
     isAdmin: !!user && (user.role === 'admin' || user.role === 'owner'),
     path: req.path, query: req.query,
     csrf: req.session ? req.session.csrf : '',
-    navCategories: all('SELECT * FROM categories WHERE active = 1 ORDER BY sort, id'),
+    navCategories: all('SELECT c.*, (SELECT COUNT(*) FROM products p WHERE p.category_id = c.id AND p.active = 1) cnt FROM categories c WHERE c.active = 1 ORDER BY c.sort, c.id'),
+    navBrands: all('SELECT b.id, b.name, COUNT(p.id) cnt FROM brands b JOIN products p ON p.brand_id = b.id AND p.active = 1 GROUP BY b.id ORDER BY cnt DESC, b.name'),
+    // Mahsulotning qisqa tavsifi: birinchi bir nechta xususiyat ("Turi: ... · Quvvat: ...")
+    specLine: (p, n = 3) => String(L(p, 'specs') || '').split('\n').map(s => s.trim()).filter(Boolean).slice(0, n).join(' · '),
+    // Muddatli to'lov: oyiga qancha
+    monthly: price => req.t('monthly').replace('{x}', `${fmt(Math.ceil(price / months))} ${req.t('sum')}`),
     title: null, description: null, bodyClass: '',
     icon: (name, cls = '') => `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`,
     langNames: { uz: "O'zbekcha", ru: 'Русский', en: 'English' }

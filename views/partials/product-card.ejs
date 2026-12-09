@@ -1,36 +1,42 @@
 <%
   const name = L(p, 'name');
-  const full = Math.round(p.rating || 0);
+  const machine = p.cat_slug && ['maishiy', 'sanoat', 'overlok', 'kashta'].includes(p.cat_slug);
+  const desc = specLine(p, 3);
 %>
 <div class="pcard<%= p.stock > 0 ? '' : ' oos' %>" data-product='<%= JSON.stringify({ id: p.id, name, price: p.price, image: p.images[0], slug: p.slug }) %>'>
-  <a class="pcard-media" href="/product/<%= p.slug %>">
-    <img src="<%= p.images[0] %>" alt="<%= name %>" loading="lazy">
-    <% if (p.images[1]) { %><img class="alt" src="<%= p.images[1] %>" alt="" loading="lazy"><% } %>
-  </a>
-  <div class="pbadges">
-    <% if (p.discount) { %><span class="pbadge">−<%= p.discount %>%</span><% } %>
-    <% if (p.is_hit) { %><span class="pbadge red"><%- icon('fire') %><%= t('hit') %></span><% } else if (p.is_new) { %><span class="pbadge green"><%= t('new_badge') %></span><% } %>
-    <span class="pbadge-icons">
-      <% if (p.price >= 1000000) { %><span class="pbadge-icon truck" title="<%= t('adv_delivery') %>"><%- icon('truck') %></span><% } %>
-      <% if (p.cat_slug && ['maishiy','sanoat','overlok','kashta','motorlar'].includes(p.cat_slug)) { %><span class="pbadge-icon shield" title="<%= t('adv_warranty') %>"><%- icon('shield') %></span><% } %>
-    </span>
-  </div>
-  <button class="fav-btn" data-fav aria-label="<%= t('to_favorites') %>"><%- icon('heart') %></button>
-  <div class="pcard-body">
-    <div class="rating">
-      <span class="stars"><% for (let i = 1; i <= 5; i++) { %><svg class="icon<%= i <= full ? ' on' : '' %>"><use href="#i-star"/></svg><% } %></span>
-      <% if (p.reviews_count) { %><span><%= Number(p.rating).toFixed(1) %> · <%= p.reviews_count %></span><% } else { %><span class="rate-it"><%= t('rate_it') %></span><% } %>
+  <div class="pcard-media">
+    <a class="pcard-img" href="/product/<%= p.slug %>" tabindex="-1" aria-hidden="true">
+      <img src="<%= p.images[0] %>" alt="" loading="lazy">
+      <% if (p.images[1]) { %><img class="alt" src="<%= p.images[1] %>" alt="" loading="lazy"><% } %>
+    </a>
+    <div class="pbadges">
+      <% if (p.discount) { %><span class="pbadge red">−<%= p.discount %>%</span><% } %>
+      <% if (p.is_new) { %><span class="pbadge green"><%= t('new_badge') %></span><% } %>
+      <% if (p.is_hit) { %><span class="pbadge dark"><%= t('hit') %></span><% } %>
+      <% if (machine && !(p.discount && p.is_new && p.is_hit)) { %><span class="pbadge"><%= t('warranty_short') %></span><% } %>
     </div>
-    <a class="pcard-name" href="/product/<%= p.slug %>"><%= name %> <svg class="verified"><use href="#i-verified"/></svg></a>
-    <div class="pcard-price"><%= fmt(p.price) %> <%= t('sum') %></div>
-    <div class="pcard-old"><%= p.old_price && p.old_price > p.price ? fmt(p.old_price) + ' ' + t('sum') : '' %></div>
-    <div class="pcard-actions">
+    <button class="fav-btn" type="button" data-fav aria-label="<%= t('to_favorites') %>"><%- icon('heart') %></button>
+    <% if (p.images[1]) { %><span class="pdots" aria-hidden="true"><i></i><i></i></span><% } %>
+  </div>
+  <div class="pcard-body">
+    <div class="pcard-top">
+      <a class="pcard-name" href="/product/<%= p.slug %>"><%= name %></a>
       <% if (p.stock > 0) { %>
-        <button class="buy" data-buy><%- icon('bag') %><span><%= t('buy') %></span></button>
-        <button class="tocart" data-add aria-label="<%= t('add_to_cart') %>"><%- icon('cart-plus') %></button>
-      <% } else { %>
-        <button class="buy" disabled style="background:#c7c7cc"><%= t('out_of_stock') %></button>
+        <button class="add-btn" type="button" data-add aria-label="<%= t('add_to_cart') %>" title="<%= t('add_to_cart') %>"><%- icon('plus', 'i-plus') %><%- icon('check', 'i-ok') %></button>
       <% } %>
     </div>
+    <% if (desc) { %><p class="pcard-desc"><%= desc %></p><% } %>
+    <% if (p.reviews_count > 0) { %>
+      <div class="rating"><svg class="icon on"><use href="#i-star"/></svg><b><%= Number(p.rating).toFixed(1) %></b><span>· <%= p.reviews_count %> <%= t('reviews').toLowerCase() %></span></div>
+    <% } %>
+    <div class="pcard-price">
+      <b><%= fmt(p.price) %> <%= t('sum') %></b>
+      <% if (p.old_price && p.old_price > p.price) { %><s><%= fmt(p.old_price) %> <%= t('sum') %></s><% } %>
+    </div>
+    <% if (p.stock > 0) { %>
+      <div class="pcard-monthly"><%= p.price >= 500000 ? monthly(p.price) : t('in_stock') %></div>
+    <% } else { %>
+      <div class="pcard-oos"><%= t('out_of_stock') %></div>
+    <% } %>
   </div>
 </div>

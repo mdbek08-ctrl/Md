@@ -176,6 +176,7 @@ function seed() {
   for (const b of brands) brandId[b] = Number(run('INSERT INTO brands(name, slug) VALUES(?, ?)', b, slugify(b)).lastInsertRowid);
 
   // [cat, brand, uz, ru, en, price, old, stock, images, new, hit, rating, reviews, specs]
+  // rating/reviews bazaga yozilmaydi: reyting faqat tasdiqlangan haqiqiy sharhlardan hisoblanadi
   const P = [
     ['maishiy', 'Janome', 'Janome 1225s maishiy tikuv mashinasi', 'Швейная машина Janome 1225s', 'Janome 1225s sewing machine', 2190000, 2690000, 14, ['machine-white', 'machine-red'], 0, 1, 4.8, 37,
       ['Turi|Тип|Type:Elektromexanik|Электромеханическая|Electromechanical', "Choklar soni|Количество строчек|Stitches:25", 'Petlya|Петля|Buttonhole:Yarim avtomat|Полуавтомат|Semi-automatic', "Quvvat|Мощность|Power:60 W", "Og'irligi|Вес|Weight:6.4 kg"]],
@@ -245,13 +246,13 @@ function seed() {
       en: `${en} — reliable and high quality. Official warranty, fast delivery across Tashkent and shipping to all regions. You can test it in our store before buying.`
     };
     ins.run(uniqueSlug('products', en), 'TM-' + String(1001 + i), catId[cat], brandId[brand], uz, ru, en, d.uz, d.ru, d.en,
-      sp.uz.join('\n'), sp.ru.join('\n'), sp.en.join('\n'), price, old, stock, JSON.stringify(ims.map(img)), isNew, hit, rating, rc, Math.floor(Math.random() * 500));
+      sp.uz.join('\n'), sp.ru.join('\n'), sp.en.join('\n'), price, old, stock, JSON.stringify(ims.map(img)), isNew, hit, 0, 0, Math.floor(Math.random() * 500));
   });
 
   const banners = [
-    ['Janome tikuv mashinalari', 'Швейные машины Janome', 'Janome sewing machines', "Yangi yil chegirmasi — 25% gacha. Muddatli to'lov 12 oy", 'Новогодняя скидка — до 25%. Рассрочка на 12 месяцев', 'New Year sale — up to 25% off. 12-month installments', "Barchasini ko'rish", 'Смотреть все', 'View all', '/catalog/maishiy', img('machine-red'), '#fdecea'],
-    ['Sanoat mashinalari sexingiz uchun', 'Промышленные машины для вашего цеха', 'Industrial machines for your workshop', 'Juki, Jack, Typical — rasmiy kafolat va bepul sozlash', 'Juki, Jack, Typical — официальная гарантия и бесплатная настройка', 'Juki, Jack, Typical — official warranty and free setup', 'Tanlash', 'Выбрать', 'Choose', '/catalog/sanoat', img('industrial-green'), '#e8f3ec'],
-    ['Ehtiyot qismlar doim mavjud', 'Запчасти всегда в наличии', 'Spare parts always in stock', 'Ignalar, shpulkalar, mokilar, lapkalar — 1000+ turdagi', 'Иглы, шпульки, челноки, лапки — более 1000 позиций', 'Needles, bobbins, hooks, presser feet — 1000+ items', "Ko'rish", 'Смотреть', 'Browse', '/catalog/zapchastlar', img('bobbin-gold'), '#fff4d6']
+    ['Janome tikuv mashinalari', 'Швейные машины Janome', 'Janome sewing machines', "Yangi yil chegirmasi — 25% gacha. Muddatli to'lov 12 oy", 'Новогодняя скидка — до 25%. Рассрочка на 12 месяцев', 'New Year sale — up to 25% off. 12-month installments', "Barchasini ko'rish", 'Смотреть все', 'View all', '/catalog/maishiy', img('machine-white'), '#c8102e'],
+    ['Sanoat mashinalari sexingiz uchun', 'Промышленные машины для вашего цеха', 'Industrial machines for your workshop', 'Juki, Jack, Typical — rasmiy kafolat va bepul sozlash', 'Juki, Jack, Typical — официальная гарантия и бесплатная настройка', 'Juki, Jack, Typical — official warranty and free setup', 'Tanlash', 'Выбрать', 'Choose', '/catalog/sanoat', img('industrial-white'), '#1d2024'],
+    ['Ehtiyot qismlar doim mavjud', 'Запчасти всегда в наличии', 'Spare parts always in stock', 'Ignalar, shpulkalar, mokilar, lapkalar — hammasi bir joyda', 'Иглы, шпульки, челноки, лапки — всё в одном месте', 'Needles, bobbins, hooks, presser feet — all in one place', "Ko'rish", 'Смотреть', 'Browse', '/catalog/zapchastlar', img('bobbin-gold'), '#f3f4f6']
   ];
   banners.forEach((b, i) => run(`INSERT INTO banners(title_uz,title_ru,title_en,text_uz,text_ru,text_en,button_uz,button_ru,button_en,link,image,bg,sort) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)`, ...b, i));
   console.log('[seed] Namuna ma\'lumotlar qo\'shildi');

@@ -1,7 +1,16 @@
 <%- include('partials/top') %>
 <div class="container">
   <nav class="crumbs"><a href="/"><%= t('home') %></a><%- icon('chev-right') %><span><%= title %></span></nav>
-  <div class="page-title" style="margin-bottom:18px"><h1><%= title %></h1></div>
-  <div class="prose"><%- body %></div>
+  <div class="page-title"><h1><%= title %></h1></div>
+  <% if (faq) { %>
+    <div class="faq-list wide">
+      <% faq.forEach(([q, a], i) => { %>
+        <details class="faq-item" name="faq"<%= i ? '' : ' open' %>><summary><%= q %><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-a"><%= a %></div></details>
+      <% }) %>
+    </div>
+    <p class="faq-more muted"><%= t('faq_sub') %><% if (settings.phone) { %> · <a href="tel:<%= settings.phone.replace(/[^\d+]/g, '') %>"><b><%= settings.phone %></b></a><% } %></p>
+  <% } else { %>
+    <div class="prose"><%- body %></div>
+  <% } %>
 </div>
 <%- include('partials/bottom') %>
