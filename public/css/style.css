@@ -603,7 +603,6 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.2; letter-spacing: -.02em; }
 .stock-no { color: var(--red); font-weight: 700; }
 .price-box { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 24px; margin-top: 26px; padding: 22px; border-radius: 26px; background: var(--surface); }
 .price-box > div:first-child { flex: 1 1 250px; }
-.price-box .install-card { flex: 1 1 230px; }
 .p-price { font-size: clamp(30px, 2.7vw, 42px); font-weight: 800; line-height: 1.1; letter-spacing: -.04em; color: var(--ink); white-space: nowrap; }
 .p-old { margin-top: 4px; font-size: 18px; font-weight: 600; color: var(--muted-2); text-decoration: line-through; }
 .p-save { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 5px 12px; border-radius: 10px; background: var(--green-soft); color: var(--green); font-size: 13px; font-weight: 800; }
@@ -611,13 +610,6 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.2; letter-spacing: -.02em; }
 .currency-switch { display: inline-flex; margin-bottom: 12px; padding: 3px; border-radius: 11px; background: #fff; }
 .currency-switch button { height: 30px; padding: 0 12px; border-radius: 9px; font-size: 13px; font-weight: 800; color: var(--muted); }
 .currency-switch button.active { background: var(--ink); color: #fff; }
-.install-card { padding: 16px; border-radius: 20px; background: #fff; }
-.install-card h4 { margin-bottom: 10px; font-size: 14px; font-weight: 800; }
-.install-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
-.install-tabs button { flex: 1; height: 34px; border-radius: 10px; background: var(--surface); font-size: 13px; font-weight: 800; }
-.install-tabs button.active { background: var(--red); color: #fff; }
-.install-sum { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
-.install-sum small { font-size: 13px; font-weight: 600; color: var(--muted); }
 .p-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .p-tools button, .p-tools a { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; font-size: 13.5px; font-weight: 700; transition: border-color .2s, color .2s; }
 .p-tools button:hover, .p-tools a:hover { border-color: var(--ink); }
@@ -998,6 +990,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.2; letter-spacing: -.02em; }
   .scroll-hint { display: none; }
 
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 0; padding: 26px 8px; border-radius: 26px; margin-top: 12px; }
+  .kpi:last-child:nth-child(odd) { grid-column: 1 / -1; } /* toq sonli bo'lsa oxirgisi butun qatorda */
   .kpi + .kpi::before { display: none; }
   .kpi-ico { width: 50px; height: 50px; border-radius: 15px; margin-bottom: 8px; }
   .kpi-ico .icon { width: 22px; height: 22px; }

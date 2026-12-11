@@ -15,11 +15,11 @@ module.exports = {
     title: ['Yetkazib berish va to‘lov', 'Доставка и оплата', 'Delivery and payment'],
     body: [
       `<h3>Yetkazib berish</h3><ul><li><b>Toshkent bo'ylab</b> — buyurtma kuni yoki ertasiga. 1 000 000 so'mdan ortiq buyurtmalarga bepul.</li><li><b>Viloyatlarga</b> — BTS yoki O'zbekiston pochtasi orqali, 1–3 kun.</li><li><b>Olib ketish</b> — do'konimizdan istalgan vaqtda ish soatlarida.</li></ul>
-       <h3>To'lov</h3><ul><li>Naqd pul</li><li>Uzcard / Humo kartalari</li><li>Click va Payme</li><li>Muddatli to'lov — 12 oygacha</li></ul>`,
+       <h3>To'lov</h3><ul><li>Naqd pul</li><li>Uzcard / Humo kartalari</li><li>Click va Payme</li></ul>`,
       `<h3>Доставка</h3><ul><li><b>По Ташкенту</b> — в день заказа или на следующий день. Бесплатно при заказе от 1 000 000 сум.</li><li><b>В регионы</b> — через BTS или Почту Узбекистана, 1–3 дня.</li><li><b>Самовывоз</b> — из нашего магазина в рабочее время.</li></ul>
-       <h3>Оплата</h3><ul><li>Наличными</li><li>Картами Uzcard / Humo</li><li>Click и Payme</li><li>Рассрочка — до 12 месяцев</li></ul>`,
+       <h3>Оплата</h3><ul><li>Наличными</li><li>Картами Uzcard / Humo</li><li>Click и Payme</li></ul>`,
       `<h3>Delivery</h3><ul><li><b>Tashkent</b> — same or next day. Free for orders over 1 000 000 UZS.</li><li><b>Regions</b> — via BTS or Uzbekistan Post, 1–3 days.</li><li><b>Pickup</b> — from our store during working hours.</li></ul>
-       <h3>Payment</h3><ul><li>Cash</li><li>Uzcard / Humo cards</li><li>Click and Payme</li><li>Installments — up to 12 months</li></ul>`
+       <h3>Payment</h3><ul><li>Cash</li><li>Uzcard / Humo cards</li><li>Click and Payme</li></ul>`
     ]
   },
   warranty: {
@@ -38,8 +38,6 @@ module.exports = {
         ['Ha, do‘konimizda istalgan mashinani sinab ko‘rishingiz mumkin. Ustamiz uni sozlab, ishlatishni ko‘rsatib beradi.', 'Да, любую машину можно проверить в нашем магазине. Мастер настроит её и покажет, как работать.', 'Yes, you can try any machine in our store. A technician will set it up and show you how it works.']],
       [['Ehtiyot qismni qanday tanlayman?', 'Как подобрать запчасть?', 'How do I choose a spare part?'],
         ['Mashinangiz modelini Telegram orqali yuboring — mos qismni topib beramiz.', 'Отправьте модель вашей машины в Telegram — подберём подходящую деталь.', 'Send your machine model on Telegram and we will find the right part.']],
-      [['Muddatli to‘lov qanday ishlaydi?', 'Как работает рассрочка?', 'How do installments work?'],
-        ['Pasport bilan rasmiylashtiriladi, 3, 6 yoki 12 oyga, boshlang‘ich to‘lovsiz.', 'Оформляется по паспорту на 3, 6 или 12 месяцев без первого взноса.', 'Arranged with your passport for 3, 6 or 12 months, with no down payment.']],
       [['Viloyatlarga yetkazib berasizmi?', 'Доставляете ли вы в регионы?', 'Do you deliver to the regions?'],
         ['Ha, BTS yoki O‘zbekiston pochtasi orqali 1–3 kunda. Toshkent bo‘ylab — buyurtma kuni yoki ertasiga.', 'Да, через BTS или Почту Узбекистана за 1–3 дня. По Ташкенту — в день заказа или на следующий день.', 'Yes, via BTS or Uzbekistan Post in 1–3 days. In Tashkent, the same or the next day.']],
       [['Kafolat qancha muddatga beriladi?', 'Какой срок гарантии?', 'How long is the warranty?'],

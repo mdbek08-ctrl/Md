@@ -48,11 +48,10 @@
 
 <section class="container">
   <%# Mahsulot/brend hali qo'shilmagan bo'lsa "0" ko'rsatilmaydi %>
-  <div class="kpis" id="kpis" style="--kc:<%= 2 + (kpi.products ? 1 : 0) + (kpi.brands ? 1 : 0) %>">
+  <div class="kpis" id="kpis" style="--kc:<%= 1 + (kpi.products ? 1 : 0) + (kpi.brands ? 1 : 0) %>">
     <% if (kpi.products) { %><div class="kpi"><span class="kpi-ico"><%- icon('package') %></span><b><%= kpi.products %></b><span><%= t('kpi_products') %></span></div><% } %>
     <% if (kpi.brands) { %><div class="kpi"><span class="kpi-ico"><%- icon('award') %></span><b><%= kpi.brands %></b><span><%= t('kpi_brands') %></span></div><% } %>
     <div class="kpi"><span class="kpi-ico"><%- icon('shield') %></span><b><%= t('kpi_warranty_num') %></b><span><%= t('kpi_warranty') %></span></div>
-    <div class="kpi"><span class="kpi-ico"><%- icon('wallet') %></span><b><%= settings.installment_months || 12 %></b><span><%= t('kpi_install') %></span></div>
   </div>
 </section>
 

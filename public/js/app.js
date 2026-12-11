@@ -24,10 +24,8 @@
   let cur = RATE > 0 && store.get('cur', APP.cur) === 'usd' ? 'usd' : 'uzs';
   const usd = uzs => { const v = (Number(uzs) || 0) / RATE; return v < 10 ? `$${v.toFixed(2)}` : `$${fmt(v)}`; };
   const money = uzs => (cur === 'usd' ? usd(uzs) : `${fmt(uzs)} ${APP.sum}`);
-  const monthlyText = uzs => (APP.t.monthly || '{x}').replace('{x}', money(Math.ceil(uzs / (Number(APP.months) || 12))));
   function applyCurrency(root = document) {
     $$('[data-uzs]', root).forEach(el => { el.textContent = money(el.dataset.uzs); });
-    $$('[data-uzs-mo]', root).forEach(el => { el.textContent = monthlyText(Number(el.dataset.uzsMo)); });
     $$('[data-set-cur]').forEach(b => { const on = b.dataset.setCur === cur; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
     $$('[data-cur-note]').forEach(n => { n.hidden = cur !== 'usd'; });
   }
@@ -431,7 +429,6 @@
           <a class="adv-img" href="${url}" tabindex="-1" aria-hidden="true"><img src="${esc(p.image)}" alt="" loading="lazy"></a>
           <a class="adv-name" href="${url}">${esc(p.name)}</a>
           <div class="adv-price" data-uzs="${p.price}">${esc(money(p.price))}</div>
-          <div class="pcard-monthly" data-uzs-mo="${p.price}">${esc(monthlyText(p.price))}</div>
           ${why.length ? `<ul class="adv-why">${why.map(w => `<li>${icon('check')}${esc(data.t.r[w])}</li>`).join('')}</ul>` : ''}
           <div class="adv-actions">
             <a class="btn btn-red" href="${url}">${esc(data.t.more)}${icon('arrow-right')}</a>
@@ -509,12 +506,6 @@
   $('[data-zoom]')?.addEventListener('click', () => {
     const lb = $('#lightbox'); $('img', lb).src = mainImg.src; openModal(lb);
   });
-  const inst = $('[data-installment]');
-  if (inst) $$('[data-months]', inst).forEach(b => b.addEventListener('click', () => {
-    $$('[data-months]', inst).forEach(x => x.classList.toggle('active', x === b));
-    const mo = $('[data-monthly]', inst), v = Math.ceil(Number(inst.dataset.installment) / Number(b.dataset.months));
-    mo.dataset.uzs = v; mo.textContent = money(v);
-  }));
 
   // ---------------- Katalog ----------------
   $('[data-sort]')?.addEventListener('change', e => { go(e.target.value); });

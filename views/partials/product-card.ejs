@@ -34,7 +34,7 @@
       <% if (p.old_price && p.old_price > p.price) { %><s data-uzs="<%= p.old_price %>"><%= money(p.old_price) %></s><% } %>
     </div>
     <% if (p.stock > 0) { %>
-      <% if (p.price >= 500000) { %><div class="pcard-monthly" data-uzs-mo="<%= p.price %>"><%= monthly(p.price) %></div><% } else { %><div class="pcard-monthly"><%= t('in_stock') %></div><% } %>
+      <div class="pcard-monthly"><%= t('in_stock') %></div>
     <% } else { %>
       <div class="pcard-oos"><%= t('out_of_stock') %></div>
     <% } %>

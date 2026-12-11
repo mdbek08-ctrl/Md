@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS orders (
   name TEXT NOT NULL, phone TEXT NOT NULL,
   region TEXT, address TEXT,
   delivery TEXT NOT NULL DEFAULT 'courier', -- courier | pickup | region
-  payment TEXT NOT NULL DEFAULT 'cash',     -- cash | card | click | payme | installment
+  payment TEXT NOT NULL DEFAULT 'cash',     -- cash | card | click | payme
   comment TEXT,
   total INTEGER NOT NULL DEFAULT 0,
   status TEXT NOT NULL DEFAULT 'new',       -- new | confirmed | shipping | done | cancelled
@@ -151,7 +151,6 @@ function seed() {
       hours_uz: 'Har kuni 9:00 – 19:00',
       hours_ru: 'Ежедневно 9:00 – 19:00',
       hours_en: 'Daily 9:00 – 19:00',
-      installment_months: '12',
       usd_rate: '12800'
     };
     for (const [k, v] of Object.entries(defaults)) setSetting(k, v);
@@ -263,7 +262,7 @@ function seed() {
   });
 
   const banners = [
-    ['Janome tikuv mashinalari', 'Швейные машины Janome', 'Janome sewing machines', "Yangi yil chegirmasi — 25% gacha. Muddatli to'lov 12 oy", 'Новогодняя скидка — до 25%. Рассрочка на 12 месяцев', 'New Year sale — up to 25% off. 12-month installments', "Barchasini ko'rish", 'Смотреть все', 'View all', '/catalog/maishiy', img('machine-white'), '#c8102e'],
+    ['Janome tikuv mashinalari', 'Швейные машины Janome', 'Janome sewing machines', "Yangi yil chegirmasi — 25% gacha", 'Новогодняя скидка — до 25%', 'New Year sale — up to 25% off', "Barchasini ko'rish", 'Смотреть все', 'View all', '/catalog/maishiy', img('machine-white'), '#c8102e'],
     ['Sanoat mashinalari sexingiz uchun', 'Промышленные машины для вашего цеха', 'Industrial machines for your workshop', 'Juki, Jack, Typical — rasmiy kafolat va bepul sozlash', 'Juki, Jack, Typical — официальная гарантия и бесплатная настройка', 'Juki, Jack, Typical — official warranty and free setup', 'Tanlash', 'Выбрать', 'Choose', '/catalog/sanoat', img('industrial-white'), '#1d2024'],
     ['Ehtiyot qismlar doim mavjud', 'Запчасти всегда в наличии', 'Spare parts always in stock', 'Ignalar, shpulkalar, mokilar, lapkalar — hammasi bir joyda', 'Иглы, шпульки, челноки, лапки — всё в одном месте', 'Needles, bobbins, hooks, presser feet — all in one place', "Ko'rish", 'Смотреть', 'Browse', '/catalog/zapchastlar', img('bobbin-gold'), '#f3f4f6']
   ];

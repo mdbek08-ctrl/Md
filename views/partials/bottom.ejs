@@ -76,16 +76,15 @@
 
 <script>window.APP = <%- JSON.stringify({
   lang, csrf, sum: t('sum'),
-  months: Number(settings.installment_months) || 12,
-  usd: usdRate, cur, months,
+  usd: usdRate, cur,
   t: {
     added_to_cart: t('added_to_cart'), cart: t('cart'), added_to_fav: t('added_to_fav'), removed_from_fav: t('removed_from_fav'),
-    link_copied: t('link_copied'), in_cart: t('in_cart'), remove: t('remove'), view_all: t('view_all'), per_month: t('per_month'),
+    link_copied: t('link_copied'), in_cart: t('in_cart'), remove: t('remove'), view_all: t('view_all'),
     understood: t('understood'), favorites: t('favorites'), fav_tip: t('fav_empty_sub'), buy: t('buy'), out_of_stock: t('out_of_stock'),
     open_now: t('open_now'), closed_now: t('closed_now'), open_until: t('open_until'), opens_at: t('opens_at'),
-    monthly: t('monthly'), cur_toast: t('cur_toast').replace('{r}', fmt(usdRate)), cur_toast_uzs: t('cur_toast_uzs')
+    cur_toast: t('cur_toast').replace('{r}', fmt(usdRate)), cur_toast_uzs: t('cur_toast_uzs')
   }
 }).replace(/</g, '\\u003c') %>;</script>
-<script src="/js/app.js?v=4" defer></script>
+<script src="/js/app.js?v=5" defer></script>
 </body>
 </html>

@@ -230,7 +230,7 @@ router.post('/api/order', (req, res) => {
   if (!products.length) return res.status(400).json({ error: t('cart_empty') });
 
   const delivery = ['courier', 'pickup', 'region'].includes(b.delivery) ? b.delivery : 'courier';
-  const payment = ['cash', 'card', 'click', 'payme', 'installment'].includes(b.payment) ? b.payment : 'cash';
+  const payment = ['cash', 'card', 'click', 'payme'].includes(b.payment) ? b.payment : 'cash';
   const total = products.reduce((s, p) => s + p.price * qtyById[p.id], 0);
 
   db.exec('BEGIN');

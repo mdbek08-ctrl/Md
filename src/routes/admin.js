@@ -349,7 +349,7 @@ router.post('/users/:id/delete', ownerOnly, (req, res) => {
 
 // ---------- Sozlamalar ----------
 const SETTING_KEYS = ['site_name', 'tagline_uz', 'tagline_ru', 'tagline_en', 'phone', 'phone2', 'telegram', 'instagram', 'youtube', 'facebook',
-  'address_uz', 'address_ru', 'address_en', 'hours_uz', 'hours_ru', 'hours_en', 'installment_months', 'usd_rate', 'map_embed'];
+  'address_uz', 'address_ru', 'address_en', 'hours_uz', 'hours_ru', 'hours_en', 'usd_rate', 'map_embed'];
 router.get('/settings', ownerOnly, (req, res) => render(res, 'settings', { title: 'Sozlamalar', s: getSettings() }));
 router.post('/settings', ownerOnly, (req, res) => {
   for (const k of SETTING_KEYS) if (k in req.body) setSetting(k, String(req.body[k]).trim());

@@ -47,9 +47,9 @@ Qisqasi: serverda `git clone`, keyin `sudo bash deploy/setup.sh`.
 ## Imkoniyatlar
 
 **Mijozlar uchun**
-- Bosh sahifa: banner-slayder, muddatli to'lov kartasi, kategoriyalar, ommabop / chegirmali / yangi mahsulotlar, ehtiyot qismlar, brendlar
+- Bosh sahifa: banner-slayder, kategoriyalar, ommabop / chegirmali / yangi mahsulotlar, ehtiyot qismlar, brendlar
 - Katalog: narx va brend bo'yicha filtr, saralash, sahifalash, kirill va lotinda qidiruv, jonli qidiruv takliflari
-- Mahsulot sahifasi: rasm galereyasi va kattalashtirish, xususiyatlar, muddatli to'lov hisoblagichi (3/6/12 oy), UZS/USD, sharhlar, o'xshash mahsulotlar
+- Mahsulot sahifasi: rasm galereyasi va kattalashtirish, xususiyatlar, so'm / dollar, sharhlar, o'xshash mahsulotlar
 - Savat, sevimlilar, buyurtma berish (yetkazish va to'lov usullari), "1 klikda sotib olish"
 - Ro'yxatdan o'tish, kirish, "Buyurtmalarim"
 - 3 til: o'zbek, rus, ingliz (o'ng yuqoridagi bayroq orqali)
