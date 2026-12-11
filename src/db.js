@@ -135,7 +135,7 @@ function seed() {
 
   if (get('SELECT COUNT(*) c FROM settings').c === 0) {
     const defaults = {
-      site_name: process.env.SITE_NAME || 'TikuvMart',
+      site_name: process.env.SITE_NAME || 'Shveyniy.uz',
       tagline_uz: 'Tikuv mashinalari va ehtiyot qismlar',
       tagline_ru: 'Швейные машины и запчасти',
       tagline_en: 'Sewing machines and spare parts',
@@ -155,6 +155,9 @@ function seed() {
     };
     for (const [k, v] of Object.entries(defaults)) setSetting(k, v);
   }
+
+  // Eski nom (TikuvMart) bilan yaratilgan bazalarda sayt nomi yangilanadi
+  run("UPDATE settings SET value = 'Shveyniy.uz' WHERE key = 'site_name' AND value = 'TikuvMart'");
 
   if (get('SELECT COUNT(*) c FROM categories').c > 0) return;
 

@@ -50,8 +50,7 @@ if [ "$FIRST_RUN" = 1 ]; then
   DOMAIN="$(printf '%s' "$DOMAIN" | tr '[:upper:]' '[:lower:]' | sed -e 's#^https\?://##' -e 's#/.*$##' -e 's#^www\.##')"
   [[ "$DOMAIN" =~ ^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$ ]] || die "Domen noto'g'ri: $DOMAIN"
 
-  DEFAULT_NAME="${DOMAIN%%.*}"
-  ask SITE_NAME "Sayt nomi" "${DEFAULT_NAME^}"
+  ask SITE_NAME "Sayt nomi" "Shveyniy.uz"
   ask EMAIL "Email (SSL sertifikat muddati haqida xabar uchun, ixtiyoriy)" ""
   [ -z "$EMAIL" ] || [[ "$EMAIL" =~ ^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$ ]] || die "Email noto'g'ri: $EMAIL"
 

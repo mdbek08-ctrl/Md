@@ -67,7 +67,7 @@ Skript bir nechta savol beradi (Enter bosilsa qavs ichidagi qiymat olinadi):
 | Savol | Nima yozish kerak |
 |-------|-------------------|
 | Domen | Enter (`shveniy.uz`) |
-| Sayt nomi | Enter (`Shveniy`) yoki boshqa nom — keyin admin paneldan ham o'zgartirsa bo'ladi |
+| Sayt nomi | Enter (`Shveyniy.uz`) yoki boshqa nom — keyin admin paneldan ham o'zgartirsa bo'ladi |
 | Email | SSL sertifikat haqidagi xabarlar uchun (ixtiyoriy) |
 | Bosh admin telefoni | O'zingizning raqamingiz, masalan `+998901234567` — admin panelga shu bilan kirasiz |
 | Parol | Kamida 8 belgi. Bo'sh qoldirsangiz skript o'zi yaratib, oxirida ko'rsatadi |

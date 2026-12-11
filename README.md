@@ -1,4 +1,4 @@
-# TikuvMart — tikuv mashinalari va ehtiyot qismlar internet-do'koni
+# Shveyniy.uz — tikuv mashinalari va ehtiyot qismlar internet-do'koni
 
 Uch tilli (o'zbek / rus / ingliz) to'liq ishlaydigan internet-do'kon: katalog, savat, buyurtma, foydalanuvchilar va admin panel.
 Dizayn qizil-oq rangda, telefon va kompyuter uchun moslashtirilgan.
@@ -36,7 +36,7 @@ ADMIN_PHONE=+998991234567 ADMIN_PASSWORD=kuchliParol123 npm start
 | `DATA_DIR` | Baza saqlanadigan papka | `./data` |
 | `HOST` | Qaysi manzilni tinglash (serverda nginx ortida `127.0.0.1`) | barcha manzillar |
 | `SITE_URL` | Saytning asosiy manzili, masalan `https://shveniy.uz` (canonical, sitemap, `www` → asosiy domen) | so'rovdagi manzil |
-| `SITE_NAME` | Sayt nomi (faqat birinchi ishga tushirishda, keyin admin paneldan) | `TikuvMart` |
+| `SITE_NAME` | Sayt nomi (faqat birinchi ishga tushirishda, keyin admin paneldan) | `Shveyniy.uz` |
 | `SAMPLE_DATA` | `0` — namuna mahsulot va bannerlarsiz (faqat kategoriya va brendlar) | namuna bilan |
 
 ## Serverga joylash (shveniy.uz)
