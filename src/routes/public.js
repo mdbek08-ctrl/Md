@@ -26,7 +26,7 @@ function buildPicker(lang) {
 // Mashina tanlash yordamchisi: mavjud mashinalar va ularning xususiyatlari (baholash brauzerda bo'ladi)
 const MACHINE_CATS = ['maishiy', 'sanoat', 'overlok', 'kashta'];
 function buildAdvisor(res) {
-  const { L, navCategories, fmt, monthly } = res.locals;
+  const { L, navCategories } = res.locals;
   const items = [];
   for (const c of navCategories.filter(c => MACHINE_CATS.includes(c.slug))) {
     for (const p of listProducts({ categoryId: c.id, limit: 60 }).rows) {
@@ -36,8 +36,7 @@ function buildAdvisor(res) {
         id: p.id, slug: p.slug, name: L(p, 'name'), price: p.price, image: p.images[0], cat: c.slug,
         pro: c.slug === 'sanoat' || /industrial/i.test(text),
         heavy: /heavy|denim|jeans|leather|walking/i.test(text),
-        light: /\blight\b/i.test(text),
-        pf: `${fmt(p.price)} ${res.locals.t('sum')}`, m: monthly(p.price)
+        light: /\blight\b/i.test(text)
       });
     }
   }

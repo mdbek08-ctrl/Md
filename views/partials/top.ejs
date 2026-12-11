@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=3">
+  <link rel="stylesheet" href="/css/style.css?v=4">
 </head>
 <body class="<%= bodyClass %>">
 <%- include('icons') %>
@@ -35,6 +35,7 @@
       <% if (isAdmin) { %><a class="round-btn" href="/admin" aria-label="<%= t('admin_panel') %>"><%- icon('settings') %></a><% } %>
       <a class="round-btn" href="<%= user ? '/account' : '/login' %>" aria-label="<%= user ? t('profile') : t('login') %>"><%- icon('user') %></a>
     </div>
+    <%- include('currency', { where: 'd-cur' }) %>
     <%- include('lang') %>
     <button class="round-btn burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="mmenu" aria-label="<%= t('menu') %>"><%- icon('menu') %></button>
   </div>
@@ -48,6 +49,7 @@
       </form>
       <div class="suggest hidden"></div>
     </div>
+    <%- include('currency', { where: 'm-cur' }) %>
     <a class="tool-btn soft t-only" href="/favorites" aria-label="<%= t('favorites') %>"><%- icon('heart') %><span class="badge-count" data-fav-count></span></a>
     <a class="tool-btn soft t-only" href="/cart" data-cart-link aria-label="<%= t('cart') %>"><%- icon('cart') %><span class="badge-count" data-cart-count></span></a>
     <a class="tool-btn soft t-only" href="<%= user ? '/account' : '/login' %>" aria-label="<%= user ? t('profile') : t('login') %>"><%- icon('user') %></a>

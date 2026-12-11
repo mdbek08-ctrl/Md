@@ -17,6 +17,33 @@
     get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
   };
+  // ---------------- Valyuta: so'm yoki dollar ----------------
+  // To'lov va hisob-kitob doim so'mda. Dollar faqat ko'rsatish uchun, admin kiritgan kurs bo'yicha.
+  // Narx ko'rsatiladigan elementda data-uzs (so'mdagi qiymat) turadi, matn shundan qayta yoziladi.
+  const RATE = Number(APP.usd) || 0;
+  let cur = RATE > 0 && store.get('cur', APP.cur) === 'usd' ? 'usd' : 'uzs';
+  const usd = uzs => { const v = (Number(uzs) || 0) / RATE; return v < 10 ? `$${v.toFixed(2)}` : `$${fmt(v)}`; };
+  const money = uzs => (cur === 'usd' ? usd(uzs) : `${fmt(uzs)} ${APP.sum}`);
+  const monthlyText = uzs => (APP.t.monthly || '{x}').replace('{x}', money(Math.ceil(uzs / (Number(APP.months) || 12))));
+  function applyCurrency(root = document) {
+    $$('[data-uzs]', root).forEach(el => { el.textContent = money(el.dataset.uzs); });
+    $$('[data-uzs-mo]', root).forEach(el => { el.textContent = monthlyText(Number(el.dataset.uzsMo)); });
+    $$('[data-set-cur]').forEach(b => { const on = b.dataset.setCur === cur; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+    $$('[data-cur-note]').forEach(n => { n.hidden = cur !== 'usd'; });
+  }
+  // Tanlov brauzerda saqlanadi; cookie esa server sahifani darhol shu valyutada chizishi uchun
+  const saveCur = () => { try { document.cookie = `cur=${cur}; path=/; max-age=31536000; samesite=lax`; } catch {} };
+  function setCurrency(c) {
+    const next = c === 'usd' && RATE > 0 ? 'usd' : 'uzs';
+    if (next === cur) return;
+    cur = next;
+    store.set('cur', cur);
+    saveCur();
+    applyCurrency();
+    toast(cur === 'usd' ? APP.t.cur_toast : APP.t.cur_toast_uzs);
+  }
+  if (RATE > 0 && cur !== APP.cur) saveCur();
+
   const cart = {
     all: () => store.get('cart', {}),
     save(c) { store.set('cart', c); updateCounters(); },
@@ -124,7 +151,8 @@
     const m = $('#oneClick'); if (!m) return;
     $('.modal-prod img', m).src = p.image;
     $('.modal-prod b', m).textContent = p.name;
-    $('.modal-prod span', m).textContent = `${fmt(p.price * qty)} ${APP.sum}`;
+    const sum = $('.modal-prod span', m);
+    sum.dataset.uzs = p.price * qty; sum.textContent = money(p.price * qty);
     const f = $('[data-one-click]', m);
     f.dataset.id = p.id; f.dataset.qty = qty;
     $('[data-err]', m).classList.add('hidden');
@@ -187,6 +215,8 @@
       else copy();
       return;
     }
+    const sc = t.closest('[data-set-cur]');
+    if (sc) { setCurrency(sc.dataset.setCur); return; }
     const tg = t.closest('[data-mega-toggle], [data-search-toggle], [data-menu-toggle]');
     if (tg) {
       e.preventDefault();
@@ -280,6 +310,7 @@
   function initPage() {
   setPanel(null);
   onScroll();
+  applyCurrency();
   // ---------------- Qidiruv takliflari ----------------
   $$('[data-search]').forEach(box => {
     if (!once(box)) return;
@@ -295,7 +326,7 @@
         try {
           const items = await (await fetch('/api/suggest?q=' + encodeURIComponent(q), { signal: ctrl.signal })).json();
           if (!items.length) return hide();
-          list.innerHTML = items.map(p => `<a href="/product/${esc(p.slug)}"><img src="${esc(p.image)}" alt=""><span class="s-name">${esc(p.name)}</span><span class="s-price">${fmt(p.price)} ${esc(APP.sum)}</span></a>`).join('')
+          list.innerHTML = items.map(p => `<a href="/product/${esc(p.slug)}"><img src="${esc(p.image)}" alt=""><span class="s-name">${esc(p.name)}</span><span class="s-price">${esc(money(p.price))}</span></a>`).join('')
             + `<a class="s-all" href="/search?q=${encodeURIComponent(q)}">${esc(APP.t.view_all)} →</a>`;
           list.classList.remove('hidden'); idx = -1;
         } catch {}
@@ -399,8 +430,8 @@
           <span class="adv-tag${i ? '' : ' best'}">${i ? '' : icon('award')}${esc(tag)}</span>
           <a class="adv-img" href="${url}" tabindex="-1" aria-hidden="true"><img src="${esc(p.image)}" alt="" loading="lazy"></a>
           <a class="adv-name" href="${url}">${esc(p.name)}</a>
-          <div class="adv-price">${esc(p.pf)}</div>
-          ${p.m ? `<div class="pcard-monthly">${esc(p.m)}</div>` : ''}
+          <div class="adv-price" data-uzs="${p.price}">${esc(money(p.price))}</div>
+          <div class="pcard-monthly" data-uzs-mo="${p.price}">${esc(monthlyText(p.price))}</div>
           ${why.length ? `<ul class="adv-why">${why.map(w => `<li>${icon('check')}${esc(data.t.r[w])}</li>`).join('')}</ul>` : ''}
           <div class="adv-actions">
             <a class="btn btn-red" href="${url}">${esc(data.t.more)}${icon('arrow-right')}</a>
@@ -481,15 +512,8 @@
   const inst = $('[data-installment]');
   if (inst) $$('[data-months]', inst).forEach(b => b.addEventListener('click', () => {
     $$('[data-months]', inst).forEach(x => x.classList.toggle('active', x === b));
-    $('[data-monthly]', inst).textContent = fmt(Math.ceil(Number(inst.dataset.installment) / Number(b.dataset.months)));
-  }));
-  const cur = $('[data-currency]');
-  if (cur) $$('[data-cur]', cur).forEach(b => b.addEventListener('click', () => {
-    $$('[data-cur]', cur).forEach(x => x.classList.toggle('active', x === b));
-    $$('[data-price-uzs]').forEach(el => {
-      const v = Number(el.dataset.priceUzs);
-      el.textContent = b.dataset.cur === 'usd' ? `$${fmt(Math.round(v / APP.usd))}` : `${fmt(v)} ${APP.sum}`;
-    });
+    const mo = $('[data-monthly]', inst), v = Math.ceil(Number(inst.dataset.installment) / Number(b.dataset.months));
+    mo.dataset.uzs = v; mo.textContent = money(v);
   }));
 
   // ---------------- Katalog ----------------
@@ -525,8 +549,8 @@
         <a href="/product/${esc(i.slug)}"><img src="${esc(i.image)}" alt=""></a>
         <div>
           <a class="ci-name" href="/product/${esc(i.slug)}">${esc(i.name)}</a>
-          <div class="ci-price">${fmt(i.price)} ${esc(APP.sum)}</div>
-          ${i.old_price > i.price ? `<div class="ci-old">${fmt(i.old_price)} ${esc(APP.sum)}</div>` : ''}
+          <div class="ci-price" data-uzs="${i.price}">${esc(money(i.price))}</div>
+          ${i.old_price > i.price ? `<div class="ci-old" data-uzs="${i.old_price}">${esc(money(i.old_price))}</div>` : ''}
         </div>
         <div class="ci-side">
           <div class="qty"><button type="button" data-cq="-1">${icon('minus')}</button><input type="number" value="${i.qty}" min="1" data-cq-input><button type="button" data-cq="1">${icon('plus')}</button></div>
@@ -540,11 +564,14 @@
     const total = items.reduce((s, i) => s + i.price * i.qty, 0);
     const save = items.reduce((s, i) => s + (i.old_price > i.price ? (i.old_price - i.price) * i.qty : 0), 0);
     const set = (sel, v) => $$(sel).forEach(el => { el.textContent = v; });
+    const setMoney = (sel, uzs, pre = '') => $$(sel).forEach(el => { el.innerHTML = `${pre}<span data-uzs="${uzs}">${esc(money(uzs))}</span>`; });
     set('[data-count]', cart.count());
-    set('[data-subtotal]', `${fmt(total + save)} ${APP.sum}`);
-    set('[data-save]', `−${fmt(save)} ${APP.sum}`);
+    setMoney('[data-subtotal]', total + save);
+    setMoney('[data-save]', save, '−');
     $$('[data-save-row]').forEach(r => r.classList.toggle('hidden', !save));
-    set('[data-total]', `${fmt(total)} ${APP.sum}`);
+    setMoney('[data-total]', total);
+    set('[data-total-uzs]', `${fmt(total)} ${APP.sum}`);
+    $$('[data-cur-note]').forEach(n => { n.hidden = cur !== 'usd'; });
   }
   if (cartRoot) {
     renderCart();
@@ -569,6 +596,7 @@
     const ids = favs.all();
     if (!ids.length) { favRoot.innerHTML = $('#favEmpty').innerHTML; return; }
     favRoot.innerHTML = await (await fetch('/api/cards?ids=' + ids.join(','))).text();
+    applyCurrency(favRoot);
     updateCounters();
   }
   initPage.renderFavs = favRoot ? renderFavs : null;
@@ -580,7 +608,7 @@
     (async () => {
       const items = Object.values(await refreshCart());
       if (!items.length) { go('/cart'); return; }
-      $('[data-checkout-items]', co).innerHTML = items.map(i => `<div style="display:flex;justify-content:space-between;gap:10px"><span>${esc(i.name)} × ${i.qty}</span><b style="white-space:nowrap">${fmt(i.price * i.qty)}</b></div>`).join('');
+      $('[data-checkout-items]', co).innerHTML = items.map(i => `<div style="display:flex;justify-content:space-between;gap:10px"><span>${esc(i.name)} × ${i.qty}</span><b style="white-space:nowrap" data-uzs="${i.price * i.qty}">${esc(money(i.price * i.qty))}</b></div>`).join('');
       updateTotals();
     })();
     const addr = $('[data-address]', co);

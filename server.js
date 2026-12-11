@@ -6,7 +6,7 @@ const cookieSession = require('cookie-session');
 
 const { all, get, getSettings, DATA_DIR } = require('./src/db');
 const { LANGS, translator, localizer } = require('./src/i18n');
-const { fmt } = require('./src/catalog');
+const { fmt, fmtUsd } = require('./src/catalog');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -55,8 +55,13 @@ app.use((req, res, next) => {
   const settings = getSettings();
   const L = localizer(lang);
   const months = Number(settings.installment_months) || 12;
+  // Valyuta: so'm yoki dollar. To'lov va hisob-kitob doim so'mda, dollar faqat ko'rsatish uchun.
+  const usdRate = Number(settings.usd_rate) || 0;
+  const cookieCur = (req.headers.cookie || '').match(/(?:^|;\s*)cur=(uzs|usd)/);
+  const cur = cookieCur && cookieCur[1] === 'usd' && usdRate > 0 ? 'usd' : 'uzs';
+  const money = uzs => (cur === 'usd' ? fmtUsd(uzs, usdRate) : `${fmt(uzs)} ${req.t('sum')}`);
   Object.assign(res.locals, {
-    lang, LANGS, t: req.t, L, fmt, user, settings,
+    lang, LANGS, t: req.t, L, fmt, user, settings, cur, usdRate, money, months,
     isAdmin: !!user && (user.role === 'admin' || user.role === 'owner'),
     path: req.path, query: req.query,
     csrf: req.session ? req.session.csrf : '',
@@ -65,7 +70,7 @@ app.use((req, res, next) => {
     // Mahsulotning qisqa tavsifi: birinchi bir nechta xususiyat ("Turi: ... · Quvvat: ...")
     specLine: (p, n = 3) => String(L(p, 'specs') || '').split('\n').map(s => s.trim()).filter(Boolean).slice(0, n).join(' · '),
     // Muddatli to'lov: oyiga qancha
-    monthly: price => req.t('monthly').replace('{x}', `${fmt(Math.ceil(price / months))} ${req.t('sum')}`),
+    monthly: price => req.t('monthly').replace('{x}', money(Math.ceil(price / months))),
     title: null, description: null, bodyClass: '',
     icon: (name, cls = '') => `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`,
     langNames: { uz: "O'zbekcha", ru: 'Русский', en: 'English' }

@@ -7,6 +7,13 @@ function fmt(n) {
   return Math.round(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 }
 
+// Dollardagi ko'rinish: kichik summalar sentlari bilan ($0.39), qolganlari butun dollar ($1 234).
+// Brauzerdagi app.js ham xuddi shu qoidadan foydalanadi.
+function fmtUsd(uzs, rate) {
+  const v = (Number(uzs) || 0) / rate;
+  return v < 10 ? `$${v.toFixed(2)}` : `$${fmt(v)}`;
+}
+
 function hydrate(p) {
   if (!p) return p;
   try { p.images = JSON.parse(p.images || '[]'); } catch { p.images = []; }
@@ -73,4 +80,4 @@ function parseSpecs(text) {
   });
 }
 
-module.exports = { fmt, hydrate, listProducts, productsByIds, productBySlug, parseSpecs, BASE };
+module.exports = { fmt, hydrate, listProducts, productsByIds, productBySlug, parseSpecs, BASE, fmtUsd };

@@ -189,7 +189,7 @@
             <% if (p) { %>
               <a class="pk-img" href="/product/<%= p.slug %>" tabindex="-1"><img src="<%= p.images[0] %>" alt="" loading="lazy"></a>
               <a class="pk-name" href="/product/<%= p.slug %>"><%= L(p, 'name') %></a>
-              <div class="pk-price"><%= fmt(p.price) %> <%= t('sum') %></div>
+              <div class="pk-price" data-uzs="<%= p.price %>"><%= money(p.price) %></div>
               <p class="pk-desc"><%= specLine(p, 2) %></p>
               <div class="pk-actions">
                 <a class="btn btn-red" href="/product/<%= p.slug %>"><%= t('more') %><%- icon('arrow-right') %></a>

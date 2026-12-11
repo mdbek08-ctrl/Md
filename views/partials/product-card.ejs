@@ -30,11 +30,11 @@
       <div class="rating"><svg class="icon on"><use href="#i-star"/></svg><b><%= Number(p.rating).toFixed(1) %></b><span>· <%= p.reviews_count %> <%= t('reviews').toLowerCase() %></span></div>
     <% } %>
     <div class="pcard-price">
-      <b><%= fmt(p.price) %> <%= t('sum') %></b>
-      <% if (p.old_price && p.old_price > p.price) { %><s><%= fmt(p.old_price) %> <%= t('sum') %></s><% } %>
+      <b data-uzs="<%= p.price %>"><%= money(p.price) %></b>
+      <% if (p.old_price && p.old_price > p.price) { %><s data-uzs="<%= p.old_price %>"><%= money(p.old_price) %></s><% } %>
     </div>
     <% if (p.stock > 0) { %>
-      <div class="pcard-monthly"><%= p.price >= 500000 ? monthly(p.price) : t('in_stock') %></div>
+      <% if (p.price >= 500000) { %><div class="pcard-monthly" data-uzs-mo="<%= p.price %>"><%= monthly(p.price) %></div><% } else { %><div class="pcard-monthly"><%= t('in_stock') %></div><% } %>
     <% } else { %>
       <div class="pcard-oos"><%= t('out_of_stock') %></div>
     <% } %>

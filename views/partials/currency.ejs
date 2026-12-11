@@ -1,0 +1,6 @@
+<% if (usdRate > 0) { %>
+<div class="cur-pill <%= locals.where || '' %>" role="group" aria-label="<%= t('currency') %>" title="1 $ = <%= fmt(usdRate) %> <%= t('sum') %>">
+  <button type="button" data-set-cur="uzs" class="<%= cur === 'uzs' ? 'active' : '' %>" aria-pressed="<%= cur === 'uzs' %>"><%= t('sum') %></button>
+  <button type="button" data-set-cur="usd" class="<%= cur === 'usd' ? 'active' : '' %>" aria-pressed="<%= cur === 'usd' %>">$</button>
+</div>
+<% } %>

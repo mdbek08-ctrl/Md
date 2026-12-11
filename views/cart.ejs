@@ -18,6 +18,10 @@
         <div class="sum-row"><span><%= t('items') %> (<span data-count></span>)</span><span data-subtotal></span></div>
         <div class="sum-row" data-save-row><span><%= t('savings') %></span><span style="color:var(--green);font-weight:600" data-save></span></div>
         <div class="sum-row total"><span><%= t('total') %></span><span data-total></span></div>
+        <div class="cur-note" data-cur-note<%= cur === 'usd' ? '' : ' hidden' %>>
+          <div class="sum-row"><span><%= t('to_pay_uzs') %></span><b data-total-uzs></b></div>
+          <p><%= t('cur_note').replace('{r}', fmt(usdRate)) %></p>
+        </div>
         <a class="btn btn-red btn-lg btn-block" href="/checkout" style="margin-top:16px"><%= t('checkout') %></a>
         <div class="info-note" style="font-size:13px"><%- icon('truck') %><span><%= t('delivery_note') %></span></div>
       </aside>
