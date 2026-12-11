@@ -1,0 +1,86 @@
+/* Tailwind CSS manbasi. Yig'ish: npm run build:css  →  styles.css */
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../src/js";
+
+/* Ranglar va shrift: asosiy rang yashil, chegirmalar uchun qizil urg'u */
+@theme {
+  --font-sans: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --color-brand-50: #ecfdf3;
+  --color-brand-100: #d1fadf;
+  --color-brand-200: #a6f4c5;
+  --color-brand-300: #6ce9a6;
+  --color-brand-400: #32d583;
+  --color-brand-500: #12b76a;
+  --color-brand-600: #039855;
+  --color-brand-700: #027a48;
+  --color-brand-800: #05603a;
+  --color-brand-900: #054f31;
+  --color-brand-950: #053321;
+
+  --color-sale-50: #fef3f2;
+  --color-sale-100: #fee4e2;
+  --color-sale-500: #f04438;
+  --color-sale-600: #d92d20;
+  --color-sale-700: #b42318;
+
+  --color-warn-50: #fffaeb;
+  --color-warn-600: #dc6803;
+
+  --color-ink: #101828;
+  --color-ink2: #344054;
+  --color-muted: #667085;
+  --color-line: #e4e7ec;
+  --color-mist: #f1f6f3;
+  --color-paper: #f8faf9;
+}
+
+@layer base {
+  /* Sayt doim oq fonda: foydalanuvchi tanlagan "oq va yashil" uslub */
+  :root, :root[data-theme=dark], :root[data-theme=light] { color-scheme: light; }
+  * { min-width: 0; }
+  html { -webkit-tap-highlight-color: transparent; scroll-padding-top: 140px; }
+  body { margin: 0; background: #fff; color: var(--color-ink); overflow-x: clip; font-feature-settings: "tnum" 0; }
+  button, [role=button], a { cursor: pointer; }
+  input, select, textarea { font-size: 16px; }
+  :focus-visible { outline: 2px solid var(--color-brand-600); outline-offset: 2px; }
+  img { max-width: 100%; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 16px; }
+  @media (min-width: 768px) { .wrap { padding-inline: 24px; } }
+
+  .noscroll { scrollbar-width: none; }
+  .noscroll::-webkit-scrollbar { display: none; }
+
+  .snapx { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; }
+  .snapx > * { scroll-snap-align: start; flex: none; }
+
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Mobil filtr paneli: telefonda pastdan chiqadi, kompyuterda yon panel */
+  .filters { position: fixed; inset: auto 0 0 0; z-index: 60; max-height: 86vh; overflow: auto; background: #fff;
+    border-radius: 24px 24px 0 0; padding: 20px; transform: translateY(105%); transition: transform .25s ease; box-shadow: 0 -10px 40px rgb(16 24 40 / .18); }
+  .filters.open { transform: none; }
+  @media (min-width: 1024px) {
+    .filters { position: sticky; top: 156px; inset: auto; z-index: auto; max-height: none; transform: none; border-radius: 0;
+      padding: 0; box-shadow: none; transition: none; overflow: visible; }
+  }
+
+  .clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .chk { appearance: none; width: 20px; height: 20px; border: 1.5px solid #d0d5dd; border-radius: 6px; display: inline-grid; place-content: center; flex: none; background: #fff; }
+  .chk:checked { background: var(--color-brand-600); border-color: var(--color-brand-600); }
+  .chk:checked::after { content: ""; width: 10px; height: 6px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+  .rad { appearance: none; width: 20px; height: 20px; border: 1.5px solid #d0d5dd; border-radius: 50%; flex: none; background: #fff; display: inline-grid; place-content: center; }
+  .rad:checked { border-color: var(--color-brand-600); }
+  .rad:checked::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--color-brand-600); }
+
+  .tg { background: #e7f0df; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

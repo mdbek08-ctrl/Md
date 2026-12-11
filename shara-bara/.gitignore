@@ -1,0 +1,4 @@
+# Ildizdagi .gitignore "demo/" papkalarini e'tiborsiz qoldiradi (eski loyiha uchun).
+# Bu loyihaning demo papkasini qaytadan qo'shamiz:
+!demo/
+node_modules/
