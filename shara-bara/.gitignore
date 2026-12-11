@@ -2,3 +2,5 @@
 # Bu loyihaning demo papkasini qaytadan qo'shamiz:
 !demo/
 node_modules/
+dist/
+*.zip

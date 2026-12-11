@@ -46,6 +46,20 @@ npx --yes serve -l 5173 .
 
 5. Brauzerda oching: http://localhost:5173
 
+## Mijozga ko‘rsatish
+
+Tayyor sayt `shara-bara-sayt.zip` arxivida (uni yaratish: `demo` papkasida `npm run dist`).
+
+**1-usul — o‘z havolangiz bilan, bepul (Netlify):**
+1. https://app.netlify.com/drop sahifasini oching va bepul hisob oching.
+2. Arxivni oching (o‘ng tugma → “Extract all” / “Распаковать”).
+3. Chiqqan `shara-bara-sayt` papkasini sahifadagi ramkaga sichqoncha bilan sudrab tashlang.
+4. Bir necha soniyada `https://...netlify.app` havolasi paydo bo‘ladi — shuni mijozga yuborasiz.
+5. Nomini chiroyli qilish: Site configuration → Change site name → masalan `sharabara-demo`.
+   Havola `https://sharabara-demo.netlify.app` bo‘ladi.
+
+**2-usul — internetsiz, o‘z kompyuteringizda:** arxivni oching va `index.html` faylini ikki marta bosing — sayt brauzerda ochiladi.
+
 ## Dasturchi uchun: fayllar tuzilishi
 
 ```

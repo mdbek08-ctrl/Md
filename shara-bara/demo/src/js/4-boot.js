@@ -74,8 +74,8 @@ const saveDbD = debounce(saveDb, 400);
 async function copyText(s) {
   try { await navigator.clipboard.writeText(s); toast('Nusxa olindi'); }
   catch {
-    const ta = $('#ai-text');
-    if (ta) { ta.value = s; AI.text = s; ta.focus(); ta.select(); }
+    const ta = $('#imp-text');
+    if (ta) { ta.value = s; IMP.text = s; ta.focus(); ta.select(); }
     toast('Avtomatik nusxa olib bo‘lmadi: matn maydonga joylandi, uni o‘zingiz nusxalang', 'warn');
   }
 }
@@ -162,11 +162,11 @@ const ACT = {
     const b = db.banners.find(x => x.id === +el.dataset.id);
     confirmBox(`«${b.uz.title}» banneri o‘chirilsinmi?`, 'O‘chirish', () => { db.banners = db.banners.filter(x => x !== b); saveDb(); render(); toast('Banner o‘chirildi'); });
   },
-  'ai-sample'() { AI.text = TEMPLATE; buildRows(parseCSV(TEMPLATE)); render(); },
-  'ai-parse'() { buildRows(parseCSV(AI.text)); render(); },
-  'ai-copy'() { copyText(TEMPLATE); },
-  'ai-run': runImport,
-  'ai-clear'() { AI = { text: '', rows: null, update: AI.update, note: '' }; render(); },
+  'imp-sample'() { IMP.text = TEMPLATE; buildRows(parseCSV(TEMPLATE)); render(); },
+  'imp-parse'() { buildRows(parseCSV(IMP.text)); render(); },
+  'imp-copy'() { copyText(TEMPLATE); },
+  'imp-run': runImport,
+  'imp-clear'() { IMP = { text: '', rows: null, update: IMP.update, note: '' }; render(); },
   'demo-reset': demoReset
 };
 
@@ -198,8 +198,8 @@ const INP = {
   'bf-active'(el) { BF.active = el.checked; },
   'bf-img'(el) { BF.imgs[+el.dataset.i] = el.value; for (let i = 0; i < 3; i++) BF.imgs[i] = BF.imgs[i] || ''; bfPrevUpd(); },
   'bn-active'(el) { const b = db.banners.find(x => x.id === +el.dataset.id); if (b) { b.active = el.checked; saveDb(); render(); } },
-  'ai-text'(el) { AI.text = el.value; },
-  'ai-update'(el) { AI.update = el.checked; }
+  'imp-text'(el) { IMP.text = el.value; },
+  'imp-update'(el) { IMP.update = el.checked; }
 };
 
 /* ---------- Fayl tanlash (data-chg) ---------- */
@@ -215,14 +215,14 @@ const CHG = {
     if (!f) return;
     try { BF.image = await readImage(f, 1400); render(); } catch { toast('Rasmni o‘qib bo‘lmadi', 'warn'); }
   },
-  'ai-file'(el) {
+  'imp-file'(el) {
     const f = el.files[0];
     if (!f) return;
     if (/\.xlsx?$/i.test(f.name)) { loadXlsx(f); return; }
     const read = enc => { const fr = new FileReader(); fr.onload = () => {
       const txt = String(fr.result);
       if (!enc && txt.includes('�')) { read('windows-1251'); return; } // Excel'ning eski CSV kodirovkasi
-      AI.text = txt; buildRows(parseCSV(txt)); render();
+      IMP.text = txt; buildRows(parseCSV(txt)); render();
     }; fr.readAsText(f, enc || 'utf-8'); };
     read('');
   }

@@ -8,7 +8,8 @@
     "build:icons": "node src/build-icons.mjs",
     "build": "npm run build:icons && npm run build:js && npm run build:css",
     "serve": "npx --yes serve -l 5173 .",
-    "build:js": "node src/build-js.mjs"
+    "build:js": "node src/build-js.mjs",
+    "dist": "npm run build && node src/build-dist.mjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.1.17",

@@ -1607,7 +1607,7 @@ function submitBanner() {
 }
 
 /* ---------- Excel / CSV import ---------- */
-let AI = { text: '', rows: null, update: true, note: '' };
+let IMP = { text: '', rows: null, update: true, note: '' };
 const TEMPLATE = 'nomi_uz;nomi_ru;kategoriya;narx;chegirma_narx;qoldiq;brend;olchamlar;ranglar;tavsif_uz;tavsif_ru\n'
   + 'Guruch «Lazer», 5 kg;Рис «Лазер», 5 кг;bakaleya;115000;99000;40;;;;Saralangan oq guruch;Отборный белый рис\n'
   + 'Bolalar kurtkasi;Детская куртка;Kiyim-kechak;329000;;12;Bahor;104|110|116|122;Ko‘k|Qizil;Issiq qishki kurtka;Тёплая зимняя куртка\n'
@@ -1634,11 +1634,11 @@ function findCat(v) {
   return db.categories.find(c => c.slug === n || norm(c.uz) === n || norm(c.ru) === n) || null;
 }
 function buildRows(table) {
-  if (!table || table.length < 2) { AI.rows = []; AI.note = 'Faylda sarlavha va kamida bitta qator bo‘lishi kerak.'; return; }
+  if (!table || table.length < 2) { IMP.rows = []; IMP.note = 'Faylda sarlavha va kamida bitta qator bo‘lishi kerak.'; return; }
   const head = table[0].map(h => norm(h).replace(/\s+/g, '_'));
   const col = (r, ...names) => { for (const nm of names) { const i = head.indexOf(nm); if (i >= 0) return String(r[i] ?? '').trim(); } return ''; };
-  AI.note = '';
-  AI.rows = table.slice(1).map((r, idx) => {
+  IMP.note = '';
+  IMP.rows = table.slice(1).map((r, idx) => {
     const x = {
       line: idx + 2, uzName: col(r, 'nomi_uz', 'nomi', 'name_uz', 'name'), ruName: col(r, 'nomi_ru', 'name_ru', 'nazvanie'), catRaw: col(r, 'kategoriya', 'category'),
       price: +col(r, 'narx', 'price').replace(/[^\d]/g, ''), sale: +col(r, 'chegirma_narx', 'chegirma', 'sale_price').replace(/[^\d]/g, '') || null,
@@ -1658,7 +1658,7 @@ function loadXlsx(file) {
       try {
         const wb = window.XLSX.read(new Uint8Array(fr.result), { type: 'array' });
         buildRows(window.XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: '' }));
-      } catch { AI.rows = []; AI.note = 'Excel faylni o‘qib bo‘lmadi. CSV ko‘rinishida saqlab ko‘ring.'; }
+      } catch { IMP.rows = []; IMP.note = 'Excel faylni o‘qib bo‘lmadi. CSV ko‘rinishida saqlab ko‘ring.'; }
       render();
     };
     fr.readAsArrayBuffer(file);
@@ -1668,29 +1668,29 @@ function loadXlsx(file) {
   const s = document.createElement('script');
   s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
   s.onload = go;
-  s.onerror = () => { AI.note = 'Excel o‘quvchini yuklab bo‘lmadi (internet). Faylni CSV ko‘rinishida saqlab yuklang.'; render(); };
+  s.onerror = () => { IMP.note = 'Excel o‘quvchini yuklab bo‘lmadi (internet). Faylni CSV ko‘rinishida saqlab yuklang.'; render(); };
   document.head.append(s);
 }
 function aImport() {
-  const rows = AI.rows, ok = rows ? rows.filter(r => !r.err) : [];
+  const rows = IMP.rows, ok = rows ? rows.filter(r => !r.err) : [];
   return {
     title: 'Excel / CSV import',
     html: `<div class="grid gap-4 xl:grid-cols-[minmax(0,1fr)_380px] xl:items-start">
       <section class="${ACARD} p-5 md:p-6"><h2 class="text-lg font-bold">1. Faylni tanlang yoki matnni joylang</h2>
         <p class="mt-1 text-sm text-muted">Excel (.xlsx) yoki CSV (.csv) fayl. Birinchi qator — ustun nomlari, keyingi har qator — bitta mahsulot.</p>
-        <div class="mt-4 flex flex-wrap gap-3"><label for="ai-file" class="${BTN1} cursor-pointer">${ic('upload', 'size-4')}Fayl tanlash</label>
-          <button data-act="ai-sample" class="${BTN2}">${ic('file-spreadsheet', 'size-4')}Namunani sinab ko‘rish</button>
-          <input id="ai-file" type="file" accept=".csv,.txt,.xlsx,.xls,text/csv" data-chg="ai-file" class="sr-only"></div>
-        <label for="ai-text" class="${ALBL} mt-5">Yoki jadvalni shu yerga joylang (Excel’dan nusxa olib)</label>
-        <textarea id="ai-text" data-inp="ai-text" rows="6" class="${AREA} font-mono text-sm" placeholder="nomi_uz;nomi_ru;kategoriya;narx;…">${esc(AI.text)}</textarea>
-        <button data-act="ai-parse" class="${BTN2} mt-3">${ic('eye', 'size-4')}Tekshirish</button>
-        ${AI.note ? `<p class="mt-3 rounded-xl bg-sale-50 p-3 text-sm font-medium text-sale-700">${esc(AI.note)}</p>` : ''}
+        <div class="mt-4 flex flex-wrap gap-3"><label for="imp-file" class="${BTN1} cursor-pointer">${ic('upload', 'size-4')}Fayl tanlash</label>
+          <button data-act="imp-sample" class="${BTN2}">${ic('file-spreadsheet', 'size-4')}Namunani sinab ko‘rish</button>
+          <input id="imp-file" type="file" accept=".csv,.txt,.xlsx,.xls,text/csv" data-chg="imp-file" class="sr-only"></div>
+        <label for="imp-text" class="${ALBL} mt-5">Yoki jadvalni shu yerga joylang (Excel’dan nusxa olib)</label>
+        <textarea id="imp-text" data-inp="imp-text" rows="6" class="${AREA} font-mono text-sm" placeholder="nomi_uz;nomi_ru;kategoriya;narx;…">${esc(IMP.text)}</textarea>
+        <button data-act="imp-parse" class="${BTN2} mt-3">${ic('eye', 'size-4')}Tekshirish</button>
+        ${IMP.note ? `<p class="mt-3 rounded-xl bg-sale-50 p-3 text-sm font-medium text-sale-700">${esc(IMP.note)}</p>` : ''}
       </section>
       <section class="${ACARD} p-5 md:p-6"><h2 class="text-lg font-bold">Ustunlar</h2>
         <ul class="mt-3 space-y-1.5 text-sm">${[['nomi_uz', 'nomi o‘zbekcha (majburiy)'], ['nomi_ru', 'nomi ruscha'], ['kategoriya', 'nomi yoki manzili, masalan: bakaleya'], ['narx', 'so‘mda (majburiy)'], ['chegirma_narx', 'bo‘sh bo‘lishi mumkin'], ['qoldiq', 'dona'], ['brend', ''], ['olchamlar', 'S|M|L'], ['ranglar', 'Qora|Oq'], ['tavsif_uz, tavsif_ru', '']].map(([a, b]) => `<li><code class="rounded bg-mist px-1.5 py-0.5 text-[13px] font-semibold text-brand-800">${a}</code> <span class="text-muted">${b}</span></li>`).join('')}</ul>
         <p class="mt-4 text-sm font-semibold">Namuna fayl matni</p>
         <pre class="mt-2 max-h-40 overflow-auto rounded-xl bg-ink p-3 text-[13px] leading-relaxed text-brand-100">${esc(TEMPLATE)}</pre>
-        <button data-act="ai-copy" class="${BTN2} mt-3 h-11 text-sm">${ic('copy', 'size-4')}Nusxa olish</button>
+        <button data-act="imp-copy" class="${BTN2} mt-3 h-11 text-sm">${ic('copy', 'size-4')}Nusxa olish</button>
         <p class="mt-2 text-[13px] text-muted">Nusxani Excel’ga joylab, o‘z mahsulotlaringiz bilan to‘ldiring va .xlsx yoki .csv qilib saqlang.</p></section>
       </div>
       ${rows ? `<section class="${ACARD} mt-4 p-5 md:p-6"><div class="flex flex-wrap items-center gap-3"><h2 class="text-lg font-bold">2. Tekshiruv natijasi</h2>
@@ -1699,16 +1699,16 @@ function aImport() {
           <tbody>${rows.slice(0, 200).map(r => `<tr class="border-b border-line last:border-0 ${r.err ? 'bg-sale-50/60' : ''}"><td class="py-2.5 pr-3 text-muted num">${r.line}</td><td class="py-2.5 pr-3 font-medium">${esc(r.uzName || '—')}</td>
             <td class="py-2.5 pr-3">${r.cat ? esc(catLabel(r.cat)) : `<span class="text-sale-600">${esc(r.catRaw || '—')}</span>`}</td><td class="py-2.5 pr-3 num">${r.price ? somU(r.price) : '—'}${r.sale ? `<div class="text-[13px] text-sale-600">${somU(r.sale)}</div>` : ''}</td>
             <td class="py-2.5 pr-3 num">${r.stock}</td><td class="py-2.5">${r.err ? `<span class="font-semibold text-sale-600">${esc(r.err)}</span>` : r.exists ? '<span class="font-semibold text-warn-600">Mavjud — yangilanadi</span>' : '<span class="font-semibold text-brand-700">Yangi</span>'}</td></tr>`).join('')}</tbody></table></div>
-        <label class="mt-4 flex min-h-11 items-center gap-3"><input type="checkbox" class="chk" data-inp="ai-update" ${AI.update ? 'checked' : ''}><span class="text-sm">Nomi bir xil mahsulot bo‘lsa, narx va qoldig‘ini yangilash (yangi mahsulot qo‘shmaslik)</span></label>
-        <div class="mt-4 flex flex-wrap gap-3"><button data-act="ai-run" ${ok.length ? '' : 'disabled'} class="${BTN1}">${ic('check', 'size-4')}${ok.length} ta qatorni import qilish</button><button data-act="ai-clear" class="${BTN2}">Tozalash</button></div></section>` : ''}`
+        <label class="mt-4 flex min-h-11 items-center gap-3"><input type="checkbox" class="chk" data-inp="imp-update" ${IMP.update ? 'checked' : ''}><span class="text-sm">Nomi bir xil mahsulot bo‘lsa, narx va qoldig‘ini yangilash (yangi mahsulot qo‘shmaslik)</span></label>
+        <div class="mt-4 flex flex-wrap gap-3"><button data-act="imp-run" ${ok.length ? '' : 'disabled'} class="${BTN1}">${ic('check', 'size-4')}${ok.length} ta qatorni import qilish</button><button data-act="imp-clear" class="${BTN2}">Tozalash</button></div></section>` : ''}`
   };
 }
 function runImport() {
-  const ok = (AI.rows || []).filter(r => !r.err);
+  const ok = (IMP.rows || []).filter(r => !r.err);
   let added = 0, updated = 0;
   let nextId = Math.max(0, ...db.products.map(x => x.id)) + 1;
   for (const r of ok) {
-    if (r.exists && AI.update) { Object.assign(r.exists, { price: r.price, sale: r.sale, stock: r.stock }); updated++; continue; }
+    if (r.exists && IMP.update) { Object.assign(r.exists, { price: r.price, sale: r.sale, stock: r.stock }); updated++; continue; }
     const p = {
       id: nextId++, uz: { name: r.uzName, desc: r.uzDesc }, ru: { name: r.ruName || r.uzName, desc: r.ruDesc || r.uzDesc }, price: r.price, sale: r.sale, stock: r.stock,
       cat: r.cat.id, brand: r.brand || null, sold: 0, added: dayKey(new Date()), active: true, images: [], specs: [],
@@ -1719,7 +1719,7 @@ function runImport() {
     db.products.unshift(p); added++;
   }
   saveDb();
-  AI = { text: '', rows: null, update: AI.update, note: '' };
+  IMP = { text: '', rows: null, update: IMP.update, note: '' };
   toast(`Import tugadi: ${added} ta qo‘shildi, ${updated} ta yangilandi`);
   location.hash = 'admin-mahsulotlar';
 }
@@ -1837,8 +1837,8 @@ const saveDbD = debounce(saveDb, 400);
 async function copyText(s) {
   try { await navigator.clipboard.writeText(s); toast('Nusxa olindi'); }
   catch {
-    const ta = $('#ai-text');
-    if (ta) { ta.value = s; AI.text = s; ta.focus(); ta.select(); }
+    const ta = $('#imp-text');
+    if (ta) { ta.value = s; IMP.text = s; ta.focus(); ta.select(); }
     toast('Avtomatik nusxa olib bo‘lmadi: matn maydonga joylandi, uni o‘zingiz nusxalang', 'warn');
   }
 }
@@ -1925,11 +1925,11 @@ const ACT = {
     const b = db.banners.find(x => x.id === +el.dataset.id);
     confirmBox(`«${b.uz.title}» banneri o‘chirilsinmi?`, 'O‘chirish', () => { db.banners = db.banners.filter(x => x !== b); saveDb(); render(); toast('Banner o‘chirildi'); });
   },
-  'ai-sample'() { AI.text = TEMPLATE; buildRows(parseCSV(TEMPLATE)); render(); },
-  'ai-parse'() { buildRows(parseCSV(AI.text)); render(); },
-  'ai-copy'() { copyText(TEMPLATE); },
-  'ai-run': runImport,
-  'ai-clear'() { AI = { text: '', rows: null, update: AI.update, note: '' }; render(); },
+  'imp-sample'() { IMP.text = TEMPLATE; buildRows(parseCSV(TEMPLATE)); render(); },
+  'imp-parse'() { buildRows(parseCSV(IMP.text)); render(); },
+  'imp-copy'() { copyText(TEMPLATE); },
+  'imp-run': runImport,
+  'imp-clear'() { IMP = { text: '', rows: null, update: IMP.update, note: '' }; render(); },
   'demo-reset': demoReset
 };
 
@@ -1961,8 +1961,8 @@ const INP = {
   'bf-active'(el) { BF.active = el.checked; },
   'bf-img'(el) { BF.imgs[+el.dataset.i] = el.value; for (let i = 0; i < 3; i++) BF.imgs[i] = BF.imgs[i] || ''; bfPrevUpd(); },
   'bn-active'(el) { const b = db.banners.find(x => x.id === +el.dataset.id); if (b) { b.active = el.checked; saveDb(); render(); } },
-  'ai-text'(el) { AI.text = el.value; },
-  'ai-update'(el) { AI.update = el.checked; }
+  'imp-text'(el) { IMP.text = el.value; },
+  'imp-update'(el) { IMP.update = el.checked; }
 };
 
 /* ---------- Fayl tanlash (data-chg) ---------- */
@@ -1978,14 +1978,14 @@ const CHG = {
     if (!f) return;
     try { BF.image = await readImage(f, 1400); render(); } catch { toast('Rasmni o‘qib bo‘lmadi', 'warn'); }
   },
-  'ai-file'(el) {
+  'imp-file'(el) {
     const f = el.files[0];
     if (!f) return;
     if (/\.xlsx?$/i.test(f.name)) { loadXlsx(f); return; }
     const read = enc => { const fr = new FileReader(); fr.onload = () => {
       const txt = String(fr.result);
       if (!enc && txt.includes('�')) { read('windows-1251'); return; } // Excel'ning eski CSV kodirovkasi
-      AI.text = txt; buildRows(parseCSV(txt)); render();
+      IMP.text = txt; buildRows(parseCSV(txt)); render();
     }; fr.readAsText(f, enc || 'utf-8'); };
     read('');
   }
