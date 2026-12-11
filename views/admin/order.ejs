@@ -25,7 +25,7 @@
       <% if (order.address) { %><div class="list-row"><span>Manzil</span><b><%= order.address %></b></div><% } %>
       <div class="list-row"><span>To‘lov</span><b><%= PAYMENT_UZ[order.payment] %></b></div>
       <% if (order.comment) { %><div class="list-row"><span>Izoh</span><b><%= order.comment %></b></div><% } %>
-      <div class="list-row"><span>Sana</span><b><%= order.created_at %></b></div>
+      <div class="list-row"><span>Sana</span><b><%= localTime(order.created_at) %></b></div>
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
         <a class="btn btn-white btn-sm" href="tel:<%= order.phone %>"><%- icon('phone') %>Qo‘ng‘iroq</a>
         <a class="btn btn-white btn-sm" href="https://t.me/<%= order.phone %>" target="_blank" rel="noopener"><%- icon('send') %>Telegram</a>

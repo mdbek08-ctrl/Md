@@ -20,7 +20,7 @@
       <div class="table-wrap"><table class="t">
         <tr><th>#</th><th>Mijoz</th><th>Summa</th><th>Holat</th><th>Sana</th></tr>
         <% recent.forEach(o => { %>
-          <tr onclick="location='/admin/orders/<%= o.id %>'" style="cursor:pointer"><td><b>#<%= o.id %></b></td><td><%= o.name %><br><small class="muted"><%= o.phone %></small></td><td><b><%= fmt(o.total) %></b></td><td><span class="status status-<%= o.status %>"><%= STATUS_UZ[o.status] %></span></td><td class="muted"><%= o.created_at.slice(5, 16) %></td></tr>
+          <tr onclick="location='/admin/orders/<%= o.id %>'" style="cursor:pointer"><td><b>#<%= o.id %></b></td><td><%= o.name %><br><small class="muted"><%= o.phone %></small></td><td><b><%= fmt(o.total) %></b></td><td><span class="status status-<%= o.status %>"><%= STATUS_UZ[o.status] %></span></td><td class="muted"><%= localTime(o.created_at).slice(5, 16) %></td></tr>
         <% }) %>
         <% if (!recent.length) { %><tr><td colspan="5" class="muted">Hali buyurtmalar yo‘q</td></tr><% } %>
       </table></div>

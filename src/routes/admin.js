@@ -6,6 +6,7 @@ const multer = require('multer');
 const bcrypt = require('bcryptjs');
 const { db, all, get, run, getSettings, setSetting, uniqueSlug, slugify } = require('../db');
 const { hydrate } = require('../catalog');
+const { localDate } = require('../time');
 const { normPhone } = require('./auth');
 
 const router = express.Router();
@@ -70,14 +71,15 @@ router.get('/', (req, res) => {
     newOrders: res.locals.newOrders,
     users: get("SELECT COUNT(*) c FROM users WHERE role = 'user'").c,
     revenue: get("SELECT COALESCE(SUM(total),0) s FROM orders WHERE status = 'done'").s,
-    revenueMonth: get("SELECT COALESCE(SUM(total),0) s FROM orders WHERE status != 'cancelled' AND created_at >= date('now','start of month')").s,
+    // Oy boshi Toshkent vaqti bo'yicha (bazada vaqt UTC'da)
+    revenueMonth: get("SELECT COALESCE(SUM(total),0) s FROM orders WHERE status != 'cancelled' AND created_at >= datetime(date('now','+5 hours','start of month'),'-5 hours')").s,
     lowStock: get('SELECT COUNT(*) c FROM products WHERE stock <= 3 AND active = 1').c
   };
-  const days = all(`SELECT date(created_at) d, COUNT(*) c, COALESCE(SUM(total),0) s FROM orders
-    WHERE created_at >= date('now','-13 days') AND status != 'cancelled' GROUP BY d ORDER BY d`);
+  const days = all(`SELECT date(created_at,'+5 hours') d, COUNT(*) c, COALESCE(SUM(total),0) s FROM orders
+    WHERE created_at >= datetime(date('now','+5 hours','-13 days'),'-5 hours') AND status != 'cancelled' GROUP BY d ORDER BY d`);
   const chart = [];
   for (let i = 13; i >= 0; i--) {
-    const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+    const d = localDate(i);
     const row = days.find(x => x.d === d);
     chart.push({ d, c: row ? row.c : 0, s: row ? row.s : 0 });
   }

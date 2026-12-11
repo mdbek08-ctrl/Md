@@ -39,6 +39,7 @@ function route(href) {
 
 function rewrite(html) {
   return html
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '') // qidiruv tizimlari uchun ma'lumot demoga kerak emas
     .replace(/href="(\/[^"]*)"/g, (m, h) => { const r = route(h.replace(/&amp;/g, '&')); return r ? `href="${r}"` : m; })
     .replace(/action="\/(search|login|register|logout|product\/[^"]*)"/g, 'action="#" data-demo-form="$1"')
     .replace(/(["'(])\/img\//g, '$1img/')

@@ -12,7 +12,7 @@
       <tr><th>Ism</th><th>Telefon</th><th>Rol</th><th>Buyurtma</th><% if (isOwner) { %><th>Boshqarish</th><% } %></tr>
       <% users.forEach(u => { %>
         <tr>
-          <td><b><%= u.name %></b><br><small class="muted"><%= u.created_at.slice(0, 10) %></small></td>
+          <td><b><%= u.name %></b><br><small class="muted"><%= localTime(u.created_at).slice(0, 10) %></small></td>
           <td><%= u.phone %></td>
           <td><span class="pill role-<%= u.role %>"><%= ROLE[u.role] %></span></td>
           <td><%= u.orders %></td>

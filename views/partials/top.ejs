@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title><%= title ? title + ' — ' : '' %><%= settings.site_name %><%= title ? '' : ' — ' + L(settings, 'tagline') %></title>
   <meta name="description" content="<%= description || L(settings, 'tagline') %>">
+<%
+  const pageNo = Number(query.page) > 1 ? Number(query.page) : 0;
+  const pageUrl = baseUrl + path + (pageNo ? '?page=' + pageNo : '');
+  const shareImg = locals.ogImage || '/img/og.jpg';
+%>
+  <link rel="canonical" href="<%= pageUrl %>">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="<%= settings.site_name %>">
+  <meta property="og:title" content="<%= title || settings.site_name + ' — ' + L(settings, 'tagline') %>">
+  <meta property="og:description" content="<%= description || L(settings, 'tagline') %>">
+  <meta property="og:url" content="<%= pageUrl %>">
+  <meta property="og:image" content="<%= /^https?:\/\//.test(shareImg) ? shareImg : baseUrl + shareImg %>">
+  <meta property="og:locale" content="<%= { uz: 'uz_UZ', ru: 'ru_RU', en: 'en_US' }[lang] %>">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,7 +91,7 @@
         <% navCategories.forEach(c => { %>
           <a class="mega-item" href="/catalog/<%= c.slug %>">
             <span class="mi-img"><% if (c.image) { %><img src="<%= c.image %>" alt="" loading="lazy"><% } %></span>
-            <span class="mi-text"><b><%= L(c, 'name') %></b><small><%= c.cnt %> <%= t('products_count') %></small></span>
+            <span class="mi-text"><b><%= L(c, 'name') %></b><% if (c.cnt) { %><small><%= c.cnt %> <%= t('products_count') %></small><% } %></span>
             <%- icon('arrow-right', 'mi-go') %>
           </a>
         <% }) %>

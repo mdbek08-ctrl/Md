@@ -47,9 +47,10 @@
 <% } %>
 
 <section class="container">
-  <div class="kpis" id="kpis">
-    <div class="kpi"><span class="kpi-ico"><%- icon('package') %></span><b><%= kpi.products %></b><span><%= t('kpi_products') %></span></div>
-    <div class="kpi"><span class="kpi-ico"><%- icon('award') %></span><b><%= kpi.brands %></b><span><%= t('kpi_brands') %></span></div>
+  <%# Mahsulot/brend hali qo'shilmagan bo'lsa "0" ko'rsatilmaydi %>
+  <div class="kpis" id="kpis" style="--kc:<%= 2 + (kpi.products ? 1 : 0) + (kpi.brands ? 1 : 0) %>">
+    <% if (kpi.products) { %><div class="kpi"><span class="kpi-ico"><%- icon('package') %></span><b><%= kpi.products %></b><span><%= t('kpi_products') %></span></div><% } %>
+    <% if (kpi.brands) { %><div class="kpi"><span class="kpi-ico"><%- icon('award') %></span><b><%= kpi.brands %></b><span><%= t('kpi_brands') %></span></div><% } %>
     <div class="kpi"><span class="kpi-ico"><%- icon('shield') %></span><b><%= t('kpi_warranty_num') %></b><span><%= t('kpi_warranty') %></span></div>
     <div class="kpi"><span class="kpi-ico"><%- icon('wallet') %></span><b><%= settings.installment_months || 12 %></b><span><%= t('kpi_install') %></span></div>
   </div>
@@ -63,7 +64,7 @@
       <% categories.forEach((c, i) => { %>
         <a class="cat-tile<%= i < 4 ? ' big' : '' %>" href="/catalog/<%= c.slug %>">
           <span class="ct-img"><% if (c.image) { %><img src="<%= c.image %>" alt="" loading="lazy"><% } %></span>
-          <span class="ct-label"><span><%= L(c, 'name') %><small><%= c.cnt %> <%= t('products_count') %></small></span><span class="ct-go"><%- icon('arrow-up-right') %></span></span>
+          <span class="ct-label"><span><%= L(c, 'name') %><% if (c.cnt) { %><small><%= c.cnt %> <%= t('products_count') %></small><% } %></span><span class="ct-go"><%- icon('arrow-up-right') %></span></span>
         </a>
       <% }) %>
     </div>

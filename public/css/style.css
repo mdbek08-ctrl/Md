@@ -274,7 +274,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.2; letter-spacing: -.02em; }
 @keyframes wheel { 0% { opacity: 0; transform: translateY(-2px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(10px); } }
 
 /* ============ Raqamlar (KPI) ============ */
-.kpis { margin-top: 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 36px 20px; border-radius: 32px; background: linear-gradient(180deg, #fdeceb 0%, #fff7f6 100%); }
+.kpis { margin-top: 20px; display: grid; grid-template-columns: repeat(var(--kc, 4), minmax(0, 1fr)); padding: 36px 20px; border-radius: 32px; background: linear-gradient(180deg, #fdeceb 0%, #fff7f6 100%); }
 .kpi { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 0 12px; }
 .kpi + .kpi::before { content: ''; position: absolute; left: 0; top: 12%; bottom: 12%; width: 1px; background: rgba(208, 32, 42, .15); }
 .kpi-ico { position: relative; width: 58px; height: 58px; margin-bottom: 12px; border-radius: 18px; background: #fff; color: var(--red); display: grid; place-items: center; box-shadow: 0 10px 24px rgba(208, 32, 42, .14); }

@@ -1,5 +1,21 @@
 <%- include('partials/top') %>
 <% const name = L(product, 'name'); const full = Math.round(product.rating || 0); %>
+<%
+  // Google uchun mahsulot ma'lumoti (narx, mavjudlik, reyting)
+  const abs = u => /^https?:\/\//.test(u) ? u : baseUrl + u;
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'Product', name,
+    image: product.images.map(abs), description: L(product, 'desc'),
+    sku: product.sku || undefined,
+    brand: product.brand_name ? { '@type': 'Brand', name: product.brand_name } : undefined,
+    offers: {
+      '@type': 'Offer', url: baseUrl + '/product/' + product.slug, priceCurrency: 'UZS', price: product.price,
+      availability: 'https://schema.org/' + (product.stock > 0 ? 'InStock' : 'OutOfStock')
+    },
+    aggregateRating: product.reviews_count > 0 ? { '@type': 'AggregateRating', ratingValue: Number(product.rating).toFixed(1), reviewCount: product.reviews_count } : undefined
+  };
+%>
+<script type="application/ld+json"><%- JSON.stringify(ld).replace(/</g, '\\u003c') %></script>
 <div class="container product-page">
   <nav class="crumbs">
     <a href="/"><%= t('home') %></a><%- icon('chev-right') %><a href="/catalog"><%= t('catalog') %></a>
@@ -94,7 +110,7 @@
             <% if (!reviews.length) { %><p class="muted" style="margin:0"><%= t('no_reviews') %></p><% } %>
             <% reviews.forEach(r => { %>
               <div class="review">
-                <div class="review-head"><b><%= r.name %></b><span class="muted" style="font-size:12px"><%= r.created_at.slice(0, 10) %></span></div>
+                <div class="review-head"><b><%= r.name %></b><span class="muted" style="font-size:12px"><%= localTime(r.created_at).slice(0, 10) %></span></div>
                 <span class="stars"><% for (let i = 1; i <= 5; i++) { %><svg class="icon<%= i <= r.rating ? ' on' : '' %>"><use href="#i-star"/></svg><% } %></span>
                 <% if (r.text) { %><p><%= r.text %></p><% } %>
               </div>

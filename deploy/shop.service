@@ -1,0 +1,24 @@
+# deploy/setup.sh bu fayldan /etc/systemd/system/__NAME__.service yaratadi
+[Unit]
+Description=__NAME__ internet-do'kon (Node.js)
+After=network.target
+
+[Service]
+Type=simple
+User=__USER__
+Group=__USER__
+WorkingDirectory=__APP_DIR__
+EnvironmentFile=/etc/__NAME__.env
+ExecStart=__NODE__ server.js
+Restart=always
+RestartSec=3
+
+# Xavfsizlik: dastur faqat baza (data) va yuklangan rasmlar (public/uploads) papkalariga yoza oladi
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=__APP_DIR__/data __APP_DIR__/public/uploads
+
+[Install]
+WantedBy=multi-user.target

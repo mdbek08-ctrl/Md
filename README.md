@@ -34,6 +34,15 @@ ADMIN_PHONE=+998991234567 ADMIN_PASSWORD=kuchliParol123 npm start
 | `ADMIN_PHONE`, `ADMIN_PASSWORD` | Bosh admin (faqat birinchi ishga tushirishda) | yuqoridagi |
 | `SESSION_SECRET` | Sessiya kaliti | `data/.session-secret` da avtomatik yaratiladi |
 | `DATA_DIR` | Baza saqlanadigan papka | `./data` |
+| `HOST` | Qaysi manzilni tinglash (serverda nginx ortida `127.0.0.1`) | barcha manzillar |
+| `SITE_URL` | Saytning asosiy manzili, masalan `https://shveniy.uz` (canonical, sitemap, `www` → asosiy domen) | so'rovdagi manzil |
+| `SITE_NAME` | Sayt nomi (faqat birinchi ishga tushirishda, keyin admin paneldan) | `TikuvMart` |
+| `SAMPLE_DATA` | `0` — namuna mahsulot va bannerlarsiz (faqat kategoriya va brendlar) | namuna bilan |
+
+## Serverga joylash (shveniy.uz)
+
+Ubuntu serverga o'rnatish, domen, DNS va SSL — qadamma-qadam: [DEPLOY.md](DEPLOY.md).
+Qisqasi: serverda `git clone`, keyin `sudo bash deploy/setup.sh`.
 
 ## Imkoniyatlar
 
@@ -63,12 +72,13 @@ server.js              — server, til, sessiya, CSRF himoyasi
 src/db.js              — baza sxemasi va namuna ma'lumotlar
 src/i18n.js            — barcha tarjimalar (uz/ru/en)
 src/pages.js           — "Biz haqimizda", "Yetkazib berish" va boshqa sahifalar matni
-src/routes/            — public.js (sayt), auth.js (kirish), admin.js (admin panel)
+src/routes/            — public.js (sayt, robots.txt, sitemap.xml), auth.js (kirish), admin.js (admin panel)
 views/                 — EJS shablonlar (views/admin — admin panel)
 public/css/style.css   — sayt dizayni (ranglar fayl boshidagi :root da)
 public/js/app.js       — savat, sevimlilar, qidiruv, slayder
 public/uploads/        — admin yuklagan rasmlar
 data/shop.db           — SQLite baza
+deploy/                — serverga o'rnatish: setup.sh, backup.sh, nginx va systemd shablonlari
 ```
 
 ## Rangni o'zgartirish
@@ -84,6 +94,7 @@ data/shop.db           — SQLite baza
 ## Zaxira nusxa
 
 Barcha ma'lumotlar `data/` papkasida (baza) va `public/uploads/` papkasida (rasmlar). Shu ikki papkani muntazam nusxalab turing.
+Serverda `deploy/setup.sh` buni har kuni avtomatik qiladi (`deploy/backup.sh`, batafsil — DEPLOY.md).
 
 ## Keyinchalik qo'shish mumkin
 

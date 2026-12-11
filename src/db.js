@@ -119,16 +119,23 @@ function uniqueSlug(table, base, exceptId) {
 // ---------- seed ----------
 function seed() {
   const owner = get("SELECT id FROM users WHERE role = 'owner'");
-  if (!owner) {
-    const phone = process.env.ADMIN_PHONE || '+998901234567';
+  if (!owner && process.env.NODE_ENV === 'production' && !process.env.ADMIN_PASSWORD) {
+    // Serverda standart parol (hammaga ma'lum) bilan bosh admin yaratilmaydi
+    console.warn("[seed] Bosh admin yo'q va yaratilmadi: ADMIN_PHONE va ADMIN_PASSWORD berib qayta ishga tushiring");
+  } else if (!owner) {
+    // Telefon kirish sahifasidagi kabi +998XXXXXXXXX ko'rinishiga keltiriladi
+    const raw = process.env.ADMIN_PHONE || '+998901234567';
+    const d = raw.replace(/\D/g, '');
+    const phone = d.length === 9 ? '+998' + d : d.length === 12 && d.startsWith('998') ? '+' + d : raw;
     const pass = process.env.ADMIN_PASSWORD || 'admin123';
     run("INSERT INTO users(name, phone, password_hash, role) VALUES(?, ?, ?, 'owner')", 'Bosh admin', phone, bcrypt.hashSync(pass, 10));
-    console.log(`[seed] Bosh admin yaratildi: ${phone} / ${pass}  (kirgandan keyin parolni o'zgartiring!)`);
+    // ADMIN_PASSWORD orqali berilgan parol jurnalga yozilmaydi
+    console.log(`[seed] Bosh admin yaratildi: ${phone} / ${process.env.ADMIN_PASSWORD ? '(ADMIN_PASSWORD)' : pass}  (kirgandan keyin parolni o'zgartiring!)`);
   }
 
   if (get('SELECT COUNT(*) c FROM settings').c === 0) {
     const defaults = {
-      site_name: 'TikuvMart',
+      site_name: process.env.SITE_NAME || 'TikuvMart',
       tagline_uz: 'Tikuv mashinalari va ehtiyot qismlar',
       tagline_ru: 'Швейные машины и запчасти',
       tagline_en: 'Sewing machines and spare parts',
@@ -174,6 +181,12 @@ function seed() {
   const brands = ['Janome', 'Brother', 'Juki', 'Jack', 'Singer', 'Typical', 'Aurora', 'Organ', 'Schmetz'];
   const brandId = {};
   for (const b of brands) brandId[b] = Number(run('INSERT INTO brands(name, slug) VALUES(?, ?)', b, slugify(b)).lastInsertRowid);
+
+  // SAMPLE_DATA=0 — haqiqiy do'kon: faqat kategoriyalar va brendlar. Mahsulot va bannerlar admin paneldan qo'shiladi.
+  if (process.env.SAMPLE_DATA === '0') {
+    console.log("[seed] Kategoriyalar va brendlar qo'shildi (namuna mahsulotlarsiz)");
+    return;
+  }
 
   // [cat, brand, uz, ru, en, price, old, stock, images, new, hit, rating, reviews, specs]
   // rating/reviews bazaga yozilmaydi: reyting faqat tasdiqlangan haqiqiy sharhlardan hisoblanadi

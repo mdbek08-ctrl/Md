@@ -31,7 +31,7 @@
       <% orders.forEach(o => { %>
         <div class="order-card">
           <div class="order-head">
-            <b>#<%= o.id %> · <span class="muted" style="font-weight:500"><%= o.created_at.slice(0, 16) %></span></b>
+            <b>#<%= o.id %> · <span class="muted" style="font-weight:500"><%= localTime(o.created_at).slice(0, 16) %></span></b>
             <span class="status status-<%= o.status %>"><%= t('status_' + o.status) %></span>
           </div>
           <div class="order-items">

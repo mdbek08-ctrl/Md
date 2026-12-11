@@ -2,6 +2,7 @@ const express = require('express');
 const { db, all, get, run } = require('../db');
 const { listProducts, productsByIds, productBySlug, parseSpecs } = require('../catalog');
 const pages = require('../pages');
+const { baseUrl } = require('../site');
 
 const router = express.Router();
 const PER_PAGE = 24;
@@ -120,6 +121,8 @@ router.get('/product/:slug', (req, res, next) => {
   const similar = listProducts({ categoryId: product.category_id, limit: 13 }).rows.filter(p => p.id !== product.id).slice(0, 12);
   res.render('product', {
     title: L(product, 'name'), description: L(product, 'desc').slice(0, 160),
+    // Telegram/Facebook SVG rasmni ko'rsatmaydi: namuna SVG bo'lsa umumiy rasm ishlatiladi
+    ogImage: /\.svg$/i.test(product.images[0]) ? null : product.images[0],
     product, specs, reviews, similar, reviewSent: req.query.review === 'ok'
   });
 });
@@ -156,6 +159,29 @@ router.get('/page/:slug', (req, res, next) => {
   });
 });
 router.get('/contacts', (req, res) => res.render('contacts', { title: req.t('contacts') }));
+
+// ---------------- Qidiruv tizimlari uchun ----------------
+router.get('/robots.txt', (req, res) => {
+  const closed = ['/admin', '/account', '/login', '/register', '/cart', '/checkout', '/favorites', '/order/', '/search', '/api/', '/lang/'];
+  res.type('text/plain').send(['User-agent: *', ...closed.map(p => `Disallow: ${p}`), '', `Sitemap: ${baseUrl(req)}/sitemap.xml`, ''].join('\n'));
+});
+
+router.get('/sitemap.xml', (req, res) => {
+  const base = baseUrl(req);
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const urls = [
+    ['/', '1.0'], ['/catalog', '0.9'],
+    ...all('SELECT slug FROM categories WHERE active = 1 ORDER BY sort, id').map(c => [`/catalog/${encodeURIComponent(c.slug)}`, '0.8']),
+    ...all('SELECT slug FROM products WHERE active = 1 ORDER BY id').map(p => [`/product/${encodeURIComponent(p.slug)}`, '0.7']),
+    ...Object.keys(pages).map(slug => [`/page/${slug}`, '0.4']),
+    ['/contacts', '0.5']
+  ];
+  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(([u, pr]) => `  <url><loc>${esc(base + u)}</loc><priority>${pr}</priority></url>`).join('\n')}
+</urlset>
+`);
+});
 
 // ---------------- API ----------------
 const publicFields = (p, L) => ({

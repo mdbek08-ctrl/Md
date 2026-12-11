@@ -25,7 +25,7 @@
             <select class="select" name="status" onchange="this.form.submit()"><% STATUSES.forEach(s => { %><option value="<%= s %>" <%= o.status === s ? 'selected' : '' %>><%= STATUS_UZ[s] %></option><% }) %></select>
           </form>
         </td>
-        <td class="muted"><%= o.created_at.slice(0, 16) %></td>
+        <td class="muted"><%= localTime(o.created_at).slice(0, 16) %></td>
       </tr>
     <% }) %>
     <% if (!orders.length) { %><tr><td colspan="7" class="muted">Buyurtmalar yo‘q</td></tr><% } %>
