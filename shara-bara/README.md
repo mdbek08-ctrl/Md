@@ -52,10 +52,10 @@ Tayyor sayt `shara-bara-sayt.zip` arxivida (uni yaratish: `demo` papkasida `npm 
 
 **1-usul — o‘z havolangiz bilan, bepul (Netlify):**
 1. https://app.netlify.com/drop sahifasini oching va bepul hisob oching.
-2. Arxivni oching (o‘ng tugma → “Extract all” / “Распаковать”).
-3. Chiqqan `shara-bara-sayt` papkasini sahifadagi ramkaga sichqoncha bilan sudrab tashlang.
-4. Bir necha soniyada `https://...netlify.app` havolasi paydo bo‘ladi — shuni mijozga yuborasiz.
-5. Nomini chiroyli qilish: Site configuration → Change site name → masalan `sharabara-demo`.
+2. `shara-bara-sayt.zip` faylini ochmasdan, to‘g‘ridan-to‘g‘ri sahifadagi ramkaga sichqoncha bilan sudrab tashlang
+   (yoki “file” havolasini bosib, shu zip faylni tanlang).
+3. Bir necha soniyada `https://...netlify.app` havolasi paydo bo‘ladi — shuni mijozga yuborasiz.
+4. Nomini chiroyli qilish: Site configuration → Change site name → masalan `sharabara-demo`.
    Havola `https://sharabara-demo.netlify.app` bo‘ladi.
 
 **2-usul — internetsiz, o‘z kompyuteringizda:** arxivni oching va `index.html` faylini ikki marta bosing — sayt brauzerda ochiladi.

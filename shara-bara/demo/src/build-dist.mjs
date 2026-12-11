@@ -9,5 +9,5 @@ mkdirSync(out, { recursive: true });
 for (const f of ['index.html', 'styles.css', 'app.js', 'data.js', 'icons.js', 'img']) cpSync(root + f, out + f, { recursive: true });
 const zip = root + '../shara-bara-sayt.zip';
 rmSync(zip, { force: true });
-execFileSync('zip', ['-qr', '-X', zip, 'shara-bara-sayt'], { cwd: root + 'dist' });
+execFileSync('zip', ['-qr', '-X', zip, '.'], { cwd: out }); // index.html arxivning ildizida — Netlify'ga zip'ni o'zini tashlash mumkin
 console.log('tayyor:', zip);
