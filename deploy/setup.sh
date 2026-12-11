@@ -7,10 +7,10 @@
 #
 # Savollarsiz ishga tushirish uchun o'zgaruvchilar:
 #   DOMAIN, SITE_NAME, EMAIL, ADMIN_PHONE, ADMIN_PASSWORD, SAMPLE_DATA (1 yoki 0)
-# Qo'shimcha: APP_NAME (standart: shveniy), APP_DIR (standart: /opt/$APP_NAME), PORT (standart: 3000)
+# Qo'shimcha: APP_NAME (standart: shveyniy), APP_DIR (standart: /opt/$APP_NAME), PORT (standart: 3000)
 set -euo pipefail
 
-NAME="${APP_NAME:-shveniy}"
+NAME="${APP_NAME:-shveyniy}"
 APP_DIR="${APP_DIR:-/opt/$NAME}"
 APP_USER="$NAME"
 ENV_FILE="/etc/$NAME.env"
@@ -46,7 +46,7 @@ FIRST_RUN=0
 
 if [ "$FIRST_RUN" = 1 ]; then
   say "Sozlamalar (Enter bosilsa [qavs ichidagi] qiymat olinadi)"
-  ask DOMAIN "Domen" "shveniy.uz"
+  ask DOMAIN "Domen" "shveyniy.uz"
   DOMAIN="$(printf '%s' "$DOMAIN" | tr '[:upper:]' '[:lower:]' | sed -e 's#^https\?://##' -e 's#/.*$##' -e 's#^www\.##')"
   [[ "$DOMAIN" =~ ^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$ ]] || die "Domen noto'g'ri: $DOMAIN"
 

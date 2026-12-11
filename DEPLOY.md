@@ -1,4 +1,4 @@
-# Saytni shveniy.uz domenida ishga tushirish
+# Saytni shveyniy.uz domenida ishga tushirish
 
 Umumiy yo'l to'rt qadam: **domen → server → DNS → o'rnatish skripti**. Skript qolganini o'zi qiladi:
 Node.js, nginx, bepul SSL (HTTPS), avtomatik ishga tushish va har kungi zaxira nusxa.
@@ -8,7 +8,7 @@ va bank kartasi (domen va server to'lovi uchun).
 
 ---
 
-## 1. Domen: shveniy.uz
+## 1. Domen: shveyniy.uz
 
 `.uz` domenlarini faqat **akkreditatsiyadan o'tgan registratorlar** sotadi. Ularning ro'yxati
 .uz zonasi ma'muri **cctld.uz** saytida. Istalgan birini tanlang (narxi va xizmati har xil).
@@ -40,7 +40,7 @@ Registrator panelida domeningizga ikkita **A yozuvi** qo'shing:
 Yozuvlar 15 daqiqadan bir necha soatgacha tarqaladi. Tekshirish (kompyuteringizda):
 
 ```
-nslookup shveniy.uz
+nslookup shveyniy.uz
 ```
 
 Javobda serveringiz IP manzili chiqsa — tayyor.
@@ -66,7 +66,7 @@ Skript bir nechta savol beradi (Enter bosilsa qavs ichidagi qiymat olinadi):
 
 | Savol | Nima yozish kerak |
 |-------|-------------------|
-| Domen | Enter (`shveniy.uz`) |
+| Domen | Enter (`shveyniy.uz`) |
 | Sayt nomi | Enter (`Shveyniy.uz`) yoki boshqa nom — keyin admin paneldan ham o'zgartirsa bo'ladi |
 | Email | SSL sertifikat haqidagi xabarlar uchun (ixtiyoriy) |
 | Bosh admin telefoni | O'zingizning raqamingiz, masalan `+998901234567` — admin panelga shu bilan kirasiz |
@@ -81,15 +81,15 @@ Skript bir nechta savol beradi (Enter bosilsa qavs ichidagi qiymat olinadi):
 Skript nima qiladi:
 
 - Node.js 24, nginx, certbot o'rnatadi; server vaqtini Toshkentga qo'yadi.
-- Saytni `/opt/shveniy` ga joylaydi va `shveniy` nomli xizmat qilib ishga tushiradi
+- Saytni `/opt/shveyniy` ga joylaydi va `shveyniy` nomli xizmat qilib ishga tushiradi
   (server qayta yuklansa yoki sayt to'xtab qolsa, o'zi qayta yonadi).
-- `shveniy.uz` va `www.shveniy.uz` uchun bepul Let's Encrypt sertifikatini oladi (o'zi yangilanib turadi),
-  `http://` va `www.` manzillarni `https://shveniy.uz` ga yo'naltiradi.
+- `shveyniy.uz` va `www.shveyniy.uz` uchun bepul Let's Encrypt sertifikatini oladi (o'zi yangilanib turadi),
+  `http://` va `www.` manzillarni `https://shveyniy.uz` ga yo'naltiradi.
 - Har kuni soat 03:30 da baza va rasmlarning zaxira nusxasini oladi (14 kun saqlanadi).
 
 ## 5. Ishga tushirgandan keyin — albatta qiling
 
-`https://shveniy.uz/admin` ga kiring va:
+`https://shveyniy.uz/admin` ga kiring va:
 
 1. **Sozlamalar** — telefon raqamlar, manzil, ish vaqti, Telegram/Instagram havolalari, dollar kursi.
    Hozir u yerda namuna qiymatlar turibdi — mijozlar ularni ko'radi, shuning uchun birinchi navbatda almashtiring.
@@ -113,38 +113,38 @@ Savol berilmaydi; baza, yuklangan rasmlar va sozlamalar saqlanib qoladi.
 
 ## Zaxira nusxalar
 
-Nusxalar serverda: `/var/backups/shveniy/` (masalan `2026-12-20_0330.tar.gz`). Server buzilsa ham
+Nusxalar serverda: `/var/backups/shveyniy/` (masalan `2026-12-20_0330.tar.gz`). Server buzilsa ham
 yo'qolmasligi uchun vaqti-vaqti bilan kompyuteringizga ham yuklab oling:
 
 ```
-scp root@SERVER_IP:/var/backups/shveniy/*.tar.gz .
+scp root@SERVER_IP:/var/backups/shveyniy/*.tar.gz .
 ```
 
-Qo'lda nusxa olish: `sudo bash /opt/shveniy/deploy/backup.sh /opt/shveniy /var/backups/shveniy`
+Qo'lda nusxa olish: `sudo bash /opt/shveyniy/deploy/backup.sh /opt/shveyniy /var/backups/shveyniy`
 
 Nusxadan tiklash (serverda):
 
 ```
-sudo systemctl stop shveniy
-sudo mkdir -p /tmp/tiklash && sudo tar -xzf /var/backups/shveniy/NUSXA.tar.gz -C /tmp/tiklash
-sudo cp /tmp/tiklash/shop.db /opt/shveniy/data/shop.db
-sudo rm -f /opt/shveniy/data/shop.db-wal /opt/shveniy/data/shop.db-shm
-sudo cp -r /tmp/tiklash/uploads/. /opt/shveniy/public/uploads/
-sudo chown -R shveniy:shveniy /opt/shveniy/data /opt/shveniy/public/uploads
-sudo systemctl start shveniy
+sudo systemctl stop shveyniy
+sudo mkdir -p /tmp/tiklash && sudo tar -xzf /var/backups/shveyniy/NUSXA.tar.gz -C /tmp/tiklash
+sudo cp /tmp/tiklash/shop.db /opt/shveyniy/data/shop.db
+sudo rm -f /opt/shveyniy/data/shop.db-wal /opt/shveyniy/data/shop.db-shm
+sudo cp -r /tmp/tiklash/uploads/. /opt/shveyniy/public/uploads/
+sudo chown -R shveyniy:shveyniy /opt/shveyniy/data /opt/shveyniy/public/uploads
+sudo systemctl start shveyniy
 ```
 
 ## Muammo bo'lsa
 
 | Buyruq | Nima uchun |
 |--------|-----------|
-| `systemctl status shveniy` | Sayt ishlayaptimi |
-| `journalctl -u shveniy -n 100` | Saytning oxirgi xabarlari va xatolari |
-| `sudo systemctl restart shveniy` | Saytni qayta ishga tushirish |
+| `systemctl status shveyniy` | Sayt ishlayaptimi |
+| `journalctl -u shveyniy -n 100` | Saytning oxirgi xabarlari va xatolari |
+| `sudo systemctl restart shveyniy` | Saytni qayta ishga tushirish |
 | `sudo nginx -t` | nginx sozlamasini tekshirish |
 | `sudo certbot certificates` | SSL sertifikat holati va muddati |
 
-Sozlamalar fayli: `/etc/shveniy.env` (sessiya kaliti shu yerda — hech kimga bermang).
+Sozlamalar fayli: `/etc/shveyniy.env` (sessiya kaliti shu yerda — hech kimga bermang).
 
 ## Bilib qo'ying
 

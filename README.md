@@ -35,11 +35,11 @@ ADMIN_PHONE=+998991234567 ADMIN_PASSWORD=kuchliParol123 npm start
 | `SESSION_SECRET` | Sessiya kaliti | `data/.session-secret` da avtomatik yaratiladi |
 | `DATA_DIR` | Baza saqlanadigan papka | `./data` |
 | `HOST` | Qaysi manzilni tinglash (serverda nginx ortida `127.0.0.1`) | barcha manzillar |
-| `SITE_URL` | Saytning asosiy manzili, masalan `https://shveniy.uz` (canonical, sitemap, `www` → asosiy domen) | so'rovdagi manzil |
+| `SITE_URL` | Saytning asosiy manzili, masalan `https://shveyniy.uz` (canonical, sitemap, `www` → asosiy domen) | so'rovdagi manzil |
 | `SITE_NAME` | Sayt nomi (faqat birinchi ishga tushirishda, keyin admin paneldan) | `Shveyniy.uz` |
 | `SAMPLE_DATA` | `0` — namuna mahsulot va bannerlarsiz (faqat kategoriya va brendlar) | namuna bilan |
 
-## Serverga joylash (shveniy.uz)
+## Serverga joylash (shveyniy.uz)
 
 Ubuntu serverga o'rnatish, domen, DNS va SSL — qadamma-qadam: [DEPLOY.md](DEPLOY.md).
 Qisqasi: serverda `git clone`, keyin `sudo bash deploy/setup.sh`.
