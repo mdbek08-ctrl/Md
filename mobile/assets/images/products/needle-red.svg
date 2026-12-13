@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f6f6f8"/></linearGradient>
+  <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<ellipse cx="200" cy="330" rx="150" ry="16" fill="#000" opacity=".07"/>
+
+  <g transform="translate(110 70) rotate(-8)">
+    <rect x="-8" y="0" width="16" height="70" rx="3" fill="#d32f2f"/>
+    <rect x="-4" y="70" width="8" height="150" fill="#b0b4b9"/>
+    <rect x="-1.5" y="80" width="3" height="16" rx="1.5" fill="#fff"/>
+    <path d="M-4 220 L0 245 L4 220 Z" fill="#9aa0a6"/></g><g transform="translate(155 70) rotate(-4)">
+    <rect x="-8" y="0" width="16" height="70" rx="3" fill="#d32f2f"/>
+    <rect x="-4" y="70" width="8" height="150" fill="#b0b4b9"/>
+    <rect x="-1.5" y="80" width="3" height="16" rx="1.5" fill="#fff"/>
+    <path d="M-4 220 L0 245 L4 220 Z" fill="#9aa0a6"/></g><g transform="translate(200 70) rotate(0)">
+    <rect x="-8" y="0" width="16" height="70" rx="3" fill="#d32f2f"/>
+    <rect x="-4" y="70" width="8" height="150" fill="#b0b4b9"/>
+    <rect x="-1.5" y="80" width="3" height="16" rx="1.5" fill="#fff"/>
+    <path d="M-4 220 L0 245 L4 220 Z" fill="#9aa0a6"/></g><g transform="translate(245 70) rotate(4)">
+    <rect x="-8" y="0" width="16" height="70" rx="3" fill="#d32f2f"/>
+    <rect x="-4" y="70" width="8" height="150" fill="#b0b4b9"/>
+    <rect x="-1.5" y="80" width="3" height="16" rx="1.5" fill="#fff"/>
+    <path d="M-4 220 L0 245 L4 220 Z" fill="#9aa0a6"/></g><g transform="translate(290 70) rotate(8)">
+    <rect x="-8" y="0" width="16" height="70" rx="3" fill="#d32f2f"/>
+    <rect x="-4" y="70" width="8" height="150" fill="#b0b4b9"/>
+    <rect x="-1.5" y="80" width="3" height="16" rx="1.5" fill="#fff"/>
+    <path d="M-4 220 L0 245 L4 220 Z" fill="#9aa0a6"/></g>
+  <rect x="80" y="300" width="240" height="40" rx="8" fill="#263238"/>
+  <text x="200" y="327" font-family="Arial" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">NEEDLES</text>
+</svg>

@@ -1,0 +1,33 @@
+name: shveyniy_app
+description: "Shveyniy.uz (TikuvMart) — tikuv mashinalari do'koni mobil ilovasi (demo)."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  material_ui: ^1.13.0
+  cupertino_ui: ^1.1.8
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.2.0
+  shared_preferences: ^2.3.0
+  google_fonts: ^9.0.0
+  flutter_svg: ^2.0.10
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    - assets/images/
+    - assets/images/products/

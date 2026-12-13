@@ -44,6 +44,10 @@ ADMIN_PHONE=+998991234567 ADMIN_PASSWORD=kuchliParol123 npm start
 Ubuntu serverga o'rnatish, domen, DNS va SSL — qadamma-qadam: [DEPLOY.md](DEPLOY.md).
 Qisqasi: serverda `git clone`, keyin `sudo bash deploy/setup.sh`.
 
+## Mobil ilova
+
+Android va iOS ilovasining demo versiyasi (Flutter) — [`mobile/`](mobile/README.md) papkasida. Hozircha serversiz, namunaviy ma'lumotlar bilan ishlaydi.
+
 ## Imkoniyatlar
 
 **Mijozlar uchun**
