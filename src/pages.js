@@ -15,11 +15,11 @@ module.exports = {
     title: ['Yetkazib berish va to‘lov', 'Доставка и оплата', 'Delivery and payment'],
     body: [
       `<h3>Yetkazib berish</h3><ul><li><b>Toshkent bo'ylab</b> — buyurtma kuni yoki ertasiga. 1 000 000 so'mdan ortiq buyurtmalarga bepul.</li><li><b>Viloyatlarga</b> — BTS yoki O'zbekiston pochtasi orqali, 1–3 kun.</li><li><b>Olib ketish</b> — do'konimizdan istalgan vaqtda ish soatlarida.</li></ul>
-       <h3>To'lov</h3><ul><li>Naqd pul</li><li>Uzcard / Humo kartalari</li><li>Click va Payme</li></ul>`,
+       <h3>To'lov</h3><ul><li>Naqd pul</li><li>Uzcard / Humo kartalari</li></ul>`,
       `<h3>Доставка</h3><ul><li><b>По Ташкенту</b> — в день заказа или на следующий день. Бесплатно при заказе от 1 000 000 сум.</li><li><b>В регионы</b> — через BTS или Почту Узбекистана, 1–3 дня.</li><li><b>Самовывоз</b> — из нашего магазина в рабочее время.</li></ul>
-       <h3>Оплата</h3><ul><li>Наличными</li><li>Картами Uzcard / Humo</li><li>Click и Payme</li></ul>`,
+       <h3>Оплата</h3><ul><li>Наличными</li><li>Картами Uzcard / Humo</li></ul>`,
       `<h3>Delivery</h3><ul><li><b>Tashkent</b> — same or next day. Free for orders over 1 000 000 UZS.</li><li><b>Regions</b> — via BTS or Uzbekistan Post, 1–3 days.</li><li><b>Pickup</b> — from our store during working hours.</li></ul>
-       <h3>Payment</h3><ul><li>Cash</li><li>Uzcard / Humo cards</li><li>Click and Payme</li></ul>`
+       <h3>Payment</h3><ul><li>Cash</li><li>Uzcard / Humo cards</li></ul>`
     ]
   },
   warranty: {

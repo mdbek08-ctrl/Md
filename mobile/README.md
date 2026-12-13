@@ -31,7 +31,7 @@ Testlar: `flutter test`. Kodni tekshirish: `flutter analyze`.
 - **Qidiruv**: jonli, lotin va kirillda (`жуки` → Juki, `оверлок` → overlok).
 - **Mahsulot**: rasm galereyasi (kattalashtirish), narx va chegirma, ombordagi soni, xususiyatlar, tavsif, o‘xshash mahsulotlar.
 - **Savat**: sonini o‘zgartirish, surib o‘chirish, bepul yetkazishgacha qolgan summa; pastki menyuda soni bilan belgi.
-- **Rasmiylashtirish**: ism, telefon (+998), yetkazish usuli (kuryer / olib ketish / viloyatlar), manzil, to‘lov usuli (naqd, karta, Click, Payme — demo), izoh → buyurtma raqami.
+- **Rasmiylashtirish**: ism, telefon (+998), yetkazish usuli (kuryer / olib ketish / viloyatlar), manzil, to‘lov usuli (qabul qilganda naqd yoki Uzcard / Humo karta), izoh → buyurtma raqami.
 - **Sevimlilar**, **Profil** (SMS orqali kirish, ism, buyurtmalar tarixi va tafsiloti, til, do‘kon haqida).
 
 Narxlar `2 190 000 so‘m` / `2 190 000 сум` ko‘rinishida.
@@ -66,7 +66,7 @@ Ekranlar, provider'lar va navigatsiya o‘zgarmaydi. Mahsulot rasmlari URL bo‘
 
 ## Demo cheklovlari
 
-- To‘lov amalga oshirilmaydi (Click/Payme faqat tanlov sifatida). Yetkazish narxi ilovada hisoblanadi: kuryer 30 000 so‘m, 1 000 000 so‘mdan bepul; viloyatlarga 50 000 so‘m.
+- Onlayn to‘lov yo‘q: xaridor mahsulotni qabul qilganda naqd yoki karta bilan to‘laydi. Yetkazish narxi ilovada hisoblanadi: kuryer 30 000 so‘m, 1 000 000 so‘mdan bepul; viloyatlarga 50 000 so‘m.
 - “Do‘kon haqida” sahifasidagi telefon, Telegram va manzil — namunaviy, haqiqiysiga almashtirish kerak (`about_screen.dart`, `.arb` fayllar).
 - Ilova ikonkasi va splash ekran hozircha Flutter’ning standart ikonkasi.
 - Manrope shrifti birinchi ishga tushirishda internetdan yuklanadi (keyin keshda saqlanadi).

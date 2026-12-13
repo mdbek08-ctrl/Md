@@ -185,17 +185,6 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    Row(
-                      children: [
-                        Icon(Icons.info_outline_rounded, size: 16, color: context.colors.outline),
-                        const SizedBox(width: 6),
-                        Expanded(
-                          child: Text(l10n.demoPaymentNote,
-                              style: context.text.labelMedium?.copyWith(color: context.colors.outline)),
-                        ),
-                      ],
-                    ),
                   ],
                 ),
                 _Section(

@@ -102,6 +102,5 @@ Serverda `deploy/setup.sh` buni har kuni avtomatik qiladi (`deploy/backup.sh`, b
 
 ## Keyinchalik qo'shish mumkin
 
-- Click / Payme orqali onlayn to'lov (hozir to'lov usuli buyurtmada belgilanadi, to'lovni operator qabul qiladi)
 - Yangi buyurtma haqida Telegram-botga xabar
 - SMS orqali telefonni tasdiqlash

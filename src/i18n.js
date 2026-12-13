@@ -105,8 +105,6 @@ const dict = {
   d_region: ['Viloyatlarga (BTS / pochta)', 'В регионы (BTS / почта)', 'To regions (BTS / post)'],
   p_cash: ['Naqd pul', 'Наличными', 'Cash'],
   p_card: ['Karta orqali (Uzcard / Humo)', 'Картой (Uzcard / Humo)', 'Card (Uzcard / Humo)'],
-  p_click: ['Click', 'Click', 'Click'],
-  p_payme: ['Payme', 'Payme', 'Payme'],
   confirm_order: ['Buyurtmani tasdiqlash', 'Подтвердить заказ', 'Confirm order'],
   order_success: ['Buyurtmangiz qabul qilindi!', 'Ваш заказ принят!', 'Your order has been placed!'],
   order_success_sub: ['Tez orada operatorimiz siz bilan bog‘lanadi.', 'Наш оператор скоро свяжется с вами.', 'Our operator will contact you shortly.'],

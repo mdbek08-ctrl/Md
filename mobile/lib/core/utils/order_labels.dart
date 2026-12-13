@@ -30,15 +30,11 @@ extension PaymentMethodL10n on PaymentMethod {
   String label(AppLocalizations l10n) => switch (this) {
         PaymentMethod.cash => l10n.paymentCash,
         PaymentMethod.card => l10n.paymentCard,
-        PaymentMethod.click => l10n.paymentClick,
-        PaymentMethod.payme => l10n.paymentPayme,
       };
 
   IconData get icon => switch (this) {
         PaymentMethod.cash => Icons.payments_outlined,
         PaymentMethod.card => Icons.credit_card_rounded,
-        PaymentMethod.click => Icons.touch_app_outlined,
-        PaymentMethod.payme => Icons.account_balance_wallet_outlined,
       };
 }
 

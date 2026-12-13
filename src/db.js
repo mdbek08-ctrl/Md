@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS orders (
   name TEXT NOT NULL, phone TEXT NOT NULL,
   region TEXT, address TEXT,
   delivery TEXT NOT NULL DEFAULT 'courier', -- courier | pickup | region
-  payment TEXT NOT NULL DEFAULT 'cash',     -- cash | card | click | payme
+  payment TEXT NOT NULL DEFAULT 'cash',     -- cash | card (eski buyurtmalarda click | payme ham bo'lishi mumkin)
   comment TEXT,
   total INTEGER NOT NULL DEFAULT 0,
   status TEXT NOT NULL DEFAULT 'new',       -- new | confirmed | shipping | done | cancelled

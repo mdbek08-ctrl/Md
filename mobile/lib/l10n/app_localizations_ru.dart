@@ -291,13 +291,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get paymentCash => 'Наличными при получении';
 
   @override
-  String get paymentCard => 'Картой при получении';
-
-  @override
-  String get paymentClick => 'Click';
-
-  @override
-  String get paymentPayme => 'Payme';
+  String get paymentCard => 'Картой Uzcard / Humo при получении';
 
   @override
   String get comment => 'Комментарий (необязательно)';
@@ -310,9 +304,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get invalidPhone => 'Неверный номер телефона';
-
-  @override
-  String get demoPaymentNote => 'Демо-версия: реальная оплата не производится';
 
   @override
   String get orderPlaced => 'Заказ принят!';

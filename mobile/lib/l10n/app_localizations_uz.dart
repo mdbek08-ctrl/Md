@@ -286,13 +286,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get paymentCash => 'Naqd pul (qabul qilganda)';
 
   @override
-  String get paymentCard => 'Karta orqali (qabul qilganda)';
-
-  @override
-  String get paymentClick => 'Click';
-
-  @override
-  String get paymentPayme => 'Payme';
+  String get paymentCard => 'Karta orqali (Uzcard / Humo, qabul qilganda)';
 
   @override
   String get comment => 'Izoh (ixtiyoriy)';
@@ -305,10 +299,6 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get invalidPhone => 'Telefon raqam noto‘g‘ri';
-
-  @override
-  String get demoPaymentNote =>
-      'Demo versiya: haqiqiy to‘lov amalga oshirilmaydi';
 
   @override
   String get orderPlaced => 'Buyurtma qabul qilindi!';

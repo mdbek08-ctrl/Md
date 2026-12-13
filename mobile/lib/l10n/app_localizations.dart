@@ -590,20 +590,8 @@ abstract class AppLocalizations {
   /// No description provided for @paymentCard.
   ///
   /// In uz, this message translates to:
-  /// **'Karta orqali (qabul qilganda)'**
+  /// **'Karta orqali (Uzcard / Humo, qabul qilganda)'**
   String get paymentCard;
-
-  /// No description provided for @paymentClick.
-  ///
-  /// In uz, this message translates to:
-  /// **'Click'**
-  String get paymentClick;
-
-  /// No description provided for @paymentPayme.
-  ///
-  /// In uz, this message translates to:
-  /// **'Payme'**
-  String get paymentPayme;
 
   /// No description provided for @comment.
   ///
@@ -628,12 +616,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Telefon raqam noto‘g‘ri'**
   String get invalidPhone;
-
-  /// No description provided for @demoPaymentNote.
-  ///
-  /// In uz, this message translates to:
-  /// **'Demo versiya: haqiqiy to‘lov amalga oshirilmaydi'**
-  String get demoPaymentNote;
 
   /// No description provided for @orderPlaced.
   ///

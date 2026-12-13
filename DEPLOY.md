@@ -148,7 +148,6 @@ Sozlamalar fayli: `/etc/shveyniy.env` (sessiya kaliti shu yerda — hech kimga b
 
 ## Bilib qo'ying
 
-- **Click / Payme**: hozir xaridor buyurtmada to'lov usulini tanlaydi, xolos — pul avtomatik yechilmaydi.
-  Haqiqiy onlayn to'lov uchun Click yoki Payme bilan shartnoma (merchant) tuzish kerak, keyin ulab beriladi.
+- **To'lov**: faqat qabul qilganda — naqd pul yoki Uzcard / Humo karta. Onlayn to'lov (Click / Payme) ulanmagan.
 - **Huquqiy sahifalar**: onlayn savdo uchun "Ommaviy oferta" va "Maxfiylik siyosati" sahifalarini qo'shish tavsiya etiladi.
 - **Kod ochiq**: GitHub repozitoriy hozir public. Unda parol yoki maxfiy kalit yo'q — ular serverning o'zida yaratiladi.

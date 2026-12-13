@@ -4,7 +4,8 @@ import 'localized_text.dart';
 
 enum DeliveryMethod { courier, pickup, regions }
 
-enum PaymentMethod { cash, card, click, payme }
+/// To'lov faqat qabul qilganda: naqd yoki karta (Uzcard / Humo).
+enum PaymentMethod { cash, card }
 
 enum OrderStatus { created, confirmed, delivering, completed, cancelled }
 
