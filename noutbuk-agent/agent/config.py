@@ -31,9 +31,9 @@ TELEGRAM_BOT_TOKEN = _req("TELEGRAM_BOT_TOKEN")
 # Faqat shu Telegram foydalanuvchi(lar)i botni boshqara oladi.
 ALLOWED_USER_IDS = _int_list(_req("ALLOWED_USER_IDS"))
 
-MODEL = os.getenv("CLAUDE_MODEL", "claude-opus-5-5")
-# low | medium | high | xhigh | max — kompyuterni boshqarish uchun "high" yaxshi muvozanat.
-EFFORT = os.getenv("CLAUDE_EFFORT", "high")
+MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5")
+# low | medium | high | xhigh | max — Sonnet 5.5 uchun "medium" narx va sifat o'rtasida yaxshi muvozanat.
+EFFORT = os.getenv("CLAUDE_EFFORT", "medium")
 
 # Ovozli javob: Microsoft Edge ovozlari (bepul). O'zbekcha: uz-UZ-MadinaNeural / uz-UZ-SardorNeural
 TTS_VOICE = os.getenv("TTS_VOICE", "uz-UZ-MadinaNeural")

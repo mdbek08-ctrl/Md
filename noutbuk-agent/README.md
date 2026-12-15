@@ -33,15 +33,19 @@ Agentning "miyasi" — Claude. Unga ulanish uchun kalit kerak:
 
 > Agar kompyuteringizda `ant` dasturi o'rnatilgan bo'lsa, kalit o'rniga `ant auth login` buyrug'i bilan brauzer orqali kirish ham mumkin. Bu holda `.env` faylidagi `ANTHROPIC_API_KEY` qatorini o'chirib qo'ying.
 
-**Taxminiy narxlar** (Claude Opus 5.5 modeli):
+**Taxminiy narxlar** (standart model — Claude Sonnet 5.5):
 
 | Ish | Taxminiy narx |
 |---|---|
-| Oddiy savol-javob | 1–3 sent |
-| Fayllar bilan ishlash | 2–5 sent |
-| Ekranni ko'rib bajariladigan ish (10–20 qadam) | 10–40 sent |
+| Oddiy savol yoki buyruq | 0,5–1,5 sent |
+| Fayllar bilan ishlash | 1–3 sent |
+| Ekranni ko'rib bajariladigan ish (10–20 qadam) | 5–20 sent |
 
-Arzonroq ishlatish uchun `.env` faylida `CLAUDE_EFFORT=medium` deb yozing.
+Kuniga 10–20 ta oddiy buyruq bilan 5 $ taxminan 1–2 oyga yetadi.
+
+Modelni `.env` faylida o'zgartirish mumkin:
+- `CLAUDE_MODEL=claude-opus-5-5` — eng aqlli, lekin 2 baravar qimmat;
+- `CLAUDE_MODEL=claude-haiku-5-5` — eng arzon, oddiy buyruqlar uchun yetarli.
 
 ## 3-qadam. Telegram bot yaratish
 
@@ -134,7 +138,8 @@ Oddiy so'z bilan yozing yoki gapiring:
 
 | Sozlama | Ma'nosi |
 |---|---|
-| `CLAUDE_EFFORT` | `low`, `medium`, `high` (standart), `xhigh`, `max`. Qanchalik yuqori bo'lsa, shuncha aqlliroq, lekin sekinroq va qimmatroq |
+| `CLAUDE_MODEL` | `claude-sonnet-5-5` (standart), `claude-opus-5-5`, `claude-haiku-5-5` |
+| `CLAUDE_EFFORT` | `low`, `medium` (standart), `high`, `xhigh`, `max`. Qanchalik yuqori bo'lsa, shuncha aqlliroq, lekin sekinroq va qimmatroq |
 | `TTS_VOICE` | Javob ovozi: `uz-UZ-MadinaNeural` (ayol), `uz-UZ-SardorNeural` (erkak), `ru-RU-SvetlanaNeural` |
 | `WHISPER_MODEL` | Nutqni tanish: `base` (tez), `small` (standart), `medium` (aniqroq, sekinroq) |
 | `VOICE_LANGUAGE` | Ovozli xabar tili: `uz`, `ru`, `en` yoki `auto` |
