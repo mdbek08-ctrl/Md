@@ -7,6 +7,8 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/context_ext.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../data/models/app_user.dart';
+import '../../settings/presentation/currency_switch.dart';
+import '../../settings/providers/currency_provider.dart';
 import '../../settings/providers/locale_provider.dart';
 import '../providers/auth_provider.dart';
 import '../providers/orders_provider.dart';
@@ -51,6 +53,12 @@ class ProfileScreen extends ConsumerWidget {
           const SizedBox(height: 12),
           _Group(children: [
             const _LanguageTile(),
+            if (ref.watch(usdRateProvider).value != null)
+              ListTile(
+                leading: const Icon(Icons.currency_exchange_rounded),
+                title: Text(l10n.currencyLabel),
+                trailing: const CurrencySegmented(),
+              ),
             ListTile(
               leading: const Icon(Icons.brightness_6_outlined),
               title: Text(l10n.theme),

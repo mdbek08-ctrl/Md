@@ -97,6 +97,8 @@ class _ProductView extends ConsumerWidget {
                     ),
                     const SizedBox(height: 16),
                     PriceView(price: product.price, oldPrice: product.oldPrice, large: true),
+                    if (context.showsUsd)
+                      Text('≈ ${context.priceUzs(product.price)}', style: context.text.bodyMedium?.copyWith(color: muted)),
                     const SizedBox(height: 12),
                     _StockLabel(product: product),
                   ],

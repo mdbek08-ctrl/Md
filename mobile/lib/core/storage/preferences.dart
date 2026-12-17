@@ -9,6 +9,7 @@ final sharedPreferencesProvider = Provider<SharedPreferences>(
 /// Qurilmada saqlanadigan kalitlar.
 abstract final class PrefKeys {
   static const locale = 'locale';
+  static const currency = 'currency';
   static const cart = 'cart_v1';
   static const favorites = 'favorites_v1';
 }

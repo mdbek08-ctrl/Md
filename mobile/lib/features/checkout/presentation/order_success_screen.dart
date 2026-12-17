@@ -57,7 +57,7 @@ class OrderSuccessScreen extends ConsumerWidget {
                     style: context.text.titleMedium?.copyWith(color: AppColors.red, fontWeight: FontWeight.w800),
                   ),
                   const SizedBox(height: 4),
-                  Text('${l10n.total}: ${context.price(order.total)}', style: context.text.titleSmall),
+                  Text('${l10n.total}: ${context.priceUzs(order.total)}', style: context.text.titleSmall),
                 ],
                 const SizedBox(height: 12),
                 Text(

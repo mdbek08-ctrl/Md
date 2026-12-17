@@ -27,6 +27,12 @@ void main() {
       expect(groupDigits(1000), '1 000');
     });
 
+    test('dollar ko‘rinishi saytdagi qoida bilan bir xil', () {
+      expect(formatUsd(2190000, 12800), '\$171');
+      expect(formatUsd(35000, 12800), '\$2.73');
+      expect(formatUsd(98000000, 12800), '\$7\u00A0656');
+    });
+
     test('telefon', () {
       expect(formatPhone('998901234567'), '+998 90 123 45 67');
       expect(isValidUzPhone('+998 90 123 45 67'), isTrue);

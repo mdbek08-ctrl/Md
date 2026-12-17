@@ -30,6 +30,28 @@ class AppLocalizationsUz extends AppLocalizations {
   String get currency => 'so‘m';
 
   @override
+  String get currencyLabel => 'Valyuta';
+
+  @override
+  String get currencySum => 'So‘m';
+
+  @override
+  String get toPayUzs => 'To‘lanadi (so‘mda)';
+
+  @override
+  String curNote(String rate) {
+    return 'To‘lov so‘mda qabul qilinadi. Dollardagi narxlar taxminiy: 1 \$ = $rate so‘m';
+  }
+
+  @override
+  String curToastUsd(String rate) {
+    return 'Narxlar dollarda · 1 \$ = $rate so‘m';
+  }
+
+  @override
+  String get curToastUzs => 'Narxlar so‘mda';
+
+  @override
   String get searchHint => 'Mashina, overlok, igna qidirish…';
 
   @override

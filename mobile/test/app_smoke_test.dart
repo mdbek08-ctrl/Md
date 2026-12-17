@@ -80,4 +80,24 @@ void main() {
     expect(prefs.getString(PrefKeys.cart), '[]');
     expect(prefs.getString('orders_v1'), contains('Dilnoza'));
   });
+
+  testWidgets('valyuta: dollar tanlansa narxlar dollarda, to‘lov so‘mda ko‘rsatiladi', (tester) async {
+    await _pumpApp(tester, prefs: {PrefKeys.cart: '[{"productId":"p1","quantity":1}]'});
+    expect(find.textContaining('\$'), findsNothing);
+
+    // Bosh sahifadagi tezkor tugma: so‘m -> $
+    await tester.tap(find.widgetWithText(OutlinedButton, 'so‘m'));
+    await _settle(tester);
+    // Organ ignalari: 35 000 so‘m / 12 800 = $2.73 (ommabop ro‘yxatda ko‘rinadi)
+    expect(find.text('\$2.73'), findsWidgets);
+
+    // Savatda: dollardagi jami va so‘mda to‘lanadigan summa
+    await tester.tap(find.text('Savat'));
+    await _settle(tester);
+    expect(find.text('To‘lanadi (so‘mda)'), findsOneWidget);
+    expect(find.text('2\u00A0190\u00A0000\u00A0so‘m'), findsOneWidget);
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString(PrefKeys.currency), 'usd');
+  });
 }

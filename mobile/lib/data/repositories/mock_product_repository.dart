@@ -106,4 +106,7 @@ class MockProductRepository implements ProductRepository {
 
   @override
   Future<List<String>> getPopularSearches() => _delay(() => mockPopularSearches);
+
+  @override
+  Future<int?> getUsdRate() => _delay(() => mockUsdRate);
 }

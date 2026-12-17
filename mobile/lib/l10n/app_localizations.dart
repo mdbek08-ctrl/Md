@@ -137,6 +137,42 @@ abstract class AppLocalizations {
   /// **'so‘m'**
   String get currency;
 
+  /// No description provided for @currencyLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Valyuta'**
+  String get currencyLabel;
+
+  /// No description provided for @currencySum.
+  ///
+  /// In uz, this message translates to:
+  /// **'So‘m'**
+  String get currencySum;
+
+  /// No description provided for @toPayUzs.
+  ///
+  /// In uz, this message translates to:
+  /// **'To‘lanadi (so‘mda)'**
+  String get toPayUzs;
+
+  /// No description provided for @curNote.
+  ///
+  /// In uz, this message translates to:
+  /// **'To‘lov so‘mda qabul qilinadi. Dollardagi narxlar taxminiy: 1 \$ = {rate} so‘m'**
+  String curNote(String rate);
+
+  /// No description provided for @curToastUsd.
+  ///
+  /// In uz, this message translates to:
+  /// **'Narxlar dollarda · 1 \$ = {rate} so‘m'**
+  String curToastUsd(String rate);
+
+  /// No description provided for @curToastUzs.
+  ///
+  /// In uz, this message translates to:
+  /// **'Narxlar so‘mda'**
+  String get curToastUzs;
+
   /// No description provided for @searchHint.
   ///
   /// In uz, this message translates to:

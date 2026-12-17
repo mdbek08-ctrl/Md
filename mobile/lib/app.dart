@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/utils/currency_scope.dart';
+import 'features/settings/providers/currency_provider.dart';
 import 'features/settings/providers/locale_provider.dart';
 import 'l10n/app_localizations.dart';
 
@@ -21,6 +23,12 @@ class ShveyniyApp extends ConsumerWidget {
       darkTheme: AppTheme.dark(),
       themeMode: ThemeMode.system,
       locale: ref.watch(localeProvider),
+      // Valyuta va kurs barcha ekranlarga shu yerdan tarqaladi.
+      builder: (context, child) => CurrencyScope(
+        currency: ref.watch(currencyProvider),
+        usdRate: ref.watch(usdRateProvider).value,
+        child: child ?? const SizedBox.shrink(),
+      ),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [
         AppLocalizations.delegate,

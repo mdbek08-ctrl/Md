@@ -14,6 +14,7 @@ import '../../../data/models/promo_banner.dart';
 import '../../catalog/presentation/widgets/category_tile.dart';
 import '../../catalog/providers/catalog_providers.dart';
 import '../../product/presentation/widgets/product_lists.dart';
+import '../../settings/presentation/currency_switch.dart';
 import '../providers/home_providers.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -47,16 +48,23 @@ class HomeScreen extends ConsumerWidget {
                 children: [
                   SvgPicture.asset('assets/images/logo.svg', width: 32, height: 32),
                   const SizedBox(width: 10),
-                  Text.rich(
-                    TextSpan(children: [
-                      const TextSpan(text: 'Shveyniy'),
-                      TextSpan(text: '.uz', style: TextStyle(color: AppColors.red.withValues(alpha: 0.95))),
-                    ]),
-                    style: context.text.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text.rich(
+                        TextSpan(children: [
+                          const TextSpan(text: 'Shveyniy'),
+                          TextSpan(text: '.uz', style: TextStyle(color: AppColors.red.withValues(alpha: 0.95))),
+                        ]),
+                        style: context.text.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+                      ),
+                    ),
                   ),
                 ],
               ),
               actions: [
+                const CurrencyToggleButton(),
                 IconButton(
                   tooltip: l10n.contacts,
                   onPressed: () => context.push(Routes.about),

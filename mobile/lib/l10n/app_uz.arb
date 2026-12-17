@@ -6,8 +6,27 @@
   "navCart": "Savat",
   "navFavorites": "Sevimlilar",
   "navProfile": "Profil",
-
   "currency": "so‘m",
+  "currencyLabel": "Valyuta",
+  "currencySum": "So‘m",
+  "toPayUzs": "To‘lanadi (so‘mda)",
+  "curNote": "To‘lov so‘mda qabul qilinadi. Dollardagi narxlar taxminiy: 1 $ = {rate} so‘m",
+  "@curNote": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "curToastUsd": "Narxlar dollarda · 1 $ = {rate} so‘m",
+  "@curToastUsd": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "curToastUzs": "Narxlar so‘mda",
   "searchHint": "Mashina, overlok, igna qidirish…",
   "categories": "Kategoriyalar",
   "popular": "Ommabop",
@@ -19,27 +38,49 @@
   "benefitWarranty": "Rasmiy kafolat",
   "benefitDelivery": "Toshkent bo‘ylab yetkazish",
   "benefitTest": "Do‘konda sinab ko‘rish",
-
   "addToCart": "Savatga",
   "inCart": "Savatda",
   "goToCart": "Savatga o‘tish",
   "addedToCart": "Savatga qo‘shildi",
   "outOfStock": "Sotuvda yo‘q",
   "inStock": "Mavjud: {count} dona",
-  "@inStock": {"placeholders": {"count": {"type": "int"}}},
+  "@inStock": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "fewLeft": "Kam qoldi: {count} dona",
-  "@fewLeft": {"placeholders": {"count": {"type": "int"}}},
+  "@fewLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "specs": "Xususiyatlari",
   "description": "Tavsif",
   "similar": "O‘xshash mahsulotlar",
   "reviews": "{count, plural, =0{sharh yo‘q} other{{count} ta sharh}}",
-  "@reviews": {"placeholders": {"count": {"type": "int"}}},
+  "@reviews": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "sku": "Artikul: {sku}",
-  "@sku": {"placeholders": {"sku": {"type": "String"}}},
+  "@sku": {
+    "placeholders": {
+      "sku": {
+        "type": "String"
+      }
+    }
+  },
   "badgeNew": "Yangi",
   "badgeHit": "Xit",
   "brand": "Brend",
-
   "cartEmpty": "Savat bo‘sh",
   "cartEmptyHint": "Katalogdan kerakli mahsulotlarni tanlang",
   "goShopping": "Xaridni boshlash",
@@ -47,7 +88,13 @@
   "delivery": "Yetkazish",
   "total": "Jami",
   "itemsCount": "{count, plural, other{{count} ta mahsulot}}",
-  "@itemsCount": {"placeholders": {"count": {"type": "int"}}},
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "checkout": "Rasmiylashtirish",
   "clearCart": "Savatni tozalash",
   "clearCartConfirm": "Savatdagi barcha mahsulotlar o‘chirilsinmi?",
@@ -55,10 +102,8 @@
   "yes": "Ha",
   "remove": "O‘chirish",
   "free": "Bepul",
-
   "favoritesEmpty": "Sevimlilar ro‘yxati bo‘sh",
   "favoritesEmptyHint": "Mahsulotdagi ♥ belgisini bosib, shu yerga saqlang",
-
   "sort": "Saralash",
   "sortPopular": "Ommabop",
   "sortPriceAsc": "Avval arzonlari",
@@ -77,8 +122,13 @@
   "nothingFoundHint": "So‘rovni o‘zgartirib ko‘ring",
   "searchRecent": "Ko‘p qidiriladi",
   "productsFound": "{count, plural, =0{Topilmadi} other{{count} ta mahsulot}}",
-  "@productsFound": {"placeholders": {"count": {"type": "int"}}},
-
+  "@productsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "checkoutTitle": "Buyurtmani rasmiylashtirish",
   "contactInfo": "Aloqa ma’lumotlari",
   "name": "Ismingiz",
@@ -99,14 +149,18 @@
   "placeOrder": "Buyurtma berish",
   "fieldRequired": "Majburiy maydon",
   "invalidPhone": "Telefon raqam noto‘g‘ri",
-
   "orderPlaced": "Buyurtma qabul qilindi!",
   "orderPlacedHint": "Menejerimiz tez orada siz bilan bog‘lanadi va buyurtmani tasdiqlaydi.",
   "orderNumber": "Buyurtma № {number}",
-  "@orderNumber": {"placeholders": {"number": {"type": "String"}}},
+  "@orderNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "backToHome": "Bosh sahifaga",
   "viewOrders": "Buyurtmalarim",
-
   "myOrders": "Buyurtmalarim",
   "ordersEmpty": "Hali buyurtmalar yo‘q",
   "statusNew": "Yangi",
@@ -116,7 +170,6 @@
   "statusCancelled": "Bekor qilingan",
   "orderItems": "Mahsulotlar",
   "orderDate": "Sana",
-
   "profile": "Profil",
   "guest": "Mehmon",
   "guestHint": "Buyurtmalarni kuzatish uchun tizimga kiring",
@@ -128,7 +181,13 @@
   "sendCode": "Kod olish",
   "smsCode": "SMS-kod",
   "codeSentTo": "Kod {phone} raqamiga yuborildi",
-  "@codeSentTo": {"placeholders": {"phone": {"type": "String"}}},
+  "@codeSentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
   "demoCodeHint": "Demo: istalgan 4 xonali kod, masalan 1234",
   "verify": "Tasdiqlash",
   "changePhone": "Raqamni o‘zgartirish",
@@ -144,8 +203,13 @@
   "workingHours": "Har kuni 9:00 – 19:00",
   "aboutText": "Shveyniy.uz (TikuvMart) — Toshkentdagi tikuv mashinalari, overloklar, kashta mashinalari va ehtiyot qismlar do‘koni. Uyda tikadiganlar, tikuv sexlari va kichik fabrikalar uchun: rasmiy kafolat, bepul sozlash va O‘zbekiston bo‘ylab yetkazib berish.",
   "appVersion": "Versiya {version} (demo)",
-  "@appVersion": {"placeholders": {"version": {"type": "String"}}},
-
+  "@appVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "error": "Xatolik yuz berdi",
   "retry": "Qayta urinish"
 }

@@ -35,6 +35,11 @@ Testlar: `flutter test`. Kodni tekshirish: `flutter analyze`.
 - **Sevimlilar**, **Profil** (SMS orqali kirish, ism, buyurtmalar tarixi va tafsiloti, til, do‘kon haqida).
 
 Narxlar `2 190 000 so‘m` / `2 190 000 сум` ko‘rinishida.
+
+**So‘m / dollar** (saytdagi kabi): bosh sahifa sarlavhasidagi tugma yoki Profil → Valyuta. Tanlov qurilmada eslab qolinadi.
+Kursni saytda admin belgilaydi (Sozlamalar → `usd_rate`); kurs berilmagan bo‘lsa almashtirgich ko‘rinmaydi.
+To‘lov har doim so‘mda: dollar rejimida savat va rasmiylashtirishda so‘mdagi to‘lanadigan summa va kurs ko‘rsatiladi,
+buyurtmalar tarixi esa so‘mda qoladi. Dollar ko‘rinishi saytdagi qoida bilan bir xil: $10 dan kichigi sentlari bilan ($2.73), qolgani butun dollar ($171).
 Savat, sevimlilar, til, buyurtmalar tarixi va kirish holati qurilmada (`shared_preferences`) saqlanadi.
 
 ## Tuzilma
@@ -59,6 +64,7 @@ lib/
 UI faqat interfeyslarni biladi. Serverga o‘tish uchun:
 
 1. `lib/data/repositories/` ga `ApiProductRepository implements ProductRepository` (va Order/Auth uchun) qo‘shing.
+   `getUsdRate()` saytdagi `usd_rate` sozlamasini qaytaradi.
    Modellarda `fromJson`/`toJson` tayyor; ikki tilli maydonlar `{"uz": "...", "ru": "..."}` ko‘rinishida kutiladi.
 2. `repository_providers.dart` da `MockProductRepository()` ni `ApiProductRepository(...)` ga almashtiring.
 

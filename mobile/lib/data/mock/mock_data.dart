@@ -56,6 +56,9 @@ const mockBanners = <PromoBanner>[
   ),
 ];
 
+/// Dollar kursi (saytdagi standart sozlama bilan bir xil).
+const mockUsdRate = 12800;
+
 /// Ko'p qidiriladigan so'zlar (qidiruv ekrani uchun).
 const mockPopularSearches = <String>['Janome', 'Juki', 'Overlok', 'Igna', 'Shpulka', 'Servo motor', 'Kashta'];
 

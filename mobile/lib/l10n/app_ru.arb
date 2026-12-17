@@ -6,8 +6,13 @@
   "navCart": "Корзина",
   "navFavorites": "Избранное",
   "navProfile": "Профиль",
-
   "currency": "сум",
+  "currencyLabel": "Валюта",
+  "currencySum": "Сум",
+  "toPayUzs": "К оплате (в сумах)",
+  "curNote": "Оплата принимается в сумах. Цены в долларах ориентировочные: 1 $ = {rate} сум",
+  "curToastUsd": "Цены в долларах · 1 $ = {rate} сум",
+  "curToastUzs": "Цены в сумах",
   "searchHint": "Поиск машин, оверлоков, игл…",
   "categories": "Категории",
   "popular": "Популярное",
@@ -19,7 +24,6 @@
   "benefitWarranty": "Официальная гарантия",
   "benefitDelivery": "Доставка по Ташкенту",
   "benefitTest": "Проверка в магазине",
-
   "addToCart": "В корзину",
   "inCart": "В корзине",
   "goToCart": "Перейти в корзину",
@@ -35,7 +39,6 @@
   "badgeNew": "Новинка",
   "badgeHit": "Хит",
   "brand": "Бренд",
-
   "cartEmpty": "Корзина пуста",
   "cartEmptyHint": "Выберите нужные товары в каталоге",
   "goShopping": "Начать покупки",
@@ -50,10 +53,8 @@
   "yes": "Да",
   "remove": "Удалить",
   "free": "Бесплатно",
-
   "favoritesEmpty": "В избранном пока пусто",
   "favoritesEmptyHint": "Нажмите ♥ на товаре, чтобы сохранить его здесь",
-
   "sort": "Сортировка",
   "sortPopular": "Популярные",
   "sortPriceAsc": "Сначала дешёвые",
@@ -72,7 +73,6 @@
   "nothingFoundHint": "Попробуйте изменить запрос",
   "searchRecent": "Часто ищут",
   "productsFound": "{count, plural, =0{Не найдено} one{{count} товар} few{{count} товара} other{{count} товаров}}",
-
   "checkoutTitle": "Оформление заказа",
   "contactInfo": "Контактные данные",
   "name": "Ваше имя",
@@ -93,13 +93,11 @@
   "placeOrder": "Оформить заказ",
   "fieldRequired": "Обязательное поле",
   "invalidPhone": "Неверный номер телефона",
-
   "orderPlaced": "Заказ принят!",
   "orderPlacedHint": "Наш менеджер скоро свяжется с вами для подтверждения заказа.",
   "orderNumber": "Заказ № {number}",
   "backToHome": "На главную",
   "viewOrders": "Мои заказы",
-
   "myOrders": "Мои заказы",
   "ordersEmpty": "Заказов пока нет",
   "statusNew": "Новый",
@@ -109,7 +107,6 @@
   "statusCancelled": "Отменён",
   "orderItems": "Товары",
   "orderDate": "Дата",
-
   "profile": "Профиль",
   "guest": "Гость",
   "guestHint": "Войдите, чтобы отслеживать заказы",
@@ -136,7 +133,6 @@
   "workingHours": "Ежедневно 9:00 – 19:00",
   "aboutText": "Shveyniy.uz (TikuvMart) — магазин швейных машин, оверлоков, вышивальных машин и запчастей в Ташкенте. Для домашних швей, швейных цехов и небольших фабрик: официальная гарантия, бесплатная настройка и доставка по всему Узбекистану.",
   "appVersion": "Версия {version} (демо)",
-
   "error": "Произошла ошибка",
   "retry": "Повторить"
 }

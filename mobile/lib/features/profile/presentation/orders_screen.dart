@@ -99,7 +99,7 @@ class _OrderCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text(l10n.itemsCount(order.itemsCount), style: context.text.labelMedium),
-                        Text(context.price(order.total),
+                        Text(context.priceUzs(order.total),
                             style: context.text.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
                       ],
                     ),

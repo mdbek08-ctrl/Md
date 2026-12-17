@@ -30,6 +30,28 @@ class AppLocalizationsRu extends AppLocalizations {
   String get currency => 'сум';
 
   @override
+  String get currencyLabel => 'Валюта';
+
+  @override
+  String get currencySum => 'Сум';
+
+  @override
+  String get toPayUzs => 'К оплате (в сумах)';
+
+  @override
+  String curNote(String rate) {
+    return 'Оплата принимается в сумах. Цены в долларах ориентировочные: 1 \$ = $rate сум';
+  }
+
+  @override
+  String curToastUsd(String rate) {
+    return 'Цены в долларах · 1 \$ = $rate сум';
+  }
+
+  @override
+  String get curToastUzs => 'Цены в сумах';
+
+  @override
   String get searchHint => 'Поиск машин, оверлоков, игл…';
 
   @override

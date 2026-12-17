@@ -27,4 +27,8 @@ abstract interface class ProductRepository {
   Future<List<Product>> getSimilar(Product product, {int limit = 8});
 
   Future<List<String>> getPopularSearches();
+
+  /// Dollar kursi: 1 $ necha so'm. Saytda admin sozlamalarda belgilaydi (`usd_rate`).
+  /// null yoki 0 — kurs berilmagan, ilova narxlarni faqat so'mda ko'rsatadi.
+  Future<int?> getUsdRate();
 }

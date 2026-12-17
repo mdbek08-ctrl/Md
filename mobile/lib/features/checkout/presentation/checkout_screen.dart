@@ -14,6 +14,7 @@ import '../../../data/models/cart_line.dart';
 import '../../../data/models/order.dart';
 import '../../cart/providers/cart_provider.dart';
 import '../../profile/providers/auth_provider.dart';
+import '../../settings/presentation/currency_switch.dart';
 import '../providers/checkout_provider.dart';
 
 class CheckoutScreen extends ConsumerStatefulWidget {
@@ -206,6 +207,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                     _SummaryRow(l10n.delivery, fee == 0 ? l10n.free : context.price(fee)),
                     const Divider(height: 20),
                     _SummaryRow(l10n.total, context.price(subtotal + fee), bold: true),
+                    UzsPaymentNote(totalUzs: subtotal + fee),
                   ],
                 ),
               ],

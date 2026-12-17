@@ -10,6 +10,7 @@ import '../../../core/widgets/quantity_stepper.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../data/models/cart_line.dart';
 import '../../../data/models/order.dart';
+import '../../settings/presentation/currency_switch.dart';
 import '../providers/cart_provider.dart';
 
 class CartScreen extends ConsumerWidget {
@@ -222,6 +223,7 @@ class _CartSummary extends ConsumerWidget {
                   ),
                 ],
               ),
+              if (subtotal != null) UzsPaymentNote(totalUzs: subtotal),
             ],
           ),
         ),
