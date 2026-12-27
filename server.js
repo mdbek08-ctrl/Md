@@ -39,6 +39,10 @@ if (SITE) {
   });
 }
 
+// Ilova fayllari (service worker, manifest) har safar yangidan tekshiriladi
+for (const f of ['sw.js', 'manifest.webmanifest', 'offline.html']) {
+  app.get('/' + f, (req, res) => res.sendFile(path.join(__dirname, 'public', f), { headers: { 'Cache-Control': 'no-cache' } }));
+}
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '7d' }));
 app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 app.use(express.json({ limit: '1mb' }));

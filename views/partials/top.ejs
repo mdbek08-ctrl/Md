@@ -21,10 +21,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/app/icon-180.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SEWON">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=5">
+  <link rel="stylesheet" href="/css/style.css?v=6">
 </head>
 <body class="<%= bodyClass %>">
 <%- include('icons') %>
@@ -119,6 +124,7 @@
         <a href="/contacts"><%= t('contacts') %><%- icon('chev-right') %></a>
         <% if (isAdmin) { %><a href="/admin"><%= t('admin_panel') %><%- icon('chev-right') %></a><% } %>
       </nav>
+      <button class="mm-app" type="button" data-app-install data-app-install-btn hidden><img src="/img/app/icon-192.png" alt="" width="40" height="40"><span><b><%= t('app_install_long') %></b><small><%= t('app_sub') %></small></span><%- icon('chev-right') %></button>
       <div class="mm-contact">
         <% if (settings.phone) { %><a class="mm-phone" href="tel:<%= settings.phone.replace(/[^\d+]/g, '') %>"><%- icon('phone') %><%= settings.phone %></a><% } %>
         <span><%= L(settings, 'hours') %></span>

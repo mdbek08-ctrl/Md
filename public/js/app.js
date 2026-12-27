@@ -633,4 +633,25 @@
   }
   window.initPage = initPage;
   initPage();
+
+  // ---------------- SEWON ilovasi (telefonga o'rnatish) ----------------
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let installEvt = null;
+  const setInstall = on => $$('[data-app-install]').forEach(el => { el.hidden = !on; });
+  if (!window.DEMO && !standalone) {
+    addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; setInstall(true); });
+    if (isIOS) setInstall(true);
+  }
+  addEventListener('appinstalled', () => { installEvt = null; setInstall(false); toast(APP.t.app_installed); });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('[data-app-install-btn]')) return;
+    if (installEvt) {
+      installEvt.prompt();
+      installEvt.userChoice.finally(() => { installEvt = null; });
+    } else toast(isIOS ? APP.t.app_ios : APP.t.app_other);
+  });
+  if ('serviceWorker' in navigator && !window.DEMO && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {
+    addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+  }
 })();
