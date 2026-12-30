@@ -1,0 +1,4 @@
+aiogram==3.34.0
+aiosqlite==0.22.1
+telethon==1.46.0
+python-dotenv==1.2.5
